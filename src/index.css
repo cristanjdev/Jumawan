@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+@keyframes messenger-beacon {
+  0% { transform: scale(1); opacity: 0.62; }
+  65%, 100% { transform: scale(1.65); opacity: 0; }
+}
+
 /* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
 All colors MUST be HSL.
 */

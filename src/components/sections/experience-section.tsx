@@ -20,8 +20,6 @@ import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { reveal } from "@/lib/section-ui";
 import { cn } from "@/lib/utils";
 import { useExperienceStore, WorkExperience } from "@/stores/useExperienceStore";
-import { convexClient } from "@/lib/convexClient";
-import { api } from "../../../convex/_generated/api";
 
 // ─── helpers ────────────────────────────────────────────────────────────────
 
@@ -141,16 +139,6 @@ export function ExperienceSection() {
   const [selected, setSelected] = useState<WorkExperience | null>(null);
   const { remember, onCloseAutoFocus } = useReturnFocus();
   useScrollLock(selected !== null);
-
-  useEffect(() => {
-    convexClient
-      .mutation(api.analytics.track, {
-        event_type: "page_view",
-        page_url: "/experience",
-        event_data: { section: "experience" },
-      })
-      .catch((error: unknown) => console.warn("Analytics tracking error:", error));
-  }, []);
 
   const open = (exp: WorkExperience) => {
     remember();

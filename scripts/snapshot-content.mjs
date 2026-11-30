@@ -26,6 +26,29 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "public", "content");
 const snapshotFile = join(root, "src", "data", "content-snapshot.json");
 
+const localFile = join(root, "src", "data", "local-content.json");
+
+/**
+ * Adds the projects in src/data/local-content.json (added outside the admin; images in public/content-local),
+ * unless Convex already has a project with the same title. Returns how many were added.
+ */
+function mergeLocalContent(data) {
+  if (!existsSync(localFile)) return 0;
+  const local = JSON.parse(readFileSync(localFile, "utf8"));
+  let added = 0;
+  for (const table of ["projects"]) {
+    const rows = (data[table] ??= []);
+    for (const row of local[table] ?? []) {
+      const same = (r) => r._id === row._id || r.title?.trim().toLowerCase() === row.title?.trim().toLowerCase();
+      if (rows.some(same)) continue;
+      rows.push(row);
+      added++;
+    }
+    rows.sort(byOrder);
+  }
+  return added;
+}
+
 const byOrder = (a, b) => a.order_index - b.order_index || a._creationTime - b._creationTime;
 const byCreation = (a, b) => a._creationTime - b._creationTime;
 const active = (row) => row.is_active;
@@ -107,9 +130,18 @@ try {
 } catch (error) {
   if (zipArg > -1) throw error;
   console.warn(`Couldn't read the content from Convex, keeping the saved snapshot: ${error.message ?? error}`);
+  // Still bring in anything new from local-content.json
+  const saved = JSON.parse(readFileSync(snapshotFile, "utf8"));
+  const added = mergeLocalContent(saved.data);
+  if (added) {
+    writeFileSync(snapshotFile, `${JSON.stringify(saved, null, 1)}
+`);
+    console.log(`Added ${added} local item(s) to the saved snapshot`);
+  }
   process.exit(0);
 }
 const { data } = source;
+const localAdded = mergeLocalContent(data);
 
 // ---- 2. The files it points at, and how large each needs to be (longest side, in pixels) --------------
 const HERO_SIZES = { profile_image: 1000, depth_map: 1000, hover_logo: 800 };
@@ -180,4 +212,4 @@ mkdirSync(dirname(snapshotFile), { recursive: true });
 writeFileSync(snapshotFile, `${JSON.stringify({ generatedAt: new Date().toISOString(), assets, data }, null, 1)}\n`);
 
 const rows = Object.values(data).reduce((n, list) => n + list.length, 0);
-console.log(`Content snapshot: ${rows} rows, ${Object.keys(assets).length} files (${added} new)`);
+console.log(`Content snapshot: ${rows} rows (${localAdded} from local-content.json), ${Object.keys(assets).length} files (${added} new)`);

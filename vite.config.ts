@@ -1,6 +1,50 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
+import type { Plugin } from "vite";
+
+/** In `npm run dev` and `npm run preview`, answers /api/chat with the same function Vercel runs (api/chat.ts) */
+function apiDevServer(): Plugin {
+  return {
+    name: "api-dev-server",
+    configureServer(server) {
+      server.middlewares.use("/api/chat", (req, res) => handleApi(req, res, () => server.ssrLoadModule("/api/chat.ts"), server.ssrFixStacktrace));
+    },
+    async configurePreviewServer(preview) {
+      // The preview server has no module loader, so a throwaway one (no HTTP server) loads the function
+      const { createServer } = await import("vite");
+      const loader = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false }, appType: "custom", logLevel: "silent" });
+      preview.middlewares.use("/api/chat", (req, res) => handleApi(req, res, () => loader.ssrLoadModule("/api/chat.ts"), loader.ssrFixStacktrace));
+    },
+  };
+}
+
+async function handleApi(
+  req: import("http").IncomingMessage,
+  res: import("http").ServerResponse,
+  load: () => Promise<Record<string, unknown>>,
+  fixStack: (e: Error) => void,
+) {
+  try {
+    const chunks: Buffer[] = [];
+    for await (const chunk of req) chunks.push(chunk as Buffer);
+    const mod = (await load()) as { POST: (r: Request) => Promise<Response>; GET: () => Response };
+    const handler = req.method === "POST" ? mod.POST : mod.GET;
+    const request = new Request(`http://${req.headers.host}/api/chat`, {
+      method: req.method,
+      headers: Object.entries(req.headers).filter(([, v]) => typeof v === "string") as [string, string][],
+      body: req.method === "POST" ? Buffer.concat(chunks) : undefined,
+    });
+    const response: Response = await handler(request);
+    res.statusCode = response.status;
+    response.headers.forEach((value, key) => res.setHeader(key, value));
+    res.end(Buffer.from(await response.arrayBuffer()));
+  } catch (error) {
+    fixStack(error as Error);
+    res.statusCode = 500;
+    res.end(String(error));
+  }
+}
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -8,7 +52,7 @@ export default defineConfig({
     host: "::",
     port: 8080,
   },
-  plugins: [react()],
+  plugins: [react(), apiDevServer()],
   optimizeDeps: {
     include: ['lenis/react'],
   },

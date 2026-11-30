@@ -10,10 +10,11 @@ import { ProjectsSection } from "@/components/sections/projects-section";
 import { FeaturedProjectsSection } from "@/components/sections/featured-projects-section";
 import { ContactSection } from "@/components/sections/contact-section-dynamic";
 import { Footer } from "@/components/sections/footer";
-import { MessengerChat } from "@/components/ui/messenger-chat";
+import { ChatbotLauncher } from "@/components/chatbot/chatbot-launcher";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { useMotionBudget } from "@/stores/usePerformanceStore";
+import { trackVisit } from "@/lib/analytics";
 import "@/styles/galaxy-background.css";
 
 
@@ -23,6 +24,11 @@ const Portfolio = () => {
   const [isTablet, setIsTablet] = useState(false);
   // Low tier / reduced motion: static starfield, no scroll-linked transforms
   const { parallax } = useMotionBudget();
+
+  // One anonymous visit per browser session (a single small Convex write)
+  useEffect(() => {
+    trackVisit();
+  }, []);
 
   // Detect mobile/tablet for performance optimization
   useEffect(() => {
@@ -105,7 +111,7 @@ const Portfolio = () => {
         </div>
       </main>
 
-      <MessengerChat />
+      <ChatbotLauncher />
     </div>
   );
 };

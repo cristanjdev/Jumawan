@@ -1,5 +1,6 @@
 "use client";
 
+import { useOpenDetailsRequest } from "@/lib/open-details";
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Award, ArrowUpRight, BadgeCheck } from "lucide-react";
@@ -19,8 +20,6 @@ import { useScrollLock } from "@/hooks/use-scroll-lock";
 import { dialogShell, mediaLabel, mediaScrim } from "@/lib/section-ui";
 import { cn } from "@/lib/utils";
 import { useCertificateStore, Certificate } from "@/stores/useCertificateStore";
-import { convexClient } from "@/lib/convexClient";
-import { api } from "../../../convex/_generated/api";
 
 // Laid out like the All Projects section: a "See all" button, a draggable carousel with page dots
 // (1 card on phones, 2 on tablets, 3 on desktop), a details modal, and an "All" modal with filters
@@ -417,16 +416,6 @@ export function CertificatesSection() {
   const { remember: rememberAll, onCloseAutoFocus: restoreAllFocus } = useReturnFocus();
   const { remember: rememberVerify, onCloseAutoFocus: restoreVerifyFocus } = useReturnFocus();
 
-  useEffect(() => {
-    convexClient
-      .mutation(api.analytics.track, {
-        event_type: "page_view",
-        page_url: "/certificates",
-        event_data: { section: "certificates" },
-      })
-      .catch((error: unknown) => console.warn("Analytics tracking error:", error));
-  }, []);
-
   // Recognition first, then participation, each by admin-defined order
   const sorted = useMemo(() => {
     const byOrder = (a: Certificate, b: Certificate) => a.order_index - b.order_index;
@@ -448,6 +437,12 @@ export function CertificatesSection() {
     [rememberDetails],
   );
   const closeDetails = useCallback(() => setSelectedIndex(null), []);
+
+  // The chatbot's certificate cards open the details here
+  useOpenDetailsRequest("certificate", (id) => {
+    const index = sorted.findIndex((c) => c._id === id);
+    if (index >= 0) openDetails(index);
+  });
 
   const openVerification = useCallback(
     (url: string) => {

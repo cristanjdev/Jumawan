@@ -3,8 +3,6 @@ import { useProjectStore, Project } from "@/stores/useProjectStore";
 import { ProjectCard } from "./ProjectCard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { convexClient } from '@/lib/convexClient';
-import { api } from '../../../convex/_generated/api';
 import { Button } from "@/components/ui/button";
 import { TechIcons } from "@/components/ui/tech-icons";
 import { CarouselProgress } from "@/components/ui/carousel-progress";
@@ -16,6 +14,7 @@ import { ExternalLink, FolderOpen, Github } from "lucide-react";
 import { DetailBlock, DetailDialog, TagList } from "@/components/ui/detail-card";
 import { useLatest } from "@/hooks/use-latest";
 import { useLenis } from "lenis/react";
+import { useOpenDetailsRequest } from "@/lib/open-details";
 
 export function ProjectsSection() {
   const shouldReduceMotion = useReducedMotion();
@@ -24,31 +23,21 @@ export function ProjectsSection() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [showAllModal, setShowAllModal] = useState(false);
 
-  useEffect(() => {
-    trackPageView();
-  }, []);
-
   // The row loops and turns a page on its own; it waits while a dialog is open
   const { scrollRef, handlers, layout, slots, isMobile, totalPages, currentPage, scrollToPage, consumeDrag } = useDragCarousel(projects.length, {
     paused: isModalOpen || showAllModal,
   });
 
-  const trackPageView = async () => {
-    try {
-      await convexClient.mutation(api.analytics.track, {
-        event_type: 'page_view',
-        page_url: '/projects',
-        event_data: { section: 'projects' },
-      });
-    } catch (error) {
-      console.warn('Analytics tracking error:', error);
-    }
-  };
-
   const openModalAt = useCallback((index: number) => {
     setSelectedIndex(index);
     setIsModalOpen(true);
   }, []);
+
+  // The chatbot's project cards open the details here
+  useOpenDetailsRequest("project", (id) => {
+    const index = projects.findIndex((p) => p._id === id);
+    if (index >= 0) openModalAt(index);
+  });
 
   const safeOpenModal = useCallback((index: number) => {
     if (consumeDrag()) return;

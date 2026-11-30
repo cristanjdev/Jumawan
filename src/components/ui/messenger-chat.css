@@ -1,0 +1,44 @@
+.messenger-firefly-icon {
+  position: relative;
+  isolation: isolate;
+}
+
+.messenger-fireflies {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.messenger-firefly {
+  position: absolute;
+  width: var(--fly-size);
+  height: var(--fly-size);
+  border-radius: 50%;
+  background: var(--fly-color);
+  box-shadow: 0 0 3px 0.5px var(--fly-color), 0 0 6px var(--fly-color);
+  offset-anchor: center;
+  animation:
+    messenger-firefly-drift var(--fly-duration) linear var(--fly-delay) infinite var(--fly-direction),
+    messenger-firefly-glow var(--fly-pulse) ease-in-out var(--fly-delay) infinite;
+}
+
+@keyframes messenger-firefly-drift {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@keyframes messenger-firefly-glow {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  40% { opacity: 0.85; transform: scale(1.1); }
+  70% { opacity: 0.5; transform: scale(0.9); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .messenger-firefly {
+    animation: none;
+    opacity: 0.55;
+  }
+}

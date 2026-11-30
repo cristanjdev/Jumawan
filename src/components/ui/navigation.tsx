@@ -2,11 +2,12 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Github, Linkedin, Sun, Moon, Home, User, FolderKanban, Mail } from "lucide-react";
+import { Github, Sun, Moon, Home, User, FolderKanban, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { useThemeStore } from "@/stores/useThemeStore";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { MessengerChat } from "@/components/ui/messenger-chat";
 
 const navigationItems = [
   { name: "Home", href: "#home", icon: Home },
@@ -117,14 +118,13 @@ export function Navigation() {
             <BrandLogo className="block h-9 md:h-11 object-contain transition duration-300 dark:drop-shadow-[0_0_10px_rgba(56,189,248,0.45)] dark:group-hover:drop-shadow-[0_0_16px_rgba(56,189,248,0.75)] group-hover:brightness-110" />
           </motion.div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="flex items-center gap-2 md:gap-8">
             {navigationItems.map((item) => (
               <button
                 key={item.name}
                 onClick={() => scrollToSection(item.href)}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary relative group",
+                  "group relative hidden text-sm font-medium transition-colors hover:text-primary md:block",
                   activeSection === item.href.substring(1)
                     ? "text-primary"
                     : "text-foreground/80"
@@ -142,42 +142,25 @@ export function Navigation() {
             <button
               onClick={toggleTheme}
               aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              className="text-foreground/70 hover:text-primary transition-colors duration-300"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground/70 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:h-auto md:w-auto"
             >
               {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
 
             {/* Social Icons */}
-            <div className="flex items-center space-x-4 ml-2 border-l border-border/20 pl-6">
+            <div className="flex items-center gap-4 md:ml-2 md:border-l md:border-border/20 md:pl-6">
               <a
                 href="https://github.com/cristanjdev"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="text-foreground/70 hover:text-primary transition-colors duration-300"
+                className="hidden text-foreground/70 transition-colors hover:text-primary md:block"
               >
                 <Github className="h-5 w-5" />
               </a>
-              <a
-                href="https://www.linkedin.com/in/cristan-jade-jumawan-45b27b39b"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-                className="text-foreground/70 hover:text-primary transition-colors duration-300"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
+              <MessengerChat />
             </div>
           </div>
-
-          {/* Mobile: just the theme toggle; the sections are in the bottom bar */}
-          <button
-            onClick={toggleTheme}
-            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-            className="md:hidden -mr-2 inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-colors hover:text-primary"
-          >
-            {theme === "dark" ? <Sun size={22} /> : <Moon size={22} />}
-          </button>
         </div>
       </nav>
 

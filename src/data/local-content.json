@@ -1,0 +1,20 @@
+{
+  "_note": "Content added outside the admin (while Convex is unavailable). scripts/snapshot-content.mjs merges it into the snapshot on every build; an entry is skipped once a project with the same title exists in Convex, so after adding it in the admin, delete it here. Images live in public/content-local/.",
+  "projects": [
+    {
+      "_creationTime": 1775523600000,
+      "_id": "local-bamboo-shear-strength-ann",
+      "title": "Bamboo Shear Strength Prediction",
+      "description": "A neural network that predicts how strong locally sourced Philippine bamboo is, for sustainable construction.",
+      "about": "Built in MATLAB, the model takes seven measurements of a bamboo sample (length, diameter, wall thickness, cross-sectional area, moisture content, density and linear mass) and predicts its shear strength parallel to the fiber, in MPa. The feed-forward network is trained with Tabu Search Training, with an option to fine-tune it using Levenberg-Marquardt, and Tabu Search also picks the size of its hidden layer.\n\nThe project covers the full analysis behind the model: descriptive statistics, Pearson correlation, VIF multicollinearity checks, ANOVA, and 3D parametric surface plots of how pairs of measurements affect strength. A MATLAB GUI app lets you enter a sample's measurements and get the predicted strength along with the model's metrics and graphs.",
+      "category": "Machine Learning",
+      "year": "2026",
+      "featured": false,
+      "gradient": "from-amber-400 to-lime-600",
+      "image_url": "/content-local/bamboo-shear-strength-ann.webp",
+      "is_active": true,
+      "order_index": 92,
+      "technologies": ["MATLAB", "Deep Learning Toolbox", "Statistics and Machine Learning Toolbox", "Tabu Search", "Neural Networks"]
+    }
+  ]
+}

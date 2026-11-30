@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-30T09:36:01.514Z",
+ "generatedAt": "2026-11-30T16:02:15.436Z",
  "assets": {
   "kg2ac600dm9p64vsxn1dd49zpd8gscm3": "/content/kg2ac600dm9p64vsxn1dd49zpd8gscm3.webp",
   "kg25zqekns02k15qw2p2k52rgh8gz1g4": "/content/kg25zqekns02k15qw2p2k52rgh8gz1g4.webp",
@@ -164,7 +164,7 @@
     "description": "A community platform that connects people who want to give with people who need help.",
     "featured": true,
     "gradient": "from-sky-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ac600dm9p64vsxn1dd49zpd8gscm3",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ac600dm9p64vsxn1dd49zpd8gscm3",
     "is_active": true,
     "order_index": 1,
     "technologies": [
@@ -187,7 +187,7 @@
     "description": "Lets students and staff book medical and dental clinic visits online.",
     "featured": true,
     "gradient": "from-emerald-400 to-cyan-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg25zqekns02k15qw2p2k52rgh8gz1g4",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg25zqekns02k15qw2p2k52rgh8gz1g4",
     "is_active": true,
     "order_index": 2,
     "technologies": [
@@ -211,7 +211,7 @@
     "description": "The online home of a university library, with a friendly AI librarian that answers student questions.",
     "featured": true,
     "gradient": "from-violet-400 to-purple-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg26m99wxk3rhm40py676n008d8gs83g",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg26m99wxk3rhm40py676n008d8gs83g",
     "is_active": true,
     "order_index": 3,
     "technologies": [
@@ -234,7 +234,7 @@
     "featured": false,
     "github_url": "",
     "gradient": "from-indigo-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg20tgz30snr4fnewv2cc753w98gr83h",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg20tgz30snr4fnewv2cc753w98gr83h",
     "is_active": true,
     "live_url": "",
     "order_index": 4,
@@ -256,7 +256,7 @@
     "description": "A school portal where enrollment, grades and attendance all live online.",
     "featured": false,
     "gradient": "from-blue-600 to-indigo-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ce2p2bz22nq3pvxmrj0sp9n8gv1zq",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ce2p2bz22nq3pvxmrj0sp9n8gv1zq",
     "is_active": true,
     "order_index": 5,
     "technologies": [
@@ -278,7 +278,7 @@
     "description": "An Android app that tracks field workers and catches anyone faking their location.",
     "featured": false,
     "gradient": "from-rose-400 to-pink-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2dw5dps6rkcxvv97qpq76kan8gvc3g",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2dw5dps6rkcxvv97qpq76kan8gvc3g",
     "is_active": true,
     "order_index": 6,
     "technologies": [
@@ -301,7 +301,7 @@
     "description": "A phone app that shows how the computers in an organization are being used.",
     "featured": false,
     "gradient": "from-cyan-400 to-sky-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg23mezjcndr92c7k9nh0kzsmx8gvff7",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg23mezjcndr92c7k9nh0kzsmx8gvff7",
     "is_active": true,
     "order_index": 7,
     "technologies": [
@@ -323,7 +323,7 @@
     "description": "Scores school contests and shows the results instantly.",
     "featured": false,
     "gradient": "from-sky-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg25m2e1vc8wrzevqy3achh9pd8grfm4",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg25m2e1vc8wrzevqy3achh9pd8grfm4",
     "is_active": true,
     "order_index": 8,
     "technologies": [
@@ -345,7 +345,7 @@
     "description": "Records who showed up at a school event by scanning their QR code.",
     "featured": false,
     "gradient": "from-emerald-400 to-cyan-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ayc3k8gvgyjrz9v88pt9ecd8gssqp",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ayc3k8gvgyjrz9v88pt9ecd8gssqp",
     "is_active": true,
     "order_index": 9,
     "technologies": [
@@ -366,7 +366,7 @@
     "description": "One system for a school's attendance, grades and class schedules.",
     "featured": false,
     "gradient": "from-indigo-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2e5qzq8kxehdvprdkqqjd8p98gvmbw",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2e5qzq8kxehdvprdkqqjd8p98gvmbw",
     "is_active": true,
     "order_index": 10,
     "technologies": [
@@ -390,7 +390,7 @@
     "featured": true,
     "github_url": "",
     "gradient": "from-cyan-400 to-sky-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ezpebyz9dbz9w5jnqpv7kqh8gvn9z",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ezpebyz9dbz9w5jnqpv7kqh8gvn9z",
     "is_active": true,
     "live_url": "",
     "order_index": 11,
@@ -413,7 +413,7 @@
     "description": "A real estate system for property branches in Cagayan de Oro.",
     "featured": false,
     "gradient": "from-amber-400 to-orange-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2bt6hwvmxrx5qce6m5dda3fx8gt7zy",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2bt6hwvmxrx5qce6m5dda3fx8gt7zy",
     "is_active": true,
     "order_index": 12,
     "technologies": [
@@ -435,7 +435,7 @@
     "description": "A lost-and-found app for a campus community.",
     "featured": false,
     "gradient": "from-blue-600 to-indigo-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2bsjcrffmm6w9tf1rcqg32458gtrvz",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2bsjcrffmm6w9tf1rcqg32458gtrvz",
     "is_active": true,
     "order_index": 13,
     "technologies": [
@@ -455,7 +455,7 @@
     "description": "A focus timer that helps you work in short sessions with breaks.",
     "featured": false,
     "gradient": "from-rose-400 to-pink-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2adyf6j7tdmbaftstnxa6eax8gsmy5",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2adyf6j7tdmbaftstnxa6eax8gsmy5",
     "is_active": true,
     "order_index": 14,
     "technologies": [
@@ -476,7 +476,7 @@
     "description": "A personal website made as a celebration gift.",
     "featured": false,
     "gradient": "from-violet-400 to-purple-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg26spxgvtmdwws792tk90af818grcwr",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg26spxgvtmdwws792tk90af818grcwr",
     "is_active": true,
     "order_index": 15,
     "technologies": [
@@ -495,7 +495,7 @@
     "description": "A Valentine's Day page that tells a short love story as you scroll.",
     "featured": false,
     "gradient": "from-rose-400 to-pink-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg26dqs9ps03b689ezseqbk0rn8grqvp",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg26dqs9ps03b689ezseqbk0rn8grqvp",
     "is_active": true,
     "order_index": 16,
     "technologies": [
@@ -516,7 +516,7 @@
     "description": "Keeps basketball game statistics and shows how players and teams perform.",
     "featured": false,
     "gradient": "from-amber-400 to-orange-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2347fk82y0rrvc55r9ckxd3n8gtqxr",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2347fk82y0rrvc55r9ckxd3n8gtqxr",
     "is_active": true,
     "order_index": 17,
     "technologies": [
@@ -536,7 +536,7 @@
     "description": "A library system for borrowing books, with separate views for members, staff and administrators.",
     "featured": false,
     "gradient": "from-sky-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2462yxx4mtgxeesny7ehbrfd8gt7pz",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2462yxx4mtgxeesny7ehbrfd8gt7pz",
     "is_active": true,
     "order_index": 18,
     "technologies": [
@@ -557,7 +557,7 @@
     "description": "A cozy little game made as a personal gift.",
     "featured": false,
     "gradient": "from-rose-400 to-pink-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2d6t4qd801nbejdyq79vd38s8gre89",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2d6t4qd801nbejdyq79vd38s8gre89",
     "is_active": true,
     "order_index": 19,
     "technologies": [
@@ -578,7 +578,7 @@
     "description": "Turns a green building center's energy data into easy-to-read charts and reports.",
     "featured": false,
     "gradient": "from-emerald-400 to-cyan-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2dncfybsam30dapsk7w6h7w18grr4a",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2dncfybsam30dapsk7w6h7w18grr4a",
     "is_active": true,
     "order_index": 20,
     "technologies": [
@@ -597,7 +597,7 @@
     "description": "A desktop app for logging workouts and meals.",
     "featured": false,
     "gradient": "from-cyan-400 to-sky-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg26jaq0jwz2v9tm2n6d0et8es8gv63j",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg26jaq0jwz2v9tm2n6d0et8es8gv63j",
     "is_active": true,
     "order_index": 21,
     "technologies": [
@@ -617,7 +617,7 @@
     "description": "A desktop payroll system for a company's HR, accounting and employees.",
     "featured": false,
     "gradient": "from-amber-400 to-orange-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2bjzz5my9ff2b2tykc8r965n8gtarc",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2bjzz5my9ff2b2tykc8r965n8gtarc",
     "is_active": true,
     "order_index": 22,
     "technologies": [
@@ -634,7 +634,7 @@
     "description": "A secure phone app for running student elections.",
     "featured": false,
     "gradient": "from-violet-400 to-purple-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2511e95cb736e0r2kmc97eqd8gt8aj",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2511e95cb736e0r2kmc97eqd8gt8aj",
     "is_active": true,
     "order_index": 23,
     "technologies": [
@@ -652,7 +652,7 @@
     "description": "Tracks the location of firearms in real time for a reserve military command.",
     "featured": false,
     "gradient": "from-lime-400 to-emerald-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2829f8x7xr7g18r525z4zv0h8gvmfd",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2829f8x7xr7g18r525z4zv0h8gvmfd",
     "is_active": true,
     "order_index": 24,
     "technologies": [
@@ -676,7 +676,7 @@
     "featured": true,
     "github_url": "",
     "gradient": "from-violet-400 to-purple-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2fxbg5jftywwh6r0gf4y80v58gzrxg",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2fxbg5jftywwh6r0gf4y80v58gzrxg",
     "is_active": true,
     "live_url": "",
     "order_index": 25,
@@ -700,7 +700,7 @@
     "description": "Replaces paper farm records at a municipal agriculture office.",
     "featured": false,
     "gradient": "from-green-400 to-emerald-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2cj2ahdd195m3m3ykeg1z0b58gv48h",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2cj2ahdd195m3m3ykeg1z0b58gv48h",
     "is_active": true,
     "order_index": 26,
     "technologies": [
@@ -725,7 +725,7 @@
     "featured": true,
     "github_url": "",
     "gradient": "from-red-400 to-rose-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg20fx4ytmvka4rbgacs5bkvms8gtwg7",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg20fx4ytmvka4rbgacs5bkvms8gtwg7",
     "is_active": true,
     "live_url": "",
     "order_index": 27,
@@ -748,7 +748,7 @@
     "description": "Helps a community organization keep track of its members, contributions and assistance requests.",
     "featured": false,
     "gradient": "from-sky-400 to-blue-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg27qnj8x69bcq60jc3h57bzeh8gt84a",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg27qnj8x69bcq60jc3h57bzeh8gt84a",
     "is_active": true,
     "order_index": 28,
     "technologies": [
@@ -771,7 +771,7 @@
     "description": "Lets customers book air-conditioning and refrigeration services online.",
     "featured": false,
     "gradient": "from-cyan-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg23z4sey88zng5evn6ehsgtn58gt8xv",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg23z4sey88zng5evn6ehsgtn58gt8xv",
     "is_active": true,
     "order_index": 29,
     "technologies": [
@@ -794,7 +794,7 @@
     "description": "One place for a non-profit to manage its members, donations, projects and reports.",
     "featured": false,
     "gradient": "from-indigo-400 to-violet-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg24fv9vjdk1q7v3as6tpzb6918gvz1z",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg24fv9vjdk1q7v3as6tpzb6918gvz1z",
     "is_active": true,
     "order_index": 30,
     "technologies": [
@@ -816,7 +816,7 @@
     "description": "A library system that uses AI to catalog books, suggest reads and predict late returns.",
     "featured": false,
     "gradient": "from-slate-400 to-slate-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg20tfx1hks6005dqmgwxkhdh98gv9yy",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg20tfx1hks6005dqmgwxkhdh98gv9yy",
     "is_active": true,
     "order_index": 31,
     "technologies": [
@@ -838,7 +838,7 @@
     "description": "Uses AI to identify lab samples from photos, which staff then confirm.",
     "featured": false,
     "gradient": "from-teal-400 to-emerald-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg24qy3taex7zwsx40k3t9mcb18gt124",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg24qy3taex7zwsx40k3t9mcb18gt124",
     "is_active": true,
     "order_index": 32,
     "technologies": [
@@ -861,7 +861,7 @@
     "description": "Gives an office a fair, orderly queue with numbers, counters and a TV display.",
     "featured": false,
     "gradient": "from-blue-400 to-indigo-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg20js10e4d8bdxrqyzg955p3n8gvwxx",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg20js10e4d8bdxrqyzg955p3n8gvwxx",
     "is_active": true,
     "order_index": 33,
     "technologies": [
@@ -882,7 +882,7 @@
     "description": "A campus marketplace where students buy, sell, rent and borrow from each other.",
     "featured": false,
     "gradient": "from-indigo-400 to-teal-500",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2f0z2stvf18ddh3az9z7efk98gvvjh",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2f0z2stvf18ddh3az9z7efk98gvvjh",
     "is_active": true,
     "order_index": 34,
     "technologies": [
@@ -902,7 +902,7 @@
     "description": "An HR system for attendance, leave, overtime and pay at Motor PH.",
     "featured": false,
     "gradient": "from-cyan-400 to-teal-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2dwr8fta5f2ckzw17ftcncah8gv9za",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2dwr8fta5f2ckzw17ftcncah8gv9za",
     "is_active": true,
     "order_index": 35,
     "technologies": [
@@ -925,7 +925,7 @@
     "description": "An online lost-and-found for a high school.",
     "featured": false,
     "gradient": "from-cyan-400 to-sky-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2d4v46xfs8vt2sfepbesr0q98gtv21",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2d4v46xfs8vt2sfepbesr0q98gtv21",
     "is_active": true,
     "order_index": 36,
     "technologies": [
@@ -947,7 +947,7 @@
     "description": "Connects farmers with buyers, suppliers and agricultural experts.",
     "featured": false,
     "gradient": "from-green-400 to-lime-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg21zn0kyamhv8v835yrb38h3n8gv7bs",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg21zn0kyamhv8v835yrb38h3n8gv7bs",
     "is_active": true,
     "order_index": 37,
     "technologies": [
@@ -968,7 +968,7 @@
     "description": "Helps a small shop keep track of its preloved clothing business.",
     "featured": false,
     "gradient": "from-pink-400 to-rose-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg28wc7ekmsd7bsqghxd39p4ts8gtgfj",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg28wc7ekmsd7bsqghxd39p4ts8gtgfj",
     "is_active": true,
     "order_index": 38,
     "technologies": [
@@ -991,7 +991,7 @@
     "description": "Helps Cagayan de Oro rescue stray animals and find them homes.",
     "featured": false,
     "gradient": "from-amber-400 to-orange-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg20z45qzz959hke52avmjm9418gt5zk",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg20z45qzz959hke52avmjm9418gt5zk",
     "is_active": true,
     "order_index": 39,
     "technologies": [
@@ -1014,7 +1014,7 @@
     "description": "Simple rent and utility billing for a small rental property.",
     "featured": false,
     "gradient": "from-emerald-400 to-teal-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg28fwcr9kbz68fmpz4anz8ygx8gt11k",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg28fwcr9kbz68fmpz4anz8ygx8gt11k",
     "is_active": true,
     "order_index": 40,
     "technologies": [
@@ -1035,7 +1035,7 @@
     "description": "A phone app that connects people with device repair professionals.",
     "featured": false,
     "gradient": "from-blue-400 to-indigo-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg26sa05b8e39gf7smk47p7ep58gt5mq",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg26sa05b8e39gf7smk47p7ep58gt5mq",
     "is_active": true,
     "order_index": 41,
     "technologies": [
@@ -1056,7 +1056,7 @@
     "description": "Helps a print shop handle orders, customers and billing.",
     "featured": false,
     "gradient": "from-blue-400 to-blue-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2d9w9td7rfaeh36e6p54vbes8gtfnx",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2d9w9td7rfaeh36e6p54vbes8gtfnx",
     "is_active": true,
     "order_index": 42,
     "technologies": [
@@ -1076,7 +1076,7 @@
     "description": "Keeps a motorsports parts shop stocked and handles its sales.",
     "featured": false,
     "gradient": "from-red-400 to-red-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2b56jn3gz3gxx5dsytzwv1pd8gvvhq",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2b56jn3gz3gxx5dsytzwv1pd8gvvhq",
     "is_active": true,
     "order_index": 43,
     "technologies": [
@@ -1098,7 +1098,7 @@
     "description": "A tricycle ride-hailing app for residents, students and drivers.",
     "featured": false,
     "gradient": "from-yellow-400 to-amber-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg22tj79sth36sp1161s89rnjn8gt5z0",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg22tj79sth36sp1161s89rnjn8gt5z0",
     "is_active": true,
     "order_index": 44,
     "technologies": [
@@ -1119,7 +1119,7 @@
     "description": "Runs raffle draws at live events.",
     "featured": false,
     "gradient": "from-slate-400 to-indigo-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg24yaq3crdn0vw0gcv5whb60s8gvrhw",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg24yaq3crdn0vw0gcv5whb60s8gvrhw",
     "is_active": true,
     "order_index": 45,
     "technologies": [
@@ -1142,7 +1142,7 @@
     "description": "Connects people on a campus with trusted runners for quick errands.",
     "featured": false,
     "gradient": "from-amber-400 to-yellow-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg267xnh8464bqxe3s75sp3y9d8gv416",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg267xnh8464bqxe3s75sp3y9d8gv416",
     "is_active": true,
     "order_index": 46,
     "technologies": [
@@ -1163,7 +1163,7 @@
     "description": "Helps a municipal agriculture office track farmers and the subsidies they receive.",
     "featured": false,
     "gradient": "from-emerald-400 to-green-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2a81db7bpn2g9jwse9ewv15h8gt5ha",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2a81db7bpn2g9jwse9ewv15h8gt5ha",
     "is_active": true,
     "order_index": 47,
     "technologies": [
@@ -1184,7 +1184,7 @@
     "description": "Opens rooms only for people with the right ID card.",
     "featured": false,
     "gradient": "from-blue-400 to-yellow-500",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg28vczwgtt377mnsb0mcw6me98gtrf9",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg28vczwgtt377mnsb0mcw6me98gtrf9",
     "is_active": true,
     "order_index": 48,
     "technologies": [
@@ -1206,7 +1206,7 @@
     "description": "Helps a pig farm keep track of its sows, births and treatments.",
     "featured": false,
     "gradient": "from-lime-400 to-green-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg200ez7mr8rb5sq9mdv8apasd8gt1c0",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg200ez7mr8rb5sq9mdv8apasd8gt1c0",
     "is_active": true,
     "order_index": 49,
     "technologies": [
@@ -1227,7 +1227,7 @@
     "description": "An Android app for tracking where your money goes.",
     "featured": false,
     "gradient": "from-sky-400 to-indigo-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2eh508gtevf1qt6tsp3mzxhd8gv093",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2eh508gtevf1qt6tsp3mzxhd8gv093",
     "is_active": true,
     "order_index": 50,
     "technologies": [
@@ -1245,7 +1245,7 @@
     "description": "A two-player Pokemon-style battle game played over a network.",
     "featured": false,
     "gradient": "from-red-400 to-red-800",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2bp3h2zjzwhkd55de0q67etd8gvjdq",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2bp3h2zjzwhkd55de0q67etd8gvjdq",
     "is_active": true,
     "order_index": 51,
     "technologies": [
@@ -1265,7 +1265,7 @@
     "description": "Runs a restaurant's menu, orders, billing, reservations and stock.",
     "featured": false,
     "gradient": "from-pink-400 to-rose-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg28ee9c7y6g1318tw4ap6dzvd8gv9y5",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg28ee9c7y6g1318tw4ap6dzvd8gv9y5",
     "is_active": true,
     "order_index": 52,
     "technologies": [
@@ -1285,7 +1285,7 @@
     "description": "A hospital desktop app for admitting patients and recording visits.",
     "featured": false,
     "gradient": "from-emerald-400 to-green-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg21x6gw1fed8330gvgpqpwb718gtt90",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg21x6gw1fed8330gvgpqpwb718gtt90",
     "is_active": true,
     "order_index": 53,
     "technologies": [
@@ -1305,7 +1305,7 @@
     "description": "A pharmacy desktop app for patients, medicines, doctors and prescriptions.",
     "featured": false,
     "gradient": "from-lime-400 to-green-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2c85321486cajgnjqv7t65px8gv8yt",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2c85321486cajgnjqv7t65px8gv8yt",
     "is_active": true,
     "order_index": 54,
     "technologies": [
@@ -1325,7 +1325,7 @@
     "description": "Lets small businesses take orders and sell at the counter, with delivery tracking.",
     "featured": false,
     "gradient": "from-indigo-400 to-orange-500",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2acy86wwdxzhfa2cpsqcs0hn8gvvjh",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2acy86wwdxzhfa2cpsqcs0hn8gvvjh",
     "is_active": true,
     "order_index": 55,
     "technologies": [
@@ -1346,7 +1346,7 @@
     "description": "A phone app for a tire shop where customers shop, book appointments and follow their orders.",
     "featured": false,
     "gradient": "from-violet-400 to-purple-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2axd8wxs290nwm9kgk02kgx58h1van",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2axd8wxs290nwm9kgk02kgx58h1van",
     "is_active": true,
     "order_index": 56,
     "technologies": [
@@ -1367,7 +1367,7 @@
     "description": "An interactive dashboard that shows how a country's food supply and farm output are changing.",
     "featured": false,
     "gradient": "from-emerald-400 to-cyan-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2b2ph7ass6rkazdh9zjhn49n8h00k9",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2b2ph7ass6rkazdh9zjhn49n8h00k9",
     "is_active": true,
     "order_index": 57,
     "technologies": [
@@ -1388,7 +1388,7 @@
     "description": "A sweet web page made as a gift, with a letter, shared memories and floating hearts.",
     "featured": false,
     "gradient": "from-rose-400 to-pink-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg22byx4wvn8jcw3bt64j3gav58h1y40",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg22byx4wvn8jcw3bt64j3gav58h1y40",
     "is_active": true,
     "order_index": 58,
     "technologies": [
@@ -1408,7 +1408,7 @@
     "description": "A mock-up of a mission-control screen for watching a rocket's launch.",
     "featured": false,
     "gradient": "from-blue-600 to-indigo-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg21wbh33w2vc7tefvc3r3ck9s8h0dxp",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg21wbh33w2vc7tefvc3r3ck9s8h0dxp",
     "is_active": true,
     "order_index": 59,
     "technologies": [
@@ -1426,7 +1426,7 @@
     "description": "A colourful web page showing every month of 2025 with the Philippine holidays marked.",
     "featured": false,
     "gradient": "from-rose-400 to-pink-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg22gamm28gf4xhh0qvnm5a6yn8h0p46",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg22gamm28gf4xhh0qvnm5a6yn8h0p46",
     "is_active": true,
     "order_index": 60,
     "technologies": [
@@ -1444,7 +1444,7 @@
     "description": "A simple library website for browsing books and keeping track of who borrowed what.",
     "featured": false,
     "gradient": "from-sky-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2242eekntq6mnfx4430stej58h1ss8",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2242eekntq6mnfx4430stej58h1ss8",
     "is_active": true,
     "order_index": 61,
     "technologies": [
@@ -1464,7 +1464,7 @@
     "description": "A chat and video-call website for talking with other people in real time.",
     "featured": false,
     "gradient": "from-violet-400 to-purple-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2dg7d5cb8sz151s91x75aymh8h02fq",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2dg7d5cb8sz151s91x75aymh8h02fq",
     "is_active": true,
     "order_index": 62,
     "technologies": [
@@ -1486,7 +1486,7 @@
     "description": "A web application built as a course project, with forms and a database behind it.",
     "featured": false,
     "gradient": "from-cyan-400 to-sky-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg231z868dqtnsxn051tds4yxs8h11pr",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg231z868dqtnsxn051tds4yxs8h11pr",
     "is_active": true,
     "order_index": 63,
     "technologies": [
@@ -1508,7 +1508,7 @@
     "description": "A small website exercise on safely collecting form entries and remembering them between visits.",
     "featured": false,
     "gradient": "from-indigo-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2e606z1xewz8ydqn8mcysdk58h00wg",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2e606z1xewz8ydqn8mcysdk58h00wg",
     "is_active": true,
     "order_index": 64,
     "technologies": [
@@ -1529,7 +1529,7 @@
     "description": "An exercise on checking that what people type into a web form is valid and safe.",
     "featured": false,
     "gradient": "from-sky-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2f4vdrh6frqjzr5ya3j744kx8h1jew",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2f4vdrh6frqjzr5ya3j744kx8h1jew",
     "is_active": true,
     "order_index": 65,
     "technologies": [
@@ -1547,7 +1547,7 @@
     "description": "A simple personal web page with a short profile and a few sections.",
     "featured": false,
     "gradient": "from-sky-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2f6c93m6n0ga75qz6na0fkzd8h0y2m",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2f6c93m6n0ga75qz6na0fkzd8h0y2m",
     "is_active": true,
     "order_index": 66,
     "technologies": [
@@ -1565,7 +1565,7 @@
     "description": "A step-by-step guide to setting up a system that helps a business keep track of its customers.",
     "featured": false,
     "gradient": "from-rose-400 to-pink-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg259zhyksrawzenst6k6fak7s8h1yt7",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg259zhyksrawzenst6k6fak7s8h1yt7",
     "is_active": true,
     "order_index": 68,
     "technologies": [
@@ -1585,7 +1585,7 @@
     "description": "The written capstone paper for a scholarship portal, with its planning diagrams.",
     "featured": false,
     "gradient": "from-amber-400 to-orange-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg26mb6dvm79m554xjvkj973qd8h0fwb",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg26mb6dvm79m554xjvkj973qd8h0fwb",
     "is_active": true,
     "order_index": 69,
     "technologies": [
@@ -1605,7 +1605,7 @@
     "description": "The written capstone paper for a platform where students share skills and learn from each other.",
     "featured": false,
     "gradient": "from-amber-400 to-orange-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2fzjxqaaw4rkpp3s9ky7e4k58h09m0",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2fzjxqaaw4rkpp3s9ky7e4k58h09m0",
     "is_active": true,
     "order_index": 70,
     "technologies": [
@@ -1624,7 +1624,7 @@
     "description": "A school exercise on organising a car dealer's records into a clean, well-structured database.",
     "featured": false,
     "gradient": "from-indigo-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg28r3kgwr06f434w1ydafjxtd8h1tv4",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg28r3kgwr06f434w1ydafjxtd8h1tv4",
     "is_active": true,
     "order_index": 71,
     "technologies": [
@@ -1643,7 +1643,7 @@
     "description": "A collection of worked solutions to engineering problems about how automatic control systems behave.",
     "featured": false,
     "gradient": "from-sky-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg25kg3809kcx5pmyte98cgjb98h1shp",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg25kg3809kcx5pmyte98cgjb98h1shp",
     "is_active": true,
     "order_index": 72,
     "technologies": [
@@ -1662,7 +1662,7 @@
     "description": "A written review of research on using AI to judge how risky a loan is.",
     "featured": false,
     "gradient": "from-blue-600 to-indigo-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg29qwf5cz37q1t12t83kwgacd8h084z",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg29qwf5cz37q1t12t83kwgacd8h084z",
     "is_active": true,
     "order_index": 73,
     "technologies": [
@@ -1680,7 +1680,7 @@
     "description": "A complete schedule showing who does what and when for a software project.",
     "featured": false,
     "gradient": "from-emerald-400 to-cyan-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg27wvvwcrs30b7w9zbdrwd8d18h1q68",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg27wvvwcrs30b7w9zbdrwd8d18h1q68",
     "is_active": true,
     "order_index": 74,
     "technologies": [
@@ -1698,7 +1698,7 @@
     "description": "A clickable PowerPoint for a travel company, plus tools that checked its 150+ slides.",
     "featured": false,
     "gradient": "from-cyan-400 to-sky-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg298m5bw4a323mp4csyag2hr18h1sh1",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg298m5bw4a323mp4csyag2hr18h1sh1",
     "is_active": true,
     "order_index": 75,
     "technologies": [
@@ -1717,7 +1717,7 @@
     "description": "A reporting system that helps a business see what to reorder and what it has too much of.",
     "featured": false,
     "gradient": "from-blue-600 to-indigo-700",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg28y0mpebqha4abgcnx0d9e958h0913",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg28y0mpebqha4abgcnx0d9e958h0913",
     "is_active": true,
     "order_index": 76,
     "technologies": [
@@ -1737,7 +1737,7 @@
     "description": "A database design for a video streaming service, from planning to finished reports.",
     "featured": false,
     "gradient": "from-emerald-400 to-cyan-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg22y1jr0w8m0a7msc7hgmdc058h1wnc",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg22y1jr0w8m0a7msc7hgmdc058h1wnc",
     "is_active": true,
     "order_index": 77,
     "technologies": [
@@ -1757,7 +1757,7 @@
     "description": "A database for an ordering system, with sample data and reports that answer business questions.",
     "featured": false,
     "gradient": "from-emerald-400 to-cyan-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg24k2ecn7azja400jsqz67gyh8h0w4m",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg24k2ecn7azja400jsqz67gyh8h0w4m",
     "is_active": true,
     "order_index": 78,
     "technologies": [
@@ -1775,7 +1775,7 @@
     "description": "Tools that check a business's Microsoft Access database for mistakes and report what needs fixing.",
     "featured": false,
     "gradient": "from-sky-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg23sxqb26zw4n95j9bb9wcq0n8h0mzt",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg23sxqb26zw4n95j9bb9wcq0n8h0mzt",
     "is_active": true,
     "order_index": 79,
     "technologies": [
@@ -1794,7 +1794,7 @@
     "description": "Tools that study and draw how water moves through pipe networks in different areas.",
     "featured": false,
     "gradient": "from-cyan-400 to-sky-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg24dbej5mz81yrfdp8g4gnnx58h16sq",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg24dbej5mz81yrfdp8g4gnnx58h16sq",
     "is_active": true,
     "order_index": 80,
     "technologies": [
@@ -1811,7 +1811,7 @@
     "description": "An experiment showing how much faster a program can run when its busiest part is rewritten at a low level.",
     "featured": false,
     "gradient": "from-indigo-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2d346y9sdqdqpmtd0kxj2bks8h055z",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2d346y9sdqdqpmtd0kxj2bks8h055z",
     "is_active": true,
     "order_index": 81,
     "technologies": [
@@ -1831,7 +1831,7 @@
     "description": "A case study on setting up and protecting a server that runs a customer-support ticket system.",
     "featured": false,
     "gradient": "from-violet-400 to-purple-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2f1j6bmdjwa9ctxm90yf87dn8h1kza",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2f1j6bmdjwa9ctxm90yf87dn8h1kza",
     "is_active": true,
     "order_index": 82,
     "technologies": [
@@ -1853,7 +1853,7 @@
     "description": "A set of programming exercises from a Java course.",
     "featured": false,
     "gradient": "from-sky-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg26d2jrwz2v7gcyfqw1v28wx18h09h7",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg26d2jrwz2v7gcyfqw1v28wx18h09h7",
     "is_active": true,
     "order_index": 83,
     "technologies": [
@@ -1870,7 +1870,7 @@
     "description": "A small store program for browsing appliances and checking out.",
     "featured": false,
     "gradient": "from-amber-400 to-orange-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2b26jcsw7g6dvhhb1fa8bdh98h1ykp",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2b26jcsw7g6dvhhb1fa8bdh98h1ykp",
     "is_active": true,
     "order_index": 84,
     "technologies": [
@@ -1887,7 +1887,7 @@
     "description": "A Java exercise on making a program choose between different actions.",
     "featured": false,
     "gradient": "from-indigo-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg264h8fbnkz5f45aa5tssvtsh8h0s0q",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg264h8fbnkz5f45aa5tssvtsh8h0s0q",
     "is_active": true,
     "order_index": 85,
     "technologies": [
@@ -1904,7 +1904,7 @@
     "description": "A trash can whose lid opens by itself when you step close.",
     "featured": false,
     "gradient": "from-amber-400 to-orange-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg279j36f3nhvpfr63vr6g68g58h09sx",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg279j36f3nhvpfr63vr6g68g58h09sx",
     "is_active": true,
     "order_index": 86,
     "technologies": [
@@ -1924,7 +1924,7 @@
     "description": "Counts how many people are in a room and switches the light on and off by itself.",
     "featured": false,
     "gradient": "from-violet-400 to-purple-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg29tb0pajek0ccwhg8fymh2sd8h1a79",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg29tb0pajek0ccwhg8fymh2sd8h1a79",
     "is_active": true,
     "order_index": 87,
     "technologies": [
@@ -1945,7 +1945,7 @@
     "description": "A small machine that gives a little reward when you feed it paper.",
     "featured": false,
     "gradient": "from-emerald-400 to-cyan-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg232rjvh1cb53ydnh60g2msxd8h0tsa",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg232rjvh1cb53ydnh60g2msxd8h0tsa",
     "is_active": true,
     "order_index": 88,
     "technologies": [
@@ -1967,7 +1967,7 @@
     "description": "A simulated company network where two branches can reach the head office but not each other.",
     "featured": false,
     "gradient": "from-cyan-400 to-sky-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg28tvt0z4d7dznnchkpg29rbd8h0j3p",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg28tvt0z4d7dznnchkpg29rbd8h0j3p",
     "is_active": true,
     "order_index": 89,
     "technologies": [
@@ -1988,7 +1988,7 @@
     "description": "A simulated network that hands out addresses automatically and offers file and name services.",
     "featured": false,
     "gradient": "from-cyan-400 to-sky-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg276ammyfxr9wq06j4ktcn1p18h1ws2",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg276ammyfxr9wq06j4ktcn1p18h1ws2",
     "is_active": true,
     "order_index": 90,
     "technologies": [
@@ -2011,7 +2011,7 @@
     "description": "A virtual circuit whose light turns on only when its switches follow a certain rule.",
     "featured": false,
     "gradient": "from-indigo-400 to-blue-600",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ats14zbqh2p59jkbb6mfmf18h02rd",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ats14zbqh2p59jkbb6mfmf18h02rd",
     "is_active": true,
     "order_index": 91,
     "technologies": [
@@ -2021,6 +2021,27 @@
     ],
     "title": "Logic Gates Circuit Simulation",
     "year": "2026"
+   },
+   {
+    "_creationTime": 1775523600000,
+    "_id": "local-bamboo-shear-strength-ann",
+    "title": "Bamboo Shear Strength Prediction",
+    "description": "A neural network that predicts how strong locally sourced Philippine bamboo is, for sustainable construction.",
+    "about": "Built in MATLAB, the model takes seven measurements of a bamboo sample (length, diameter, wall thickness, cross-sectional area, moisture content, density and linear mass) and predicts its shear strength parallel to the fiber, in MPa. The feed-forward network is trained with Tabu Search Training, with an option to fine-tune it using Levenberg-Marquardt, and Tabu Search also picks the size of its hidden layer.\n\nThe project covers the full analysis behind the model: descriptive statistics, Pearson correlation, VIF multicollinearity checks, ANOVA, and 3D parametric surface plots of how pairs of measurements affect strength. A MATLAB GUI app lets you enter a sample's measurements and get the predicted strength along with the model's metrics and graphs.",
+    "category": "Machine Learning",
+    "year": "2026",
+    "featured": false,
+    "gradient": "from-amber-400 to-lime-600",
+    "image_url": "/content-local/bamboo-shear-strength-ann.webp",
+    "is_active": true,
+    "order_index": 92,
+    "technologies": [
+     "MATLAB",
+     "Deep Learning Toolbox",
+     "Statistics and Machine Learning Toolbox",
+     "Tabu Search",
+     "Neural Networks"
+    ]
    }
   ],
   "certificates": [
@@ -2030,11 +2051,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "This certificate recognizes an outstanding academic performance during the fourth quarter of Grade 10 (Diamond section) for the 2019-2020 school year, having achieved a General Average of 90.00%",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2eayrnacwk51dpwhb8z3a82x83tm2z",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2eayrnacwk51dpwhb8z3a82x83tm2z",
     "issue_date": "2020-03-20",
     "issuer": "Misamis Oriental General Comprehensive High School (DepEd Region X)",
     "order_index": 1,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg29va6a63j6ywdk0bs0f2d5gh8h0s71",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg29va6a63j6ywdk0bs0f2d5gh8h0s71",
     "title": "Academic Excellence Award (With Honors)",
     "type": "recognition"
    },
@@ -2044,11 +2065,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Awarded for actively participating in the Regional HackForGov 2024 Capture-The-Flag Competition, focusing on the theme of shaping the future of cybersecurity through shared responsibility.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2c9aphm8h1nycx4qe20ng1q583t4dn",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2c9aphm8h1nycx4qe20ng1q583t4dn",
     "issue_date": "2024-08-20",
     "issuer": "Department of Information and Communications Technology (DICT) Region 10",
     "order_index": 1,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg24q5r7te0zvjrpd0hyh36cfs8h0s9t",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg24q5r7te0zvjrpd0hyh36cfs8h0s9t",
     "title": "Regional HackForGov 2024 Capture-The-Flag",
     "type": "participation"
    },
@@ -2058,11 +2079,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Awarded for qualifying as a Dean's Lister by obtaining a General Weighted Average (GWA) of 1.38 during the First Semester of the 2022-2023 academic year.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2dvjp6ckfh9wafn79sff3gyh83ts07",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2dvjp6ckfh9wafn79sff3gyh83ts07",
     "issue_date": "2023-01-25",
     "issuer": "Liceo de Cagayan University",
     "order_index": 2,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg24fs0dcdybfdsgbq687waw218h1fyx",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg24fs0dcdybfdsgbq687waw218h1fyx",
     "title": "College Dean's Lister - 1st Year (1st Sem)",
     "type": "recognition"
    },
@@ -2072,11 +2093,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Acknowledges active participation and dedication to advancing technology and learning at the DevFest Cagayan de Oro 2024 event.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ab064b9pv4rvvaehxqetf7183v070",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ab064b9pv4rvvaehxqetf7183v070",
     "issue_date": "2024-11-16",
     "issuer": "Google Developer Group (GDG) - Cagayan de Oro",
     "order_index": 2,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ea53rmrd82d51vzctwe7cqn8h1kyp",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ea53rmrd82d51vzctwe7cqn8h1kyp",
     "title": "DevFest Cagayan de Oro 2024",
     "type": "participation"
    },
@@ -2086,11 +2107,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Awarded for qualifying as a Dean's Lister with a General Weighted Average (GWA) of 1.52 during the Second Semester of the 2022-2023 academic year.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg21dm0ktw2zqmces6y59652px83t9pm",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg21dm0ktw2zqmces6y59652px83t9pm",
     "issue_date": "2023-08-09",
     "issuer": "Liceo de Cagayan University",
     "order_index": 3,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg23jv2vqpc7f3625eyz4am0558h1j38",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg23jv2vqpc7f3625eyz4am0558h1j38",
     "title": "College Dean's Lister - 1st Year (2nd Sem)",
     "type": "recognition"
    },
@@ -2100,14 +2121,14 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Commends the successful passing of the 11th TopCIT (Test of Practical Competency in IT) at Level 2, acknowledging hard work and dedication to academic success.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2dzry878fv40bt2nv7wm97a183t3mx",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2dzry878fv40bt2nv7wm97a183t3mx",
     "issue_date": "2025-01-23",
     "issuer": "Liceo de Cagayan University",
     "order_index": 3,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg24nkhxzd50pw14z3nxbdkkrd8h1qgr",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg24nkhxzd50pw14z3nxbdkkrd8h1qgr",
     "title": "11th TopCIT - Level 2",
     "type": "participation",
-    "verification_image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg276pnmye35axge2c3rjyvp6h83vj51"
+    "verification_image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg276pnmye35axge2c3rjyvp6h83vj51"
    },
    {
     "_creationTime": 1774757621985.6543,
@@ -2115,11 +2136,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Awarded for maintaining Dean's Lister status by securing a General Weighted Average (GWA) of 1.35 during the First Semester of the 2023-2024 academic year.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg201repfprrtbzjdmzy5k4dq983trek",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg201repfprrtbzjdmzy5k4dq983trek",
     "issue_date": "2024-01-31",
     "issuer": "Liceo de Cagayan University",
     "order_index": 4,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2c0e0vqccmdat8veby0jdves8h1vc7",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2c0e0vqccmdat8veby0jdves8h1vc7",
     "title": "College Dean's Lister - 2nd Year (1st Sem)",
     "type": "recognition"
    },
@@ -2129,11 +2150,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Presented in grateful acknowledgment for active participation in the Quiz Bowl Competition held during the university's 70th Founding Anniversary celebration.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ev73n0c6mzhwnvzqgq8mtds83tt9x",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ev73n0c6mzhwnvzqgq8mtds83tt9x",
     "issue_date": "2025-02-07",
     "issuer": "Liceo de Cagayan University (Office of Student Affairs)",
     "order_index": 4,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg23fafqfrdh66rsan64gsd6n98h0nhc",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg23fafqfrdh66rsan64gsd6n98h0nhc",
     "title": "70th Founding Anniversary Quiz Bowl",
     "type": "participation"
    },
@@ -2143,11 +2164,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Awarded for academic excellence as a Dean's Lister, having achieved a General Weighted Average (GWA) of 1.22 during the Second Semester of the 2023-2024 academic year.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ez2k2f2a03812yrsj151nrh83vbes",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ez2k2f2a03812yrsj151nrh83vbes",
     "issue_date": "2024-08-13",
     "issuer": "Liceo de Cagayan University",
     "order_index": 5,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2d8kqkhmk2g85g7mrryh1dqd8h1tqn",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2d8kqkhmk2g85g7mrryh1dqd8h1tqn",
     "title": "College Dean's Lister - 2nd Year (2nd Sem)",
     "type": "recognition"
    },
@@ -2157,11 +2178,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Recognizes outstanding performance and teamwork for placing in the Top 4 of the National Stage for the entire Philippines during the Call of Duty Mobile (CODM) tournament at the Philippine Collegiate College (PCC).",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg22100600p5q9sfypadqhdg6d83tf0v",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg22100600p5q9sfypadqhdg6d83tf0v",
     "issue_date": "2025-05-26",
     "issuer": "Liceo de Cagayan University",
     "order_index": 5,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg29dwma8afnzawatf8qthsnan8h0yq6",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg29dwma8afnzawatf8qthsnan8h0yq6",
     "title": "National E-Sports Achievement (CODM)",
     "type": "participation"
    },
@@ -2171,11 +2192,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Awarded for outstanding academic achievement in the College of Information Technology as a 2nd-year Bachelor of Science in Information Technology (CISCO Track) student, recognizing dedication, hard work, and excellence with a General Weighted Average (GWA) of 1.29.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg246vf7a48eb31wr67gj9n9t983vk4n",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg246vf7a48eb31wr67gj9n9t983vk4n",
     "issue_date": "2024-07-01",
     "issuer": "Liceo de Cagayan University",
     "order_index": 6,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2549frrpga72gtgs012ahx458h0yrr",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2549frrpga72gtgs012ahx458h0yrr",
     "title": "College Outstanding Academic Achievement (2nd Year)",
     "type": "recognition"
    },
@@ -2185,14 +2206,14 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Commends the successful passing of the 12th TopCIT at Level 2, further acknowledging consistent dedication and outstanding academic achievement.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2em4we1bxt4qzth1rtc7gre983vzyx",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2em4we1bxt4qzth1rtc7gre983vzyx",
     "issue_date": "2025-07-17",
     "issuer": "Liceo de Cagayan University",
     "order_index": 6,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg223xa8m0r9qrysey9jsw3ya18h0yhe",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg223xa8m0r9qrysey9jsw3ya18h0yhe",
     "title": "12th TopCIT - Level 2",
     "type": "participation",
-    "verification_image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2264j3ec3pdt3xxnrabc03y183v3x5"
+    "verification_image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2264j3ec3pdt3xxnrabc03y183v3x5"
    },
    {
     "_creationTime": 1774757761707.8767,
@@ -2200,11 +2221,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Awarded for qualifying as a Dean's Lister with a General Weighted Average (GWA) of 1.48 during the First Semester of the 2024-2025 academic year.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg22528d89vm46rd26rnw46ees83tz5t",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg22528d89vm46rd26rnw46ees83tz5t",
     "issue_date": "2025-01-23",
     "issuer": "Liceo de Cagayan University",
     "order_index": 7,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg264xrrdrh9wztsdcrmz06btd8h008m",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg264xrrdrh9wztsdcrmz06btd8h008m",
     "title": "College Dean's Lister - 3rd Year (1st Sem)",
     "type": "recognition"
    },
@@ -2214,14 +2235,14 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Commends the successful passing of the 13th TopCIT, demonstrating progression by achieving Level 3 status and recognizing continued academic dedication.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg28b7x9gg58xjes8re0rz6nn583t85g",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg28b7x9gg58xjes8re0rz6nn583t85g",
     "issue_date": "2025-01-26",
     "issuer": "Liceo de Cagayan University",
     "order_index": 7,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg25nh0xfacahh69gp34mh8xd18h18kp",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg25nh0xfacahh69gp34mh8xd18h18kp",
     "title": "13th TopCIT - Level 3",
     "type": "participation",
-    "verification_image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg20zx1js1mejkre0727bzaehs83vtx5"
+    "verification_image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg20zx1js1mejkre0727bzaehs83vtx5"
    },
    {
     "_creationTime": 1774757848932.8264,
@@ -2229,11 +2250,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Awarded for continuing as a Dean's Lister by obtaining a General Weighted Average (GWA) of 1.27 during the Second Semester of the 2024-2025 academic year.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2335pvg61vn50dqz9q0m86f183vztb",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2335pvg61vn50dqz9q0m86f183vztb",
     "issue_date": "2025-07-17",
     "issuer": "Liceo de Cagayan University",
     "order_index": 8,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg22j5r1xw4pm6bzcf0xbptvmd8h03kc",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg22j5r1xw4pm6bzcf0xbptvmd8h03kc",
     "title": "College Dean's Lister - 3rd Year (2nd Sem)",
     "type": "recognition"
    },
@@ -2243,11 +2264,11 @@
     "credential_id": "",
     "credential_url": "",
     "description": "Awarded for qualifying as a Dean's Lister with a General Weighted Average (GWA) of 1.67 during the First Semester of the 2025-2026 academic year.",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg21m84chf799tcmqhhz03tbah83t6ja",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg21m84chf799tcmqhhz03tbah83t6ja",
     "issue_date": "2026-01-24",
     "issuer": "Liceo de Cagayan University",
     "order_index": 9,
-    "thumbnail_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg28x6k9yq33gtac4g2gz1f43x8h1ymw",
+    "thumbnail_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg28x6k9yq33gtac4g2gz1f43x8h1ymw",
     "title": "College Dean's Lister - 4th Year (1st Sem)",
     "type": "recognition"
    }
@@ -2262,7 +2283,7 @@
     "current": true,
     "duration": "3+ months",
     "end_date": "",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2dw1s7tjd9yzma29edxvg6518gv1vb",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2dw1s7tjd9yzma29edxvg6518gv1vb",
     "location": "On-site",
     "order_index": 0,
     "position": "Full Stack Developer",
@@ -2293,7 +2314,7 @@
     "current": true,
     "duration": "1+ year",
     "end_date": "",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2dqbv6abdc0454p6x12pz4nh8gvxen",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2dqbv6abdc0454p6x12pz4nh8gvxen",
     "location": "Remote",
     "order_index": 1,
     "position": "Freelance Software Developer",
@@ -2336,7 +2357,7 @@
     "current": false,
     "duration": "4 months",
     "end_date": "2026-04-30",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2cf0r4vwbpw74dqhah5bhczn8gtmrt",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2cf0r4vwbpw74dqhah5bhczn8gtmrt",
     "location": "Rodolfo N. Pelaez Boulevard, Kauswagan, Cagayan de Oro City, Misamis Oriental, Philippines",
     "order_index": 2,
     "position": "Full Stack Developer Intern",
@@ -2410,7 +2431,7 @@
     "description": "Four-year degree covering software development, database systems, web and mobile applications, and systems analysis. Graduated with honors and was recognized as an Outstanding Intern.",
     "gpa": "",
     "honors": "With Honors",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg22fctzjsjn9ww7ed93x087fn8gt24z",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg22fctzjsjn9ww7ed93x087fn8gt24z",
     "level": "Bachelor's degree",
     "location": "Cagayan de Oro, Misamis Oriental",
     "order_index": 0,
@@ -2436,7 +2457,7 @@
     "degree": "Information Communication Technology (ICT) Strand",
     "description": "My first formal introduction to technology. The ICT track covered how computers and networks work, programming logic and the basics of code, building and styling web pages, and working with databases. It gave me the foundation for the BSIT degree that followed.",
     "gpa": "",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg246k82nhzezf1j3e7yzwg83s8gtj2c",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg246k82nhzezf1j3e7yzwg83s8gtj2c",
     "level": "Senior high school",
     "location": "Cagayan de Oro, Misamis Oriental",
     "order_index": 1,
@@ -2449,7 +2470,7 @@
    {
     "_creationTime": 1773107907420.5442,
     "_id": "j5776d017d59yfveq3fgmxeejh82mjk6",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg279spf6krktaj80rvdbg071d8gvqjq",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg279spf6krktaj80rvdbg071d8gvqjq",
     "is_active": true,
     "label": "",
     "order_index": 0
@@ -2457,7 +2478,7 @@
    {
     "_creationTime": 1792736343711.3616,
     "_id": "j5754y3vnhye6kxvp8xq18vawn8gvsht",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ebb6bw7bhzpc79fcx4hf6cd8gt5e5",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ebb6bw7bhzpc79fcx4hf6cd8gt5e5",
     "is_active": true,
     "label": "",
     "order_index": 1
@@ -2465,7 +2486,7 @@
    {
     "_creationTime": 1773107907110.6482,
     "_id": "j57ewt2sdk4085fh2qsv6dgx1582mqbf",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2f9kfgehr508e10hp71137ad8gvryj",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2f9kfgehr508e10hp71137ad8gvryj",
     "is_active": true,
     "label": "",
     "order_index": 2
@@ -2473,7 +2494,7 @@
    {
     "_creationTime": 1773107906822.1572,
     "_id": "j57fa4pjt0htbtya7acf2yyzas82nwgt",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg28pvb6g2k1861st37h7kdtan8gtx9a",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg28pvb6g2k1861st37h7kdtan8gtx9a",
     "is_active": true,
     "label": "",
     "order_index": 3
@@ -2481,7 +2502,7 @@
    {
     "_creationTime": 1792735502257.5083,
     "_id": "j57f5p3186ddckcth08dhrtb8h8gvrkf",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2av31pcg1dnbmccvbephr1b58gvbs3",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2av31pcg1dnbmccvbephr1b58gvbs3",
     "is_active": true,
     "label": "",
     "order_index": 4
@@ -2489,7 +2510,7 @@
    {
     "_creationTime": 1792735513228.7947,
     "_id": "j57f0pdebkrj1n8rx094je046d8gtg41",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2fx2cc1dqqadzkd7s71yrte58gtyrx",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2fx2cc1dqqadzkd7s71yrte58gtyrx",
     "is_active": true,
     "label": "",
     "order_index": 5
@@ -2497,7 +2518,7 @@
    {
     "_creationTime": 1792736353890.3782,
     "_id": "j57534nj6w8zeecvfw8tg0h5xx8gtcrm",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg26qanj9tc8r8yxwkm0v1j0cd8gte8q",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg26qanj9tc8r8yxwkm0v1j0cd8gte8q",
     "is_active": true,
     "label": "",
     "order_index": 6
@@ -2505,7 +2526,7 @@
    {
     "_creationTime": 1792736398882.0588,
     "_id": "j57a0cxkc2zyke6qyg7b2tmkcn8gtvs1",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg26yf5smvjsve6vdpcfx7ffw98gv3j0",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg26yf5smvjsve6vdpcfx7ffw98gv3j0",
     "is_active": true,
     "label": "",
     "order_index": 7
@@ -2513,7 +2534,7 @@
    {
     "_creationTime": 1792736406359.3435,
     "_id": "j57aap1fe87v40jev2p2jfnkqh8gthnf",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg248mrhpds3p922j63v74x4058gtvw5",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg248mrhpds3p922j63v74x4058gtvw5",
     "is_active": true,
     "label": "",
     "order_index": 8
@@ -2521,7 +2542,7 @@
    {
     "_creationTime": 1792736418315.1772,
     "_id": "j57d1kmgv214gm5xakn2g656j98gvm5a",
-    "image_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2f0ndfh7gpgvn7v03dgekvzs8gtgmy",
+    "image_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2f0ndfh7gpgvn7v03dgekvzs8gtgmy",
     "is_active": true,
     "label": "",
     "order_index": 9
@@ -2542,7 +2563,7 @@
     "is_active": true,
     "order_index": 0,
     "type": "resume",
-    "value": "https://careful-wildcat-190.convex.site/downloadByStorageId?storageId=kg231p9qjqhpwe8db2t2zqxbbn87kxwg&filename=Resume-Jumawan-2026.pdf"
+    "value": "https://charming-cricket-576.ap-southeast-2.convex.site/downloadByStorageId?storageId=kg231p9qjqhpwe8db2t2zqxbbn87kxwg&filename=Resume-Jumawan-2026.pdf"
    },
    {
     "_creationTime": 1773107906223.6118,
@@ -2550,7 +2571,7 @@
     "is_active": true,
     "order_index": 0,
     "type": "profile_image",
-    "value": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2cxpt4xxy807jteefbz3xqr587k46s"
+    "value": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2cxpt4xxy807jteefbz3xqr587k46s"
    },
    {
     "_creationTime": 1774695768898.3206,
@@ -2558,7 +2579,7 @@
     "is_active": true,
     "order_index": 0,
     "type": "hover_logo",
-    "value": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ac45g9tvvdq6b6ev0c4mzvh83rw1z"
+    "value": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ac45g9tvvdq6b6ev0c4mzvh83rw1z"
    },
    {
     "_creationTime": 1792841899893.2593,
@@ -2760,7 +2781,7 @@
     "_id": "k578xny01jz9apkq994fbgts7d83s9jd",
     "category": "tools",
     "description": "Documentation",
-    "icon_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2dc24e7fa7hb4rr4xvc4x64183dt0n",
+    "icon_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2dc24e7fa7hb4rr4xvc4x64183dt0n",
     "is_active": true,
     "name": "LaTeX"
    },
@@ -2805,7 +2826,7 @@
     "_id": "k57fsfztv4rvyr5wtg4qt6kfn583s6ah",
     "category": "tools",
     "description": "AI Assistant",
-    "icon_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg238rs2vgrfgwprask7vbn0jd83chs2",
+    "icon_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg238rs2vgrfgwprask7vbn0jd83chs2",
     "is_active": true,
     "name": "Claude"
    },
@@ -2832,7 +2853,7 @@
     "_id": "k57879ygf9kasyqdgswnbgkr1x83rzfg",
     "category": "",
     "description": "Development Stack",
-    "icon_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg20q1et3sf5zckmzgca79g73583c3m3",
+    "icon_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg20q1et3sf5zckmzgca79g73583c3m3",
     "is_active": true,
     "name": "XAMPP"
    },
@@ -2850,7 +2871,7 @@
     "_id": "k570sk9src6xa82npbcqv5k36x83sns0",
     "category": "",
     "description": "Version control platform",
-    "icon_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2cy861j2cqgehc5729wzmwqn83cfts",
+    "icon_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2cy861j2cqgehc5729wzmwqn83cfts",
     "is_active": true,
     "name": "GitHub"
    },
@@ -2886,7 +2907,7 @@
     "_id": "k570mf4r019bjsp28s9tnqqwah83sxcc",
     "category": "tools",
     "description": "Deployment",
-    "icon_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg219766d05h7twwdzd51y4ae583cd9j",
+    "icon_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg219766d05h7twwdzd51y4ae583cd9j",
     "is_active": true,
     "name": "Vercel"
    },
@@ -2904,7 +2925,7 @@
     "_id": "k5722e9ymvqccr5005dq83vevh83s3q3",
     "category": "tools",
     "description": "AI Assistant",
-    "icon_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg2ctrxkk08vh41aravexbav0h83d5kp",
+    "icon_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg2ctrxkk08vh41aravexbav0h83d5kp",
     "is_active": true,
     "name": "Gemini"
    },
@@ -2913,7 +2934,7 @@
     "_id": "k570hfcgx147gz4hf2dxdvpxex83sa00",
     "category": "tools",
     "description": "AI Assistant",
-    "icon_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg24yk9mf7cnqz05fcwava8e3n83dp76",
+    "icon_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg24yk9mf7cnqz05fcwava8e3n83dp76",
     "is_active": true,
     "name": "ChatGPT"
    },
@@ -2922,7 +2943,7 @@
     "_id": "k578036vefk595h26swbrmwpj583r8yd",
     "category": "tools",
     "description": "AI Assistant",
-    "icon_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg21b97pmd805ddwywhzvfyxw583dkxa",
+    "icon_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg21b97pmd805ddwywhzvfyxw583dkxa",
     "is_active": true,
     "name": "DeepSeek"
    },
@@ -2931,7 +2952,7 @@
     "_id": "k576nhbke0hna6zr7qtb6wvk9h83r9nq",
     "category": "tools",
     "description": "",
-    "icon_url": "https://careful-wildcat-190.convex.site/getImage?storageId=kg21s1mmfs2bzbsfn2k4g94p9583rpkk",
+    "icon_url": "https://charming-cricket-576.ap-southeast-2.convex.site/getImage?storageId=kg21s1mmfs2bzbsfn2k4g94p9583rpkk",
     "is_active": true,
     "name": "MATLAB"
    },

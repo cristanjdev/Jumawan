@@ -1,0 +1,69 @@
+{
+  "name": "Cristan Jade Jumawan",
+  "firstName": "Cristan",
+  "roles": [
+    "Full Stack Web Developer"
+  ],
+  "summary": "I build careful, dependable software from the first idea to launch: web, mobile and desktop apps, covering the interface, the backend and the database behind it.",
+  "location": "Opol, Misamis Oriental, Philippines",
+  "email": "cristanjade14@gmail.com",
+  "github": "https://github.com/cristanjdev",
+  "linkedin": "https://www.linkedin.com/in/cristan-jade-jumawan-45b27b39b",
+  "messenger": "https://m.me/cristanjade14",
+  "availability": "For a freelance project, a job offer or a collaboration, message me through the contact form, by email or on Messenger, with a short description of what you need.",
+  "hobbies": "Outside work, I keep up with new technology, experiment with new frameworks, and play games.",
+  "faq": [
+    {
+      "id": "bot",
+      "questions": [
+        "What are you?",
+        "Are you an AI or ChatGPT?",
+        "How were you made?",
+        "Are you a real person?",
+        "Am I talking to a bot?",
+        "Is this chat automated?"
+      ],
+      "answer": "You're chatting with my portfolio, in my own words. I built and trained this chat myself, without ChatGPT or any paid AI, so the replies come instantly from what's on this site, and I'm not reading them live. To talk with me directly, message me on Messenger or through the contact form."
+    },
+    {
+      "id": "hobbies",
+      "questions": [
+        "What do you do for fun?",
+        "What are your hobbies and interests outside work?",
+        "Do you play games?",
+        "What does Cristan do for fun?"
+      ],
+      "answer": "Outside work, I keep up with new technology, experiment with new frameworks, and play games. Staying curious and keeping a healthy work-life balance keeps my work creative."
+    },
+    {
+      "id": "reply-time",
+      "questions": [
+        "How fast do you reply?",
+        "How long until you answer my message?",
+        "How fast does Cristan reply?"
+      ],
+      "answer": "I usually reply within a day. The contact form, email and Messenger all work."
+    },
+    {
+      "id": "services",
+      "questions": [
+        "What kind of work can you do for me?",
+        "Can you build a website, mobile app or system for my business?",
+        "What services do you offer?",
+        "What services does Cristan offer?"
+      ],
+      "answer": "I build complete web, mobile and desktop applications, from the interface to the backend and database, and take them from idea to deployment. Past work includes donation platforms, clinic appointment systems, school management systems and a university library portal. Send me a message through the contact form to discuss your project."
+    },
+    {
+      "id": "approach",
+      "questions": [
+        "How do you work?",
+        "What do you care about when building software?",
+        "What is your development approach?",
+        "What is Cristan's development approach?"
+      ],
+      "answer": "I care about the details people actually feel: fast load times, accessible interfaces and a consistent design. My aim is software that's clear for users and built on a solid foundation that lasts, delivered quickly without cutting corners on quality."
+    }
+  ],
+  "toolNotes": {}
+}

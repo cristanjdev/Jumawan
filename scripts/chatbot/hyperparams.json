@@ -1,0 +1,31 @@
+{
+  "tfidf": {
+    "minCount": 2,
+    "l2": 0.0001,
+    "epochs": 400,
+    "lr": 0.05
+  },
+  "embedding": {
+    "l2": 0.0001,
+    "epochs": 300,
+    "lr": 0.03
+  },
+  "tfidfWeight": 0.5,
+  "adapter": {
+    "lr": 0.005,
+    "l2": 0.01,
+    "tau": 0.05,
+    "epochs": 21,
+    "batch": 16
+  },
+  "tuned": {
+    "at": "2026-11-30T12:31:37.964Z",
+    "cv": {
+      "tfidf": 0.7425172678434382,
+      "embedding": 0.7356101304681504,
+      "combined": 0.8077513430544896,
+      "adapterValMrr": 0.7161298160824047
+    }
+  },
+  "note": "tfidf.minCount set to 2 by hand: cross-validation preferred 1 by 0.2 points (within noise), and 2 keeps the browser download under half the size."
+}
