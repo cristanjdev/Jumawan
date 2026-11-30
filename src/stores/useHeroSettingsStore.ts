@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { convexClient } from '@/lib/convexClient';
 import { api } from '../../convex/_generated/api';
+import { snapshotRows, withLocalAssets } from '@/lib/content-snapshot';
 
 export interface HeroSetting {
     _id: string;
@@ -22,43 +23,36 @@ interface HeroSettingsState {
     fetchSettings: () => Promise<void>;
 }
 
+type HeroValues = Pick<HeroSettingsState, 'badges' | 'resumeUrl' | 'profileImageUrl' | 'hoverLogoUrl'>;
+
+/** The hero's values from its active settings rows */
+function heroValues(rows: any[]): HeroValues {
+    const data = withLocalAssets(rows);
+    const badgeValues = data
+        .filter((item: any) => item.type === 'badge')
+        .map((item: any) => item.value);
+    const value = (type: string) => data.find((item: any) => item.type === type)?.value || '';
+    return {
+        badges: badgeValues.length > 0 ? badgeValues : ['BSIT Student', 'Full Stack Developer', 'Freelancer'],
+        resumeUrl: value('resume'), // Set via Convex admin, or add a file under public/ and use /filename.ext
+        profileImageUrl: value('profile_image') || '/placeholder.svg',
+        hoverLogoUrl: value('hover_logo'), // None: no hover logo
+    };
+}
+
+// Starts from the saved snapshot; if the live settings can't be fetched, the snapshot stays
 export const useHeroSettingsStore = create<HeroSettingsState>((set) => ({
-    badges: [],
-    resumeUrl: '', // Set via Convex admin, or add a file under public/ and use /filename.ext
-    profileImageUrl: '/placeholder.svg', // Default fallback
-    hoverLogoUrl: '', // Default fallback - no hover logo
+    ...heroValues(snapshotRows('heroSettings')),
     loading: false,
     error: null,
 
     fetchSettings: async () => {
-        set({ loading: true, error: null });
         try {
             const data = await convexClient.query(api.heroSettings.listActive);
-
-            const badgeValues = data
-                ?.filter((item: any) => item.type === 'badge')
-                .map((item: any) => item.value) || [];
-
-            const resume = data?.find((item: any) => item.type === 'resume');
-            const resumeUrl = resume && resume.value ? resume.value : '';
-
-            const profileImage = data?.find((item: any) => item.type === 'profile_image');
-            const profileImageUrl = profileImage && profileImage.value ? profileImage.value : '/placeholder.svg';
-
-            const hoverLogo = data?.find((item: any) => item.type === 'hover_logo');
-            const hoverLogoUrl = hoverLogo && hoverLogo.value ? hoverLogo.value : '';
-
-            set({
-                badges: badgeValues.length > 0 ? badgeValues : ['BSIT Student', 'Full Stack Developer', 'Freelancer'],
-                resumeUrl,
-                profileImageUrl,
-                hoverLogoUrl,
-                loading: false,
-            });
+            set({ ...heroValues(data || []), loading: false });
         } catch (error) {
             console.warn('Failed to fetch hero settings:', error);
             set({ loading: false });
         }
     },
 }));
-

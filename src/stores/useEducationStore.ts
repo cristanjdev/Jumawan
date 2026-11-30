@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { convexClient } from '@/lib/convexClient';
 import { api } from '../../convex/_generated/api';
+import { snapshotRows, withLocalAssets } from '@/lib/content-snapshot';
 
 export interface Achievement {
   title: string;
@@ -89,13 +90,17 @@ const DEFAULT_EDUCATION: Education[] = [
   }
 ];
 
+const withId = (rows: any[]): Education[] => withLocalAssets(rows).map((e: any) => ({ ...e, id: e._id }));
+const saved = withId(snapshotRows('education'));
+
+// Starts from the saved snapshot (or the defaults above); if the live list can't be fetched, that stays
 export const useEducationStore = create<EducationState>((set) => ({
-  education: DEFAULT_EDUCATION,
+  education: saved.length > 0 ? saved : DEFAULT_EDUCATION,
   fetchEducation: async () => {
     try {
       const data = await convexClient.query(api.education.list);
       if (data && data.length > 0) {
-        set({ education: data.map((e) => ({ ...e, id: e._id })) });
+        set({ education: withId(data) });
       }
     } catch (error) {
       console.warn('Failed to fetch education:', error);

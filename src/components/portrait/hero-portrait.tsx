@@ -20,19 +20,10 @@ const PORTRAITS: Record<PortraitStyle, ComponentType<PortraitProps>> = {
 
 /**
  * The hero's 3D portrait, in the style picked in admin (hero setting "portrait_style"). Live: a new
- * pick there swaps the style on open pages. Until the setting arrives, a placeholder the size of the
- * default style holds the space, so no other style flashes in first.
+ * pick there swaps the style on open pages. Until the setting arrives, the style from the saved snapshot is shown.
  */
 export function HeroPortrait(props: Omit<PortraitProps, "depthMapUrl">) {
-  const { style, depthMapUrl, ready } = usePortraitSettings();
-  if (!ready) {
-    return (
-      <div
-        aria-hidden
-        className="h-[300px] w-[240px] animate-pulse rounded-[28px] bg-primary/5 sm:h-[340px] sm:w-[272px] md:h-[390px] md:w-[312px] lg:h-[430px] lg:w-[344px]"
-      />
-    );
-  }
+  const { style, depthMapUrl } = usePortraitSettings();
   const Portrait = PORTRAITS[style];
   return <Portrait key={style} {...props} depthMapUrl={depthMapUrl} />;
 }

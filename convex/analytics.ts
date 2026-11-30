@@ -2,14 +2,14 @@ import { query, mutation } from "./_generated/server";
 import { adminQuery } from "./auth";
 import { v } from "convex/values";
 
+// The newest events. Capped: the table grows with every visit, and reading all of it would spend the plan's database bandwidth.
+const MAX_LIST = 500;
+
 export const list = adminQuery({
   args: { limit: v.optional(v.number()) },
   handler: async (ctx, args) => {
-    const q = ctx.db.query("analytics").order("desc");
-    if (args.limit) {
-      return await q.take(args.limit);
-    }
-    return await q.collect();
+    const limit = Math.min(Math.max(1, Math.floor(args.limit ?? MAX_LIST)), MAX_LIST);
+    return await ctx.db.query("analytics").order("desc").take(limit);
   },
 });
 
@@ -19,13 +19,13 @@ export const getByDateRange = adminQuery({
     const endDate = Date.now();
     const startDate = endDate - args.days * 24 * 60 * 60 * 1000;
 
-    const all = await ctx.db.query("analytics").order("desc").collect();
-    const views = all.filter(
-      (a) =>
-        a._creationTime >= startDate &&
-        a._creationTime <= endDate &&
-        a.event_type === "page_view"
-    );
+    // Only the events in the range are read (Convex indexes every table by creation time)
+    const inRange = await ctx.db
+      .query("analytics")
+      .withIndex("by_creation_time", (q) => q.gte("_creationTime", startDate).lte("_creationTime", endDate))
+      .order("desc")
+      .collect();
+    const views = inRange.filter((a) => a.event_type === "page_view");
 
     // Process page views
     const pageViewsMap = new Map<string, number>();
@@ -66,7 +66,7 @@ export const getByDateRange = adminQuery({
     }
 
     // Recent activity
-    const recentActivity = all.slice(0, 20);
+    const recentActivity = await ctx.db.query("analytics").order("desc").take(20);
 
     return {
       totalViews: views.length,

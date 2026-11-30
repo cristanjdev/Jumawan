@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { convexClient } from '@/lib/convexClient';
 import { api } from '../../convex/_generated/api';
+import { snapshotRows, withLocalAssets } from '@/lib/content-snapshot';
 
 export interface AboutSectionImage {
     _id: string;
@@ -25,20 +26,22 @@ interface AboutSectionState {
     fetchImages: () => Promise<void>;
 }
 
-export const useAboutSectionStore = create<AboutSectionState>((set) => ({
-    images: [],
+const withId = (rows: any[]): AboutSectionImage[] => withLocalAssets(rows).map((img: any) => ({ ...img, id: img._id }));
+
+// Starts from the saved snapshot; if the live list can't be fetched, the snapshot stays
+export const useAboutSectionStore = create<AboutSectionState>((set, get) => ({
+    images: withId(snapshotRows('aboutSectionImages')),
     loading: false,
     error: null,
 
     fetchImages: async () => {
-        set({ loading: true, error: null });
+        set({ loading: get().images.length === 0, error: null });
         try {
             const data = await convexClient.query(api.aboutSectionImages.listActive);
-            const mapped = (data || []).map((img: any) => ({ ...img, id: img._id }));
-            set({ images: mapped, loading: false });
+            set({ images: withId(data || []), loading: false });
         } catch (error) {
             console.warn('Failed to fetch about section images:', error);
-            set({ images: [], loading: false });
+            set({ loading: false });
         }
     },
 }));

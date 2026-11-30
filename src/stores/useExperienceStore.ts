@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { convexClient } from '@/lib/convexClient';
 import { api } from '../../convex/_generated/api';
+import { snapshotRows, withLocalAssets } from '@/lib/content-snapshot';
 
 export interface WorkExperience {
   _id: string;
@@ -31,19 +32,21 @@ interface ExperienceState {
   fetchExperiences: () => Promise<void>;
 }
 
-export const useExperienceStore = create<ExperienceState>((set) => ({
-  experiences: [],
+const withId = (rows: any[]): WorkExperience[] => withLocalAssets(rows).map((e: any) => ({ ...e, id: e._id }));
+
+// Starts from the saved snapshot; if the live list can't be fetched, the snapshot stays
+export const useExperienceStore = create<ExperienceState>((set, get) => ({
+  experiences: withId(snapshotRows('workExperience')),
   loading: false,
   error: null,
   fetchExperiences: async () => {
-    set({ loading: true, error: null });
+    set({ loading: get().experiences.length === 0, error: null });
     try {
       const data = await convexClient.query(api.workExperience.list);
-      const mapped = (data || []).map((e: any) => ({ ...e, id: e._id }));
-      set({ experiences: mapped, loading: false });
+      set({ experiences: withId(data || []), loading: false });
     } catch (error) {
       console.warn('Failed to fetch experiences:', error);
-      set({ experiences: [], loading: false });
+      set({ loading: false });
     }
   },
 }));

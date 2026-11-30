@@ -335,7 +335,7 @@ export function HeroSection() {
       if (resumeUrl.startsWith("/") && !resumeUrl.startsWith("//")) {
         const link = document.createElement("a");
         link.href = resumeUrl;
-        link.download = "Jumawan-Resume";
+        link.download = /\.pdf$/i.test(resumeUrl) ? "Jumawan-Resume.pdf" : "Jumawan-Resume";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);

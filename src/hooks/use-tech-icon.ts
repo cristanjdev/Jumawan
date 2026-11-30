@@ -1,6 +1,6 @@
 import { useMemo } from "react";
-import { useQuery } from "convex/react";
 import { api } from "../../convex/_generated/api";
+import { useLiveQuery } from "@/lib/content-snapshot";
 
 // "Next.js", "NextJS" and "next js" are the same technology; "C#" and "C++" keep their symbol so they stay distinct from "C"
 const key = (name: string) => name.toLowerCase().replace(/[^a-z0-9#+]/g, "").replace(/js$/, "");
@@ -35,7 +35,7 @@ const FALLBACK: Record<string, string> = {
 
 /** Resolves a technology name to its icon URL (Tools list first, then aliases and fallbacks), or undefined */
 export function useTechIcon(): (tech: string) => string | undefined {
-  const tools = useQuery(api.tools.listActive);
+  const tools = useLiveQuery(api.tools.listActive, "tools");
 
   return useMemo(() => {
     const byName = new Map<string, string>();

@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { convexClient } from '@/lib/convexClient';
 import { api } from '../../convex/_generated/api';
+import { snapshotRows, withLocalAssets } from '@/lib/content-snapshot';
 
 export interface Certificate {
   _id: string;
@@ -28,20 +29,22 @@ interface CertificateState {
   subscribeToChanges: () => () => void;
 }
 
+const withId = (rows: any[]): Certificate[] => withLocalAssets(rows).map((c: any) => ({ ...c, id: c._id }));
+
+// Starts from the saved snapshot; if the live list can't be fetched, the snapshot stays
 export const useCertificateStore = create<CertificateState>((set, get) => ({
-  certificates: [],
+  certificates: withId(snapshotRows('certificates')),
   loading: false,
   error: null,
 
   fetchCertificates: async () => {
-    set({ loading: true, error: null });
+    set({ loading: get().certificates.length === 0, error: null });
     try {
       const data = await convexClient.query(api.certificates.list);
-      const mapped = (data || []).map((c: any) => ({ ...c, id: c._id }));
-      set({ certificates: mapped, loading: false });
+      set({ certificates: withId(data || []), loading: false });
     } catch (error) {
       console.warn('Failed to fetch certificates:', error);
-      set({ certificates: [], loading: false });
+      set({ loading: false });
     }
   },
 

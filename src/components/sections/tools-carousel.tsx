@@ -2,7 +2,8 @@
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { motion, useScroll, useTransform, useSpring, MotionValue, useMotionValue, useAnimationFrame, useMotionTemplate, useInView } from "framer-motion";
-import { useQuery } from "convex/react";
+import { useLiveQuery } from "@/lib/content-snapshot";
+import { useProjectStore } from "@/stores/useProjectStore";
 import { api } from '../../../convex/_generated/api';
 import { useMotionBudget } from "@/stores/usePerformanceStore";
 import { usePageVisible } from "@/hooks/use-page-visible";
@@ -567,12 +568,13 @@ const DesktopSolarSystem = ({
 export function ToolsCarousel() {
   const containerRef = useRef<HTMLElement>(null);
   
-  // Reactive queries — auto-update when tools or projects change in admin
-  const data = useQuery(api.tools.listActive);
-  const projects = useQuery(api.projects.list);
+  // Live tools list (the saved snapshot until it answers). The projects come from the list the Projects
+  // section loads, so the page doesn't fetch them twice.
+  const data = useLiveQuery(api.tools.listActive, "tools");
+  const projects = useProjectStore((s) => s.projects);
 
   const { innerRing, middleRing, outerRing } = useMemo(() => {
-    if (!data || data.length === 0 || projects === undefined) return { innerRing: [], middleRing: [], outerRing: [] };
+    if (!data || data.length === 0) return { innerRing: [], middleRing: [], outerRing: [] };
 
     const uniqueToolsMap = new Map<string, DisplayTool>();
     data.forEach((t) => {
