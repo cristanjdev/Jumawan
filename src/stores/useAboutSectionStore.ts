@@ -1,7 +1,5 @@
 import { create } from 'zustand';
-import { convexClient } from '@/lib/convexClient';
-import { api } from '../../convex/_generated/api';
-import { snapshotRows, withLocalAssets } from '@/lib/content-snapshot';
+import { snapshotRows } from '@/lib/content-snapshot';
 
 export interface AboutSectionImage {
     _id: string;
@@ -21,29 +19,11 @@ const DEFAULT_CAROUSEL_ITEMS = [
 
 interface AboutSectionState {
     images: AboutSectionImage[];
-    loading: boolean;
-    error: string | null;
-    fetchImages: () => Promise<void>;
 }
 
-const withId = (rows: any[]): AboutSectionImage[] => withLocalAssets(rows).map((img: any) => ({ ...img, id: img._id }));
-
-// Starts from the saved snapshot; if the live list can't be fetched, the snapshot stays
-export const useAboutSectionStore = create<AboutSectionState>((set, get) => ({
-    images: withId(snapshotRows('aboutSectionImages')),
-    loading: false,
-    error: null,
-
-    fetchImages: async () => {
-        set({ loading: get().images.length === 0, error: null });
-        try {
-            const data = await convexClient.query(api.aboutSectionImages.listActive);
-            set({ images: withId(data || []), loading: false });
-        } catch (error) {
-            console.warn('Failed to fetch about section images:', error);
-            set({ loading: false });
-        }
-    },
+// The saved snapshot of the content (see src/lib/content-snapshot.ts); visitors don't query Convex for it
+export const useAboutSectionStore = create<AboutSectionState>(() => ({
+    images: snapshotRows<AboutSectionImage>('aboutSectionImages').map((img) => ({ ...img, id: img._id })),
 }));
 
 /** Carousel items for About section: from API or static fallback. A photo with no label shows no caption. */

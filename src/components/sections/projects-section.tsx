@@ -19,13 +19,12 @@ import { useLenis } from "lenis/react";
 
 export function ProjectsSection() {
   const shouldReduceMotion = useReducedMotion();
-  const { projects, loading, fetchProjects } = useProjectStore();
+  const { projects } = useProjectStore();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [showAllModal, setShowAllModal] = useState(false);
 
   useEffect(() => {
-    fetchProjects();
     trackPageView();
   }, []);
 
@@ -131,43 +130,6 @@ export function ProjectsSection() {
       </div>
     </div>
   );
-
-  if (loading) {
-    return (
-      <section id="projects" className="py-12 sm:py-20 bg-transparent relative overflow-hidden">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col items-center mb-16 mx-auto w-fit">
-            <h2 className="text-[clamp(1.5rem,7.2vw,2.25rem)] md:text-5xl font-bold mb-4 text-center">
-              <span className="text-cyan-400">All Projects</span>
-            </h2>
-            <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-center font-medium">
-              A showcase of my best work and creative solutions
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {[...Array(4)].map((_, idx) => (
-              <div key={idx} className="h-full bg-gradient-card border-border/20 shadow-card overflow-hidden rounded-xl">
-                <div className="relative h-48 w-full"><div className="absolute inset-0 bg-muted/5 animate-pulse" /></div>
-                <div className="p-6 space-y-4">
-                  <div className="flex items-start gap-4">
-                    <div className="w-12 h-12 rounded-lg bg-muted/5 animate-pulse" />
-                    <div className="flex-1 space-y-2">
-                      <div className="h-6 w-3/5 bg-muted/5 animate-pulse rounded-md" />
-                      <div className="h-4 w-2/5 bg-muted/5 animate-pulse rounded-md" />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <div className="h-4 w-full bg-muted/5 animate-pulse rounded-md" />
-                    <div className="h-4 w-5/6 bg-muted/5 animate-pulse rounded-md" />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section id="projects" className="py-12 sm:py-20 bg-transparent relative overflow-hidden border-none outline-none">

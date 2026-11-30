@@ -135,14 +135,10 @@ function EducationDialog({
 }
 
 export function EducationSection() {
-  const { education, fetchEducation } = useEducationStore();
+  const { education } = useEducationStore();
   const [selected, setSelected] = useState<Education | null>(null);
   const { remember, onCloseAutoFocus } = useReturnFocus();
   useScrollLock(selected !== null);
-
-  useEffect(() => {
-    fetchEducation();
-  }, [fetchEducation]);
 
   const open = (edu: Education) => {
     remember();

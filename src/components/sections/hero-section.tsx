@@ -162,7 +162,7 @@ export function HeroSection() {
   const [isMobile, setIsMobile] = useState(false);
 
   // Fetch dynamic hero settings
-  const { badges, resumeUrl, profileImageUrl, hoverLogoUrl, fetchSettings, loading } = useHeroSettingsStore();
+  const { badges, resumeUrl, profileImageUrl, hoverLogoUrl } = useHeroSettingsStore();
 
   // Detect mobile/tablet for performance optimization
   useEffect(() => {
@@ -194,11 +194,6 @@ export function HeroSection() {
   const heroOpacity = useTransform(scrollYProgress, [0, 0.8, 1], [1, 0.3, 0]);
   const nameX = useTransform(scrollYProgress, [0, 0.5], isMobile ? ["0%", "0%"] : ["0%", "-3%"]);
   const fadeGradientOpacity = useTransform(scrollYProgress, [0, 0.3, 0.7], [0, 0.8, 1]);
-
-  // Fetch hero settings on mount
-  useEffect(() => {
-    fetchSettings();
-  }, [fetchSettings]);
 
   // Close resume modal on Esc key + reset zoom
   useEffect(() => {
@@ -620,7 +615,7 @@ export function HeroSection() {
                 {/* The 3D portrait, in the style picked in admin */}
                 <HeroPortrait
                   photoUrl={profileImageUrl}
-                  loading={loading}
+                  loading={false}
                   name="Cristan Jade Jumawan"
                   role={cardRole}
                   logoUrl={hoverLogoUrl}

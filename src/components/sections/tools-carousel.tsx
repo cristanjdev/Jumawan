@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { motion, useScroll, useTransform, useSpring, MotionValue, useMotionValue, useAnimationFrame, useMotionTemplate, useInView } from "framer-motion";
-import { useLiveQuery } from "@/lib/content-snapshot";
+import { snapshotRows } from "@/lib/content-snapshot";
 import { useProjectStore } from "@/stores/useProjectStore";
 import { api } from '../../../convex/_generated/api';
 import { useMotionBudget } from "@/stores/usePerformanceStore";
@@ -568,9 +568,7 @@ const DesktopSolarSystem = ({
 export function ToolsCarousel() {
   const containerRef = useRef<HTMLElement>(null);
   
-  // Live tools list (the saved snapshot until it answers). The projects come from the list the Projects
-  // section loads, so the page doesn't fetch them twice.
-  const data = useLiveQuery(api.tools.listActive, "tools");
+  const data = snapshotRows<{ name: string; icon_url: string }>("tools");
   const projects = useProjectStore((s) => s.projects);
 
   const { innerRing, middleRing, outerRing } = useMemo(() => {

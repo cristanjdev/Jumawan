@@ -53,7 +53,7 @@ const WORK_STEPS: { title: string; text: string }[] = [
 ];
 
 export function AboutSection() {
-    const { images, loading, fetchImages } = useAboutSectionStore();
+    const { images } = useAboutSectionStore();
     const carouselItems = getAboutCarouselItems(images);
     const [carouselApi, setCarouselApi] = useState<CarouselApi>();
     const [currentSlide, setCurrentSlide] = useState(0);
@@ -88,10 +88,6 @@ export function AboutSection() {
             player.stop();
         };
     }, [carouselApi, slideCount]);
-
-    useEffect(() => {
-        fetchImages();
-    }, [fetchImages]);
 
     const onSelect = useCallback(() => {
         if (!carouselApi) return;
@@ -160,7 +156,7 @@ export function AboutSection() {
                     <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
                         <motion.div variants={itemVariants} className="lg:col-span-5 relative group max-w-md w-full mx-auto lg:max-w-none lg:h-full">
                             <div ref={photoRef} className="relative rounded-2xl overflow-hidden aspect-square lg:aspect-auto lg:h-full lg:min-h-[22rem] shadow-2xl shadow-primary/5 bg-muted/20">
-                                {loading && carouselItems.length === 0 ? (
+                                {carouselItems.length === 0 ? (
                                     <div className="absolute inset-0 flex items-center justify-center">
                                         <div className="h-12 w-12 animate-pulse rounded-full bg-primary/20" aria-hidden />
                                     </div>

@@ -1,7 +1,5 @@
 import { create } from 'zustand';
-import { convexClient } from '@/lib/convexClient';
-import { api } from '../../convex/_generated/api';
-import { snapshotRows, withLocalAssets } from '@/lib/content-snapshot';
+import { snapshotRows } from '@/lib/content-snapshot';
 
 export interface Project {
   _id: string;
@@ -23,26 +21,10 @@ export interface Project {
 
 interface ProjectState {
   projects: Project[];
-  loading: boolean;
-  error: string | null;
-  fetchProjects: () => Promise<void>;
 }
 
-const withId = (rows: any[]): Project[] => withLocalAssets(rows).map((p: any) => ({ ...p, id: p._id }));
-
-// Starts from the saved snapshot; if the live list can't be fetched, the snapshot stays
-export const useProjectStore = create<ProjectState>((set, get) => ({
-  projects: withId(snapshotRows('projects')),
-  loading: false,
-  error: null,
-  fetchProjects: async () => {
-    set({ loading: get().projects.length === 0, error: null });
-    try {
-      const data = await convexClient.query(api.projects.list);
-      set({ projects: withId(data || []), loading: false });
-    } catch (error) {
-      console.warn('Failed to fetch projects:', error);
-      set({ loading: false });
-    }
-  },
+// The saved snapshot of the content (see src/lib/content-snapshot.ts); visitors don't query Convex for it
+export const useProjectStore = create<ProjectState>(() => ({
+  projects: snapshotRows<Project>('projects').map((p) => ({ ...p, id: p._id })),
 }));
+

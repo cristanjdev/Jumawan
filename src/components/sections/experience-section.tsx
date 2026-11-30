@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Briefcase, CircleDot, GraduationCap, Laptop, type LucideIcon } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
 import { TechIcons } from "@/components/ui/tech-icons";
 import { useTechIcon } from "@/hooks/use-tech-icon";
 import {
@@ -135,34 +134,15 @@ function ExperienceDialog({
   );
 }
 
-function CardSkeleton() {
-  return (
-    <div className="rounded-2xl border border-border/30">
-      <div className="space-y-3 p-6 sm:p-7">
-        <Skeleton className="h-4 w-28" />
-        <Skeleton className="!mt-5 h-6 w-3/4" />
-        <Skeleton className="h-4 w-1/3" />
-        <Skeleton className="h-4 w-1/2" />
-      </div>
-      <div className="flex justify-between px-6 pb-6 sm:px-7 sm:pb-7">
-        <Skeleton className="h-6 w-40" />
-        <Skeleton className="h-6 w-16" />
-      </div>
-    </div>
-  );
-}
-
 // ─── section ────────────────────────────────────────────────────────────────
 
 export function ExperienceSection() {
-  const { experiences, loading, fetchExperiences } = useExperienceStore();
+  const { experiences } = useExperienceStore();
   const [selected, setSelected] = useState<WorkExperience | null>(null);
   const { remember, onCloseAutoFocus } = useReturnFocus();
   useScrollLock(selected !== null);
 
   useEffect(() => {
-    fetchExperiences();
-
     convexClient
       .mutation(api.analytics.track, {
         event_type: "page_view",
@@ -170,7 +150,7 @@ export function ExperienceSection() {
         event_data: { section: "experience" },
       })
       .catch((error: unknown) => console.warn("Analytics tracking error:", error));
-  }, [fetchExperiences]);
+  }, []);
 
   const open = (exp: WorkExperience) => {
     remember();
@@ -190,12 +170,7 @@ export function ExperienceSection() {
             </p>
           </motion.div>
 
-          {loading ? (
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              <CardSkeleton />
-              <CardSkeleton />
-            </div>
-          ) : experiences.length === 0 ? (
+          {experiences.length === 0 ? (
             <div className="py-16 text-center">
               <Briefcase className="mx-auto h-8 w-8 text-muted-foreground/40" strokeWidth={1.5} />
               <p className="mt-3 text-sm text-muted-foreground">Work experience will appear here once it's added.</p>

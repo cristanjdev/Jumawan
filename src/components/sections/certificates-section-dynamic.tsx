@@ -3,7 +3,6 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Award, ArrowUpRight, BadgeCheck } from "lucide-react";
-import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { BrowseCard, BrowseDialog } from "@/components/ui/browse-dialog";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
@@ -189,19 +188,6 @@ function CertificateCard({
             </a>
           ) : null}
         </div>
-      </div>
-    </div>
-  );
-}
-
-function CardSkeleton() {
-  return (
-    <div className="overflow-hidden rounded-xl border border-border/30">
-      <Skeleton className="aspect-[3/2] w-full rounded-none" />
-      <div className="space-y-3 p-5">
-        <Skeleton className="h-6 w-4/5" />
-        <Skeleton className="h-4 w-3/5" />
-        <Skeleton className="h-3 w-1/4" />
       </div>
     </div>
   );
@@ -421,7 +407,7 @@ function SeeAllCertificatesModal({
 
 export function CertificatesSection() {
   const shouldReduceMotion = useReducedMotion();
-  const { certificates, loading, fetchCertificates, subscribeToChanges } = useCertificateStore();
+  const { certificates } = useCertificateStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
   const [verificationUrl, setVerificationUrl] = useState<string | null>(null);
@@ -432,9 +418,6 @@ export function CertificatesSection() {
   const { remember: rememberVerify, onCloseAutoFocus: restoreVerifyFocus } = useReturnFocus();
 
   useEffect(() => {
-    fetchCertificates();
-    const unsubscribe = subscribeToChanges();
-
     convexClient
       .mutation(api.analytics.track, {
         event_type: "page_view",
@@ -442,9 +425,7 @@ export function CertificatesSection() {
         event_data: { section: "certificates" },
       })
       .catch((error: unknown) => console.warn("Analytics tracking error:", error));
-
-    return () => unsubscribe();
-  }, [fetchCertificates, subscribeToChanges]);
+  }, []);
 
   // Recognition first, then participation, each by admin-defined order
   const sorted = useMemo(() => {
@@ -520,21 +501,6 @@ export function CertificatesSection() {
       </p>
     </div>
   );
-
-  if (loading) {
-    return (
-      <section id="certificates" className="relative overflow-hidden bg-transparent py-12 sm:py-20">
-        <div className="container mx-auto px-6">
-          {heading}
-          <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {[0, 1, 2].map((i) => (
-              <CardSkeleton key={i} />
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section id="certificates" className="relative overflow-hidden border-none bg-transparent py-12 sm:py-20 outline-none">

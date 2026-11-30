@@ -1,7 +1,5 @@
 import { create } from 'zustand';
-import { convexClient } from '@/lib/convexClient';
-import { api } from '../../convex/_generated/api';
-import { snapshotRows, withLocalAssets } from '@/lib/content-snapshot';
+import { snapshotRows } from '@/lib/content-snapshot';
 
 export interface Achievement {
   title: string;
@@ -31,10 +29,9 @@ export interface Education {
 
 interface EducationState {
   education: Education[];
-  fetchEducation: () => Promise<void>;
 }
 
-/** Shown until (or unless) entries exist in the database */
+/** Shown if the snapshot has no entries */
 const DEFAULT_EDUCATION: Education[] = [
   {
     id: 1,
@@ -90,20 +87,9 @@ const DEFAULT_EDUCATION: Education[] = [
   }
 ];
 
-const withId = (rows: any[]): Education[] => withLocalAssets(rows).map((e: any) => ({ ...e, id: e._id }));
-const saved = withId(snapshotRows('education'));
+// The saved snapshot of the content (see src/lib/content-snapshot.ts); visitors don't query Convex for it
+const saved = snapshotRows<Education & { _id: string }>('education').map((e) => ({ ...e, id: e._id }));
 
-// Starts from the saved snapshot (or the defaults above); if the live list can't be fetched, that stays
-export const useEducationStore = create<EducationState>((set) => ({
+export const useEducationStore = create<EducationState>(() => ({
   education: saved.length > 0 ? saved : DEFAULT_EDUCATION,
-  fetchEducation: async () => {
-    try {
-      const data = await convexClient.query(api.education.list);
-      if (data && data.length > 0) {
-        set({ education: withId(data) });
-      }
-    } catch (error) {
-      console.warn('Failed to fetch education:', error);
-    }
-  },
 }));

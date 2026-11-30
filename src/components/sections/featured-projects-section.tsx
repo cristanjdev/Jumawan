@@ -13,15 +13,10 @@ import { ProjectsModal } from "./projects-section";
 
 export function FeaturedProjectsSection() {
   const shouldReduceMotion = useReducedMotion();
-  const { projects, loading, fetchProjects } = useProjectStore();
+  const { projects } = useProjectStore();
   const { scrollToSection } = useSmoothScroll();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-
-  // All Projects fetches the same list; only fetch here if nothing has been loaded yet
-  useEffect(() => {
-    if (useProjectStore.getState().projects.length === 0 && !useProjectStore.getState().loading) fetchProjects();
-  }, [fetchProjects]);
 
   const featured = useMemo(() => projects.filter((project) => project.featured), [projects]);
 
@@ -72,7 +67,7 @@ export function FeaturedProjectsSection() {
     [shouldReduceMotion],
   );
 
-  if (!loading && featured.length === 0) return null;
+  if (featured.length === 0) return null;
 
   return (
     <section id="featured-projects" className="relative bg-transparent py-12 sm:py-20">

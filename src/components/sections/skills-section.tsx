@@ -220,22 +220,13 @@ function SkillCard({
 // A project in the "See it in" panel opens its details right here.
 
 export function SkillsSection() {
-  const { skillCategories, fetchCategories } = useSkillStore();
-  const { projects, fetchProjects } = useProjectStore();
+  const { skillCategories } = useSkillStore();
+  const { projects } = useProjectStore();
   const { scrollToSection } = useSmoothScroll();
   const iconFor = useTechIcon();
   const [openProject, setOpenProject] = useState<number | null>(null);
 
   useScrollLock(openProject !== null);
-
-  useEffect(() => {
-    fetchCategories();
-  }, [fetchCategories]);
-
-  // The Projects section loads the list too; this only covers the case where it has not yet
-  useEffect(() => {
-    if (projects.length === 0) fetchProjects();
-  }, [projects.length, fetchProjects]);
 
   // Every title uses one size, worked out from the longest, so none wraps and they all match.
   // The title font runs about 0.51em per character (measured), so 0.53 leaves a small margin; the icon and its gap take 2.25rem.

@@ -21,8 +21,6 @@ import {
   WandSparkles,
   LucideIcon,
 } from "lucide-react";
-import { convexClient } from '@/lib/convexClient';
-import { api } from '../../convex/_generated/api';
 import { snapshotRows } from '@/lib/content-snapshot';
 
 export interface SkillCategory {
@@ -81,7 +79,7 @@ const COLOR_MAP: Record<string, string> = {
   navy: "text-navy-300",
 };
 
-// Shown if neither the saved snapshot nor the live list has any. Keep it in step with the cards in the admin.
+// Shown if the saved snapshot has none. Keep it in step with the cards in the admin.
 const DEFAULT_CATEGORIES: SkillCategory[] = [
   {
     title: "Web Applications", icon: AppWindow, color: "text-sky-600 dark:text-sky-400",
@@ -136,31 +134,11 @@ function mapRowToCategory(row: SkillCategoryRow): SkillCategory {
 
 interface SkillState {
   skillCategories: SkillCategory[];
-  loading: boolean;
-  fetchCategories: () => Promise<void>;
 }
 
+// The saved snapshot of the content (see src/lib/content-snapshot.ts); visitors don't query Convex for it
 const savedCategories = snapshotRows<SkillCategoryRow>('skillCategories').map(mapRowToCategory);
 
-// Starts from the saved snapshot; if the live list can't be fetched, what's shown stays
-export const useSkillStore = create<SkillState>((set, get) => ({
+export const useSkillStore = create<SkillState>(() => ({
   skillCategories: savedCategories.length > 0 ? savedCategories : DEFAULT_CATEGORIES,
-  loading: false,
-
-  fetchCategories: async () => {
-    set({ loading: true });
-
-    try {
-      const data = await convexClient.query(api.skillCategories.listActive);
-
-      const list = Array.isArray(data) && data.length > 0
-        ? (data as unknown as SkillCategoryRow[]).map(mapRowToCategory)
-        : DEFAULT_CATEGORIES;
-
-      set({ skillCategories: list, loading: false });
-    } catch (error) {
-      console.warn('Failed to fetch skill categories:', error);
-      set({ skillCategories: get().skillCategories, loading: false });
-    }
-  },
 }));
