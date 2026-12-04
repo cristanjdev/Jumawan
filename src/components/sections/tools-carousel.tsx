@@ -197,7 +197,7 @@ const MobileToolsLayout = ({
 }) => {
   const { ambient } = useMotionBudget();
   const layoutRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(layoutRef, { margin: "100px 0px" });
+  const inView = useInView(layoutRef); // animate only while on screen
   const pageVisible = usePageVisible();
   const active = inView && pageVisible;
   const scrollVelocity = useScrollVelocity(active);
@@ -390,7 +390,7 @@ const DesktopSolarSystem = ({
   containerRef: React.RefObject<HTMLElement>;
 }) => {
   const { tier, ambient, rich } = useMotionBudget();
-  const inView = useInView(containerRef, { margin: "200px 0px" });
+  const inView = useInView(containerRef); // animate only while on screen
   const pageVisible = usePageVisible();
   const active = inView && pageVisible;
   const loop = ambient && active;

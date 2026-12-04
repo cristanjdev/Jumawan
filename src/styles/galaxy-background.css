@@ -236,6 +236,13 @@ html[data-perf="medium"] .nebula-glow {
   will-change: auto;
 }
 
+/* Medium: stars hold still too. The twinkle is a page-tall layer fading forever, so the screen is redrawn every frame
+   even when nothing else moves, and over Certificates' faded carousel edges that held integrated graphics near 80fps */
+html[data-perf="medium"] .stars-layer-3 {
+  animation: none;
+  opacity: 0.8;
+}
+
 /* Low: drop the blurred nebulas entirely and keep the starfield as plain static paint */
 html[data-perf="low"] .nebula-wrapper {
   display: none;

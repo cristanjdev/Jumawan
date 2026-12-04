@@ -108,7 +108,9 @@ export function ToolsOrbit3D({
   const near = useInView(wrapRef, { margin: "800px 0px", once: true });
   const idle = useIdleAfterLoad(IDLE_BUILD_DELAY_MS);
   const ready = near || idle;
-  const inView = useInView(wrapRef, { margin: "100px 0px" });
+  // Draw only while some of it is actually on screen: with a margin it kept rendering (bloom and all) just above
+  // Certificates, out of sight, and cost that section its frame rate on integrated graphics
+  const inView = useInView(wrapRef);
   const pageVisible = usePageVisible();
   const dark = useThemeStore((s) => s.theme) === "dark";
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });

@@ -138,7 +138,7 @@ export function ContactSection() {
               viewport={{ once: true }}
               className="text-center lg:col-span-5 lg:pt-2 lg:text-left"
             >
-              <h2 className="whitespace-nowrap text-[clamp(1.3rem,5.9vw,2.25rem)] font-bold tracking-tight text-cyan-500 dark:text-cyan-400 lg:whitespace-normal lg:text-[2.75rem] lg:leading-[1.12]">
+              <h2 className="whitespace-nowrap text-[clamp(1.3rem,5.9vw,2.25rem)] font-bold tracking-tight text-cyan-400 lg:whitespace-normal lg:text-[2.75rem] lg:leading-[1.12]">
                 Let's Start a Conversation
               </h2>
 
