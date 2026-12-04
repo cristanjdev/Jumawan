@@ -251,8 +251,15 @@ All colors MUST be HSL.
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
     -webkit-overflow-scrolling: touch;
-    /* Smooth theme transitions */
-    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Atomic single-frame theme swap: prevents mismatched 150ms/300ms/500ms CSS transitions
+     from causing ghost text flicker on navbar buttons while keeping the 3D toggle icon fluid */
+  html.theme-switching *:not([data-theme-toggle]):not([data-theme-toggle] *),
+  html.theme-switching *::before,
+  html.theme-switching *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
   }
 
   h1,

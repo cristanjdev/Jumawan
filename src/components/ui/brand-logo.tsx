@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 // very first paint and swaps instantly with the theme toggle (no store subscription, no flash).
 // The hidden one is display:none, so with lazy loading it isn't fetched until the theme needs it.
 export function BrandLogo({ className, alt = "CJ logo" }: { className?: string; alt?: string }) {
-  const shared = { draggable: false, loading: "lazy" as const, decoding: "async" as const, width: 616, height: 606 };
+  const shared = { draggable: false, loading: "eager" as const, decoding: "async" as const, width: 616, height: 606 };
   // Display classes go last so a caller's `block` can't override the theme switch
   return (
     <>

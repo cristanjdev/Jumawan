@@ -1,6 +1,14 @@
 .portfolio-chat {
+  --chat-bg: #020617;
   font-size: 1rem;
   line-height: 1.6;
+  background-color: var(--chat-bg);
+  background-image: radial-gradient(ellipse 85% 42% at 50% -10%, rgba(56, 189, 248, 0.16), transparent 70%);
+}
+
+.light .portfolio-chat {
+  --chat-bg: #ffffff;
+  background-image: radial-gradient(ellipse 85% 42% at 50% -10%, rgba(14, 165, 233, 0.13), transparent 72%);
 }
 
 /* Desktop: a floating window in the bottom-right corner, over the chat button */
@@ -8,6 +16,36 @@
   width: min(32rem, calc(100vw - 3rem));
   height: min(40rem, calc(100dvh - 5rem));
   transform-origin: bottom right;
+  box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.light .portfolio-chat.chat-docked {
+  box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Seamless composer dock: soft top fade for scrolled messages without a hard divider line */
+.portfolio-chat .chat-dock {
+  background-color: transparent;
+}
+.portfolio-chat .chat-dock::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 1.5rem;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--chat-bg), transparent);
+}
+
+.portfolio-chat .chat-about {
+  background-color: var(--chat-bg);
+  background-image: radial-gradient(ellipse 85% 45% at 50% -15%, rgba(56, 189, 248, 0.15), transparent 72%);
+  box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.light .portfolio-chat .chat-about {
+  background-image: radial-gradient(ellipse 85% 45% at 50% -15%, rgba(14, 165, 233, 0.12), transparent 72%);
+  box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
 .portfolio-chat .chat-title {

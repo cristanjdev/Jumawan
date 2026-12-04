@@ -11,20 +11,19 @@ interface OrbitTool {
 
 // A logo lights up while the mouse is over it, or after a tap on a touch screen (which has no hover). The hover
 // styles only apply where there is a real hover, so a tap doesn't leave a logo stuck lit once the orbit moves on.
-// Every class is written out in full: Tailwind only generates classes it can find as whole words in the source.
+// Light mode rests with a crisp subtle elevation shadow (saving the sky-blue glow for hover/active), while dark mode
+// keeps its luminous cyan halo. Hover scale itself is smoothly damped in orbit-scene.ts.
 const LOGO_CLASS = [
-  "h-full w-full object-contain transition-[filter,transform] duration-200",
-  "[filter:drop-shadow(0_0_0.6px_rgba(15,23,42,0.7))_drop-shadow(0_0_4px_rgba(6,182,212,0.85))_drop-shadow(0_0_10px_rgba(6,182,212,0.45))]",
-  "dark:[filter:drop-shadow(0_0_0.8px_rgba(255,255,255,0.95))_drop-shadow(0_0_0.8px_rgba(255,255,255,0.7))_drop-shadow(0_0_6px_rgba(47,200,255,0.6))]",
-  "[@media(hover:hover)]:group-hover:scale-110",
-  "[@media(hover:hover)]:group-hover:[filter:drop-shadow(0_0_0.6px_rgba(15,23,42,0.7))_drop-shadow(0_0_6px_rgba(6,182,212,1))_drop-shadow(0_0_16px_rgba(6,182,212,0.75))]",
-  "dark:[@media(hover:hover)]:group-hover:[filter:drop-shadow(0_0_0.8px_rgba(255,255,255,0.95))_drop-shadow(0_0_0.8px_rgba(255,255,255,0.7))_drop-shadow(0_0_12px_rgba(47,200,255,0.95))]",
-  "group-data-[active=true]:scale-110",
-  "group-data-[active=true]:[filter:drop-shadow(0_0_0.6px_rgba(15,23,42,0.7))_drop-shadow(0_0_6px_rgba(6,182,212,1))_drop-shadow(0_0_16px_rgba(6,182,212,0.75))]",
-  "dark:group-data-[active=true]:[filter:drop-shadow(0_0_0.8px_rgba(255,255,255,0.95))_drop-shadow(0_0_0.8px_rgba(255,255,255,0.7))_drop-shadow(0_0_12px_rgba(47,200,255,0.95))]",
+  "h-full w-full object-contain transition-[filter] duration-300 ease-out",
+  "[filter:drop-shadow(0_0_0.5px_rgba(15,23,42,0.42))_drop-shadow(0_5px_10px_rgba(15,23,42,0.14))]",
+  "dark:[filter:drop-shadow(0_0_0.8px_rgba(255,255,255,0.92))_drop-shadow(0_0_5px_rgba(47,200,255,0.52))]",
+  "[@media(hover:hover)]:group-hover:[filter:drop-shadow(0_0_0.6px_rgba(15,23,42,0.55))_drop-shadow(0_0_8px_rgba(2,132,199,0.55))_drop-shadow(0_8px_18px_rgba(2,132,199,0.28))]",
+  "dark:[@media(hover:hover)]:group-hover:[filter:drop-shadow(0_0_0.8px_rgba(255,255,255,0.95))_drop-shadow(0_0_12px_rgba(47,200,255,0.95))]",
+  "group-data-[active=true]:[filter:drop-shadow(0_0_0.6px_rgba(15,23,42,0.55))_drop-shadow(0_0_8px_rgba(2,132,199,0.55))_drop-shadow(0_8px_18px_rgba(2,132,199,0.28))]",
+  "dark:group-data-[active=true]:[filter:drop-shadow(0_0_0.8px_rgba(255,255,255,0.95))_drop-shadow(0_0_12px_rgba(47,200,255,0.95))]",
 ].join(" ");
 const NAME_CLASS = [
-  "pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded-full border border-sky-500/30 bg-white/95 px-2.5 py-1 text-xs font-semibold text-slate-800 opacity-0 transition duration-200",
+  "pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 -translate-y-1 whitespace-nowrap rounded-full border border-sky-500/30 bg-white/95 px-2.5 py-1 text-xs font-semibold text-slate-800 shadow-sm opacity-0 transition-all duration-300 ease-out",
   "dark:border-[rgba(90,200,255,0.45)] dark:bg-[rgba(6,20,48,0.92)] dark:text-[#e6f6ff]",
   "[@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100",
   "group-data-[active=true]:translate-y-0 group-data-[active=true]:opacity-100",
@@ -108,8 +107,6 @@ export function ToolsOrbit3D({
   const [tapped, setTapped] = useState<string | null>(null);
   const near = useInView(wrapRef, { margin: "800px 0px", once: true });
   const idle = useIdleAfterLoad(IDLE_BUILD_DELAY_MS);
-  // One flag that only ever turns on: if it were both values, the section coming close after the idle build
-  // would change the effect's inputs and throw the finished scene away to build it again
   const ready = near || idle;
   const inView = useInView(wrapRef, { margin: "100px 0px" });
   const pageVisible = usePageVisible();
@@ -118,13 +115,10 @@ export function ToolsOrbit3D({
   const hasTools = rings.some((ring) => ring.length > 0);
   const ringCount = rings.length;
 
-  // Values the scene reads after it is created, kept current without rebuilding it
   const live = useRef({ active: false, dark, onUnavailable });
   live.current = { active: inView && pageVisible, dark, onUnavailable };
 
   useEffect(() => {
-    // Built in idle time after the page loads, or when the section comes close if that happens first. Setting up
-    // the scene blocks the page for a moment, which used to show as a hitch in the middle of a scroll.
     if (!ready || !hasTools) return;
     let cancelled = false;
 
@@ -156,7 +150,6 @@ export function ToolsOrbit3D({
     };
   }, [ready, hasTools, ringCount, quality, reduceMotion, scrollYProgress]);
 
-  // Tools added, removed or reordered: put the new logos on the orbits
   useEffect(() => {
     const wrap = wrapRef.current;
     if (wrap) sceneRef.current?.setLogos(collectLogos(wrap, ringCount));
@@ -170,7 +163,6 @@ export function ToolsOrbit3D({
     sceneRef.current?.setDark(dark);
   }, [dark]);
 
-  // A tapped logo holds the orbit still and stays lit for a moment, until another tap or the time is up
   useEffect(() => {
     if (!tapped) return;
     const timer = window.setTimeout(() => setTapped(null), TAP_HOLD_MS);
@@ -190,7 +182,6 @@ export function ToolsOrbit3D({
     return { x: event.clientX - rect.left, y: event.clientY - rect.top, rect };
   };
 
-  // The orbit leans toward the mouse; on a touch screen it leans toward a finger while it is down
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const scene = sceneRef.current;
     const mouse = event.pointerType === "mouse";
@@ -208,7 +199,6 @@ export function ToolsOrbit3D({
     }
   };
 
-  /** A finger lifted (or taken over by a scroll): the orbit settles back */
   const onTouchEnd = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") sceneRef.current?.setPointer(0, 0);
   };
@@ -217,7 +207,6 @@ export function ToolsOrbit3D({
     const scene = sceneRef.current;
     const { x, y } = local(event);
     if (scene?.isOverCore(x, y)) scene.pulse();
-    // A tap anywhere but on a logo puts the lit one out
     if (event.pointerType !== "mouse" && !(event.target as HTMLElement).closest("li[data-tool]")) setTapped(null);
   };
 
@@ -256,8 +245,6 @@ export function ToolsOrbit3D({
                 setTapped(tool.name);
               }}
             >
-              {/* No badge: the logo itself glows. A hairline contour keeps white logos visible on the light page and
-                  black ones on the dark one; the soft halo behind it is cyan on dark and sky blue on light. */}
               <img src={tool.image} alt={tool.name} className={LOGO_CLASS} draggable={false} decoding="async" />
               <span data-name className={NAME_CLASS}>
                 {tool.name}

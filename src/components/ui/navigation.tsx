@@ -2,12 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Github, Sun, Moon, Home, User, FolderKanban, Mail } from "lucide-react";
+import { Home, User, FolderKanban, Mail } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
-import { useThemeStore } from "@/stores/useThemeStore";
 import { BrandLogo } from "@/components/ui/brand-logo";
-import { MessengerChat } from "@/components/ui/messenger-chat";
+import { ThemeToggle3D } from "@/components/ui/theme-toggle-3d";
 
 const navigationItems = [
   { name: "Home", href: "#home", icon: Home },
@@ -22,7 +21,6 @@ export function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const { scrollToSection: smoothScrollTo, scrollToTop } = useSmoothScroll();
-  const { theme, toggleTheme } = useThemeStore();
 
   // When a nav link is clicked, lock the active section so scroll events
   // don't cause the indicator to jump through intermediate sections.
@@ -100,7 +98,7 @@ export function Navigation() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1.2, type: "spring", stiffness: 80, damping: 20 }}
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
+        "fixed top-0 left-0 right-0 z-50 transition-[background-color,box-shadow,padding] duration-300",
         isScrolled
           ? "bg-[var(--surface-nav)] backdrop-blur-md shadow-lg py-0 md:py-2"
           : "bg-transparent py-0 md:py-4"
@@ -119,47 +117,24 @@ export function Navigation() {
           </motion.div>
 
           <div className="flex items-center gap-2 md:gap-8">
-            {navigationItems.map((item) => (
-              <button
-                key={item.name}
-                onClick={() => scrollToSection(item.href)}
-                className={cn(
-                  "group relative hidden text-sm font-medium transition-colors hover:text-primary md:block",
-                  activeSection === item.href.substring(1)
-                    ? "text-primary"
-                    : "text-foreground/80"
-                )}
-              >
-                {item.name}
-                <span className={cn(
-                  "absolute -bottom-1 left-0 w-0 h-0.5 bg-primary transition-all duration-300 group-hover:w-full",
-                  activeSection === item.href.substring(1) && "w-full"
-                )} />
-              </button>
-            ))}
+            {navigationItems.map((item) => {
+              const isActive = activeSection === item.href.substring(1);
+              return (
+                <button
+                  key={item.name}
+                  onClick={() => scrollToSection(item.href)}
+                  className={cn(
+                    "hidden text-sm font-medium transition-colors hover:text-primary md:block",
+                    isActive ? "font-semibold text-primary" : "text-foreground/75"
+                  )}
+                >
+                  {item.name}
+                </button>
+              );
+            })}
 
-            {/* Theme Toggle */}
-            <button
-              onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground/70 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:h-auto md:w-auto"
-            >
-              {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            </button>
-
-            {/* Social Icons */}
-            <div className="flex items-center gap-4 md:ml-2 md:border-l md:border-border/20 md:pl-6">
-              <a
-                href="https://github.com/cristanjdev"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-                className="hidden text-foreground/70 transition-colors hover:text-primary md:block"
-              >
-                <Github className="h-5 w-5" />
-              </a>
-              <MessengerChat />
-            </div>
+            {/* Plain 3D Light / Dark Mode Toggle */}
+            <ThemeToggle3D />
           </div>
         </div>
       </nav>

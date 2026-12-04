@@ -1,9 +1,10 @@
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ArrowUpRight, Award, Bot, BriefcaseBusiness, ChevronRight, CircleAlert, Code2, Cpu, FolderOpen, MessageCircle, RotateCcw, SendHorizontal, ShieldCheck, X, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, Bot, BriefcaseBusiness, ChevronRight, CircleAlert, Code2, Cpu, FolderOpen, Github, MessageCircle, RotateCcw, SendHorizontal, ShieldCheck, X, Zap } from "lucide-react";
 import { browserBot, type BrowserBundle } from "@/lib/chatbot/bot";
 import type { Card, ChatEngine, Reply, ReplyLink } from "@/lib/chatbot/engine";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { MessengerChat, MessengerIcon } from "@/components/ui/messenger-chat";
 import { requestOpenDetails } from "@/lib/open-details";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { cn } from "@/lib/utils";
@@ -54,12 +55,14 @@ async function askServer(question: string, context: Reply["context"]): Promise<R
 }
 
 const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+const GITHUB_URL = "https://github.com/cristanjdev";
 
 // ---- The panel -----------------------------------------------------------------------------------------
 
 export default function ChatbotPanel({ open, docked }: { open: boolean; docked: boolean }) {
   const { messages, context, busy, add, setContext, setBusy, setOpen, reset } = useChatStore();
   const [draft, setDraft] = useState("");
+  const [messengerOpen, setMessengerOpen] = useState(false);
   const [viewport, setViewport] = useState<{ top: number; height: number }>();
   const listRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -69,7 +72,11 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
   const { scrollToSection } = useSmoothScroll();
 
   useEffect(() => {
-    if (open) void browserEngine();
+    if (open) {
+      void browserEngine();
+    } else {
+      setMessengerOpen(false);
+    }
   }, [open]);
 
   // Mobile keyboards can shrink or pan the visual viewport while leaving the layout viewport intact.
@@ -187,9 +194,9 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
         onInteractOutside={(event) => event.preventDefault()}
         style={docked ? undefined : viewport}
         className={cn(
-          "portfolio-chat fixed flex min-h-0 flex-col overflow-hidden bg-[var(--surface-modal)] font-sans font-normal text-foreground outline-none",
+          "portfolio-chat fixed flex min-h-0 flex-col overflow-hidden font-sans font-normal text-foreground outline-none",
           docked
-            ? "chat-docked bottom-6 right-6 z-[60] rounded-2xl border border-[var(--modal-btn-border)] shadow-[0_24px_64px_-12px_rgba(0,0,0,0.55)]"
+            ? "chat-docked bottom-6 right-6 z-[60] rounded-2xl border border-[var(--modal-btn-border)]"
             : "chat-sheet inset-x-0 top-0 z-[60] h-[100dvh] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]",
         )}
       >
@@ -199,7 +206,11 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
             <Dialog.Title ref={titleRef} tabIndex={-1} className="chat-title truncate outline-none">
               Cristan Jade Jumawan
             </Dialog.Title>
-            <AboutThisChat panel={panel} />
+            <AboutThisChat
+              panel={panel}
+              onOpenMessenger={() => setMessengerOpen(true)}
+              onOpenContact={() => openLink({ label: "Contact form", href: "#contact" })}
+            />
             <Dialog.Description className="sr-only">Ask me about my projects, skills and experience.</Dialog.Description>
           </div>
           <div className="-mr-1 flex items-center">
@@ -226,7 +237,12 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
         <div ref={attachTranscript} role="region" aria-label="Chat messages and suggestions" tabIndex={0} className="chat-transcript min-h-0 flex-1 overflow-y-auto overscroll-contain p-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary">
           {isWelcome && (
             <div className="chat-welcome chat-enter pb-5 pt-1">
-              <h3 className="chat-welcome-title">Hi, I'm Cristan.</h3>
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="chat-welcome-title">Hi, I'm Cristan.</h3>
+                <span className="shrink-0 rounded-[4px] border border-foreground/15 bg-foreground/[0.04] px-2 py-[4px] text-[10px] font-semibold uppercase leading-none tracking-[0.14em] text-muted-foreground">
+                  BETA
+                </span>
+              </div>
               <p className="chat-body mt-2 text-muted-foreground">Ask me about my projects, skills, experience, or how to reach me.</p>
             </div>
           )}
@@ -272,41 +288,87 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
           ) : null}
         </div>
 
-        <form onSubmit={onSubmit} className={cn("shrink-0 px-5 pt-1", docked ? "pb-5" : "pb-[calc(1.25rem+env(safe-area-inset-bottom))]")}>
-          <div className="flex items-center gap-2 rounded-xl border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] py-1.5 pl-2 pr-1.5 transition-colors focus-within:border-primary/70">
-            <input
-              ref={inputRef}
-              value={draft}
-              onChange={(e) => setDraft(e.target.value)}
-              maxLength={300}
-              enterKeyHint="send"
-              placeholder="Ask me a question…"
-              aria-label="Your question"
-              className="chat-input min-w-0 flex-1 bg-transparent px-2 py-2 outline-none placeholder:text-muted-foreground"
-            />
+        <div
+          className={cn(
+            "chat-dock relative shrink-0 px-4 pt-2 sm:px-5",
+            docked ? "pb-4" : "pb-[calc(1rem+env(safe-area-inset-bottom))]",
+          )}
+        >
+          <form onSubmit={onSubmit}>
+            <div className="flex items-center gap-2 rounded-[14px] border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] py-1.5 pl-3.5 pr-1.5 transition-[border-color,box-shadow] focus-within:border-primary/60 focus-within:ring-[3px] focus-within:ring-primary/15">
+              <input
+                ref={inputRef}
+                value={draft}
+                onChange={(e) => setDraft(e.target.value)}
+                maxLength={300}
+                enterKeyHint="send"
+                placeholder="Ask me a question…"
+                aria-label="Your question"
+                className="chat-input min-w-0 flex-1 bg-transparent py-1.5 outline-none placeholder:text-muted-foreground"
+              />
+              <button
+                type="submit"
+                disabled={!draft.trim() || busy}
+                aria-label="Send"
+                title="Send"
+                className="grid size-10 shrink-0 place-items-center rounded-lg text-primary transition-colors enabled:hover:text-primary/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:text-muted-foreground/50"
+              >
+                <SendHorizontal className="size-[1.125rem]" strokeWidth={2.25} aria-hidden="true" />
+              </button>
+            </div>
+          </form>
+
+          {/* Direct channels: equal 2-column Messenger modal & GitHub profile */}
+          <div className="mt-2.5 grid grid-cols-2 gap-2.5">
             <button
-              type="submit"
-              disabled={!draft.trim() || busy}
-              aria-label="Send"
-              title="Send"
-              className="grid size-10 shrink-0 place-items-center rounded-lg text-primary transition-colors enabled:hover:text-primary/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:cursor-not-allowed disabled:text-muted-foreground/50"
+              type="button"
+              onClick={() => setMessengerOpen(true)}
+              aria-label="Chat with me on Messenger"
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-3 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
-              <SendHorizontal className="size-[1.125rem]" strokeWidth={2.25} aria-hidden="true" />
+              <span className="relative flex items-center">
+                <MessengerIcon outline className="size-4" />
+                <span
+                  aria-hidden="true"
+                  className="absolute -right-0.5 -top-0.5 size-1.5 rounded-full bg-sky-500 ring-[1.5px] ring-[var(--chat-bg)] dark:bg-cyan-400"
+                />
+              </span>
+              <span>Messenger</span>
             </button>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="View my GitHub profile (opens in a new tab)"
+              className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-3 py-2 text-[13px] font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Github className="size-4" aria-hidden="true" />
+              <span>GitHub</span>
+              <ArrowUpRight className="size-3.5 opacity-60" aria-hidden="true" />
+            </a>
           </div>
-        </form>
+        </div>
+
+        <MessengerChat open={messengerOpen} onOpenChange={setMessengerOpen} trigger={null} />
       </Dialog.Content>
     </Dialog.Portal>
   );
 }
 
 /** The "!" next to my name: a small window, centered inside the chat (which blurs behind it), explaining the chat in plain words */
-function AboutThisChat({ panel }: { panel: HTMLElement | null }) {
-  // For everyone: three short points in a row
+function AboutThisChat({
+  panel,
+  onOpenMessenger,
+  onOpenContact,
+}: {
+  panel: HTMLElement | null;
+  onOpenMessenger: () => void;
+  onOpenContact: () => void;
+}) {
   const points = [
-    { icon: Zap, title: "Instant", text: "Answers right away, in my own words." },
+    { icon: Zap, title: "Instant", text: "Answers right away, written in my own words." },
     { icon: Bot, title: "Automatic", text: "I'm not typing these replies live." },
-    { icon: ShieldCheck, title: "Private", text: "Your questions aren't saved." },
+    { icon: ShieldCheck, title: "Private", text: "Your questions aren't saved or logged." },
   ];
   return (
     <Dialog.Root>
@@ -319,7 +381,7 @@ function AboutThisChat({ panel }: { panel: HTMLElement | null }) {
         <CircleAlert className="size-4" aria-hidden="true" />
       </Dialog.Trigger>
       <Dialog.Portal container={panel}>
-        <Dialog.Overlay className="chat-fade absolute inset-0 z-20 bg-black/40 backdrop-blur-md" />
+        <Dialog.Overlay className="chat-fade absolute inset-0 z-20 bg-black/45 backdrop-blur-md" />
         <Dialog.Content
           // Focus the window itself, so "Got it" doesn't open with a focus ring
           onOpenAutoFocus={(event) => {
@@ -327,43 +389,88 @@ function AboutThisChat({ panel }: { panel: HTMLElement | null }) {
             (event.currentTarget as HTMLElement).focus();
           }}
           tabIndex={-1}
-          className="absolute inset-0 z-30 m-auto h-fit max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-[30rem] overflow-y-auto rounded-2xl border border-[var(--modal-btn-border)] bg-[var(--surface-modal)] p-5 text-center text-foreground shadow-[0_24px_64px_-16px_rgba(0,0,0,0.6)] chat-about outline-none sm:p-6 sm:px-7">
-          <AssistantMark className="mx-auto size-12 ring-2 ring-primary/25" size={48} />
-          <Dialog.Title className="mt-3 text-xl font-semibold tracking-tight">How this chat works</Dialog.Title>
-          <Dialog.Description className="mx-auto mt-1.5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            A quick way to learn about my work, any time of day.
-          </Dialog.Description>
+          className="chat-about absolute inset-0 z-30 m-auto h-fit max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-[29rem] overflow-y-auto rounded-[18px] border border-[var(--modal-btn-border)] p-5 text-left text-foreground outline-none sm:p-6"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-3">
+              <AssistantMark className="size-9 ring-2 ring-primary/20" size={36} />
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <Dialog.Title className="text-[1.0625rem] font-semibold leading-snug tracking-tight">
+                    How this chat works
+                  </Dialog.Title>
+                  <span className="shrink-0 rounded-[4px] border border-foreground/15 bg-foreground/[0.04] px-2 py-[4px] text-[10px] font-semibold uppercase leading-none tracking-[0.14em] text-muted-foreground">
+                    BETA
+                  </span>
+                </div>
+                <Dialog.Description className="mt-0.5 text-[13px] leading-snug text-muted-foreground">
+                  A quick way to explore my work, any time.
+                </Dialog.Description>
+              </div>
+            </div>
+            <Dialog.Close
+              type="button"
+              aria-label="Close"
+              title="Close"
+              className="-mr-1 -mt-1 grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-[var(--modal-btn-bg)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <X className="size-4" aria-hidden="true" />
+            </Dialog.Close>
+          </div>
 
-          <ul className="mt-5 grid gap-3 sm:grid-cols-3">
+          <ul className="mt-5 space-y-3">
             {points.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex flex-col items-center rounded-xl border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-3 py-3">
-                <span className="flex items-center justify-center gap-2">
-                  <Icon className="size-4 shrink-0 text-primary" aria-hidden="true" />
-                  <span className="text-sm font-semibold">{title}</span>
-                </span>
-                <span className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</span>
+              <li key={title} className="flex items-baseline gap-2.5 text-[13.5px] leading-relaxed">
+                <Icon className="size-4 shrink-0 translate-y-[2.5px] text-primary" aria-hidden="true" />
+                <span className="w-20 shrink-0 font-semibold text-foreground">{title}</span>
+                <span className="min-w-0 flex-1 text-muted-foreground">{text}</span>
               </li>
             ))}
           </ul>
 
           {/* For technical visitors: what's actually running */}
-          <div className="mt-3 rounded-xl border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-4 py-3">
-            <p className="flex items-center justify-center gap-2 text-sm font-semibold">
+          <div className="mt-5 rounded-xl border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-4 py-3.5">
+            <p className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
               <Cpu className="size-4 shrink-0 text-primary" aria-hidden="true" />
               How it's built
             </p>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-              A small model I built and trained myself, with no ChatGPT or paid AI behind it. It runs mostly in your browser and
+            <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+              A small custom model I trained myself — no ChatGPT or paid AI behind it. Runs mostly in your browser and
               retrains whenever I update the site.
             </p>
           </div>
 
-          <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
-            Want to talk with me directly? Message me on Messenger or through the contact form.
-          </p>
-          <Dialog.Close type="button" className="mt-4 inline-flex h-11 min-w-32 items-center justify-center rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground transition-[filter] hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background">
-            Got it
-          </Dialog.Close>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-[13px] leading-relaxed text-muted-foreground">
+              Need me directly?{" "}
+              <Dialog.Close asChild>
+                <button
+                  type="button"
+                  onClick={onOpenMessenger}
+                  className="rounded-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  Messenger
+                </button>
+              </Dialog.Close>{" "}
+              or{" "}
+              <Dialog.Close asChild>
+                <button
+                  type="button"
+                  onClick={onOpenContact}
+                  className="rounded-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  contact form
+                </button>
+              </Dialog.Close>
+              .
+            </p>
+            <Dialog.Close
+              type="button"
+              className="inline-flex h-9 items-center justify-center rounded-[10px] border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-4 text-[13px] font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              Got it
+            </Dialog.Close>
+          </div>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
