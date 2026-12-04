@@ -487,8 +487,8 @@ export function CertificatesSection() {
   );
 
   const heading = (
-    <div className="mx-auto mb-16 flex w-fit flex-col items-center">
-      <h2 className="mb-4 text-center text-[clamp(1.5rem,7.2vw,2.25rem)] font-bold md:text-5xl">
+    <div className="mx-auto mb-16 flex w-full flex-col items-center">
+      <h2 className="mb-4 whitespace-nowrap text-center text-[clamp(1.0625rem,5.4vw,2.25rem)] font-bold tracking-tight md:text-5xl">
         <span className="text-cyan-400">Certificates & Achievements</span>
       </h2>
       <p className="mx-auto max-w-2xl text-center text-base sm:text-lg font-medium text-muted-foreground">

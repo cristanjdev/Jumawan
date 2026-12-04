@@ -56,10 +56,11 @@
   letter-spacing: -0.015em;
 }
 
-/* Small phones: keep the full name on one line next to the photo and the header buttons */
+/* Small phones (e.g. 360px): keep the full name on one line next to the photo and header buttons */
 @media (max-width: 420px) {
   .portfolio-chat .chat-title {
-    font-size: 1rem;
+    font-size: 0.9375rem;
+    letter-spacing: -0.02em;
   }
 }
 

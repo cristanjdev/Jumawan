@@ -178,7 +178,7 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
 
   const last = messages[messages.length - 1];
   const isWelcome = messages.length === 1;
-  const headerButton = "grid size-11 shrink-0 place-items-center rounded-xl text-muted-foreground transition-colors enabled:hover:bg-[var(--modal-btn-bg)] enabled:hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary disabled:opacity-40";
+  const headerButton = "grid size-9 shrink-0 place-items-center rounded-xl text-muted-foreground transition-colors enabled:hover:bg-[var(--modal-btn-bg)] enabled:hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary disabled:opacity-40 sm:size-11";
 
   return (
     <Dialog.Portal>
@@ -200,9 +200,9 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
             : "chat-sheet inset-x-0 top-0 z-[60] h-[100dvh] pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)] pt-[env(safe-area-inset-top)]",
         )}
       >
-        <div className="flex shrink-0 items-center gap-2.5 border-b border-[var(--modal-btn-border)] py-4 pl-4 pr-3 sm:gap-3 sm:px-5">
-          <AssistantMark className="size-10 ring-2 ring-primary/25" size={40} />
-          <div className="flex min-w-0 flex-1 items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-2 border-b border-[var(--modal-btn-border)] py-3.5 pl-3.5 pr-2.5 sm:gap-3 sm:px-5 sm:py-4">
+          <AssistantMark className="size-9 ring-2 ring-primary/25 sm:size-10" size={40} />
+          <div className="flex min-w-0 flex-1 items-center gap-1 sm:gap-1.5">
             <Dialog.Title ref={titleRef} tabIndex={-1} className="chat-title truncate outline-none">
               Cristan Jade Jumawan
             </Dialog.Title>
@@ -389,21 +389,21 @@ function AboutThisChat({
             (event.currentTarget as HTMLElement).focus();
           }}
           tabIndex={-1}
-          className="chat-about absolute inset-0 z-30 m-auto h-fit max-h-[calc(100%-2rem)] w-[calc(100%-2rem)] max-w-[29rem] overflow-y-auto rounded-[18px] border border-[var(--modal-btn-border)] p-5 text-left text-foreground outline-none sm:p-6"
+          className="chat-about absolute inset-0 z-30 m-auto h-fit max-h-[calc(100%-2rem)] w-[calc(100%-1.5rem)] max-w-[29rem] overflow-y-auto rounded-[18px] border border-[var(--modal-btn-border)] p-4 text-left text-foreground outline-none sm:w-[calc(100%-2rem)] sm:p-6"
         >
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <AssistantMark className="size-9 ring-2 ring-primary/20" size={36} />
+          <div className="flex items-start justify-between gap-2 sm:gap-3">
+            <div className="flex min-w-0 items-start gap-2.5 sm:items-center sm:gap-3">
+              <AssistantMark className="mt-0.5 size-9 ring-2 ring-primary/20 sm:mt-0" size={36} />
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Dialog.Title className="text-[1.0625rem] font-semibold leading-snug tracking-tight">
+                <div className="flex items-center gap-1.5 sm:gap-2">
+                  <Dialog.Title className="whitespace-nowrap text-[0.95rem] font-semibold leading-snug tracking-tight sm:text-[1.0625rem]">
                     How this chat works
                   </Dialog.Title>
-                  <span className="shrink-0 rounded-[4px] border border-foreground/15 bg-foreground/[0.04] px-2 py-[4px] text-[10px] font-semibold uppercase leading-none tracking-[0.14em] text-muted-foreground">
+                  <span className="shrink-0 rounded-[4px] border border-foreground/15 bg-foreground/[0.04] px-1.5 py-[3px] text-[9.5px] font-semibold uppercase leading-none tracking-[0.12em] text-muted-foreground sm:px-2 sm:py-[4px] sm:text-[10px] sm:tracking-[0.14em]">
                     BETA
                   </span>
                 </div>
-                <Dialog.Description className="mt-0.5 text-[13px] leading-snug text-muted-foreground">
+                <Dialog.Description className="mt-1 text-[12.5px] leading-snug text-muted-foreground sm:mt-0.5 sm:text-[13px]">
                   A quick way to explore my work, any time.
                 </Dialog.Description>
               </div>
@@ -412,36 +412,36 @@ function AboutThisChat({
               type="button"
               aria-label="Close"
               title="Close"
-              className="-mr-1 -mt-1 grid size-8 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-[var(--modal-btn-bg)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="-mr-1 -mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg text-muted-foreground transition-colors hover:bg-[var(--modal-btn-bg)] hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:-mt-1 sm:size-8"
             >
               <X className="size-4" aria-hidden="true" />
             </Dialog.Close>
           </div>
 
-          <ul className="mt-5 space-y-3">
+          <ul className="mt-4 space-y-2.5 sm:mt-5 sm:space-y-3">
             {points.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-baseline gap-2.5 text-[13.5px] leading-relaxed">
-                <Icon className="size-4 shrink-0 translate-y-[2.5px] text-primary" aria-hidden="true" />
-                <span className="w-20 shrink-0 font-semibold text-foreground">{title}</span>
+              <li key={title} className="flex items-baseline gap-2 text-[13px] leading-relaxed sm:gap-2.5 sm:text-[13.5px]">
+                <Icon className="size-3.5 shrink-0 translate-y-[2px] text-primary sm:size-4 sm:translate-y-[2.5px]" aria-hidden="true" />
+                <span className="w-[4.5rem] shrink-0 font-semibold text-foreground sm:w-20">{title}</span>
                 <span className="min-w-0 flex-1 text-muted-foreground">{text}</span>
               </li>
             ))}
           </ul>
 
           {/* For technical visitors: what's actually running */}
-          <div className="mt-5 rounded-xl border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-4 py-3.5">
+          <div className="mt-4 rounded-xl border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-3.5 py-3 sm:mt-5 sm:px-4 sm:py-3.5">
             <p className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
               <Cpu className="size-4 shrink-0 text-primary" aria-hidden="true" />
               How it's built
             </p>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
+            <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13px]">
               A small custom model I trained myself — no ChatGPT or paid AI behind it. Runs mostly in your browser and
               retrains whenever I update the site.
             </p>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[13px] leading-relaxed text-muted-foreground">
+          <div className="mt-4 flex flex-col gap-3 sm:mt-5 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13px]">
               Need me directly?{" "}
               <Dialog.Close asChild>
                 <button
@@ -453,20 +453,22 @@ function AboutThisChat({
                 </button>
               </Dialog.Close>{" "}
               or{" "}
-              <Dialog.Close asChild>
-                <button
-                  type="button"
-                  onClick={onOpenContact}
-                  className="rounded-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-                >
-                  contact form
-                </button>
-              </Dialog.Close>
-              .
+              <span className="whitespace-nowrap">
+                <Dialog.Close asChild>
+                  <button
+                    type="button"
+                    onClick={onOpenContact}
+                    className="rounded-sm font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  >
+                    contact form
+                  </button>
+                </Dialog.Close>
+                .
+              </span>
             </p>
             <Dialog.Close
               type="button"
-              className="inline-flex h-9 items-center justify-center rounded-[10px] border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-4 text-[13px] font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              className="inline-flex h-10 w-full shrink-0 items-center justify-center rounded-[10px] border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-4 text-[13px] font-semibold text-foreground transition-colors hover:border-primary/40 hover:bg-primary/10 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-9 sm:w-auto"
             >
               Got it
             </Dialog.Close>

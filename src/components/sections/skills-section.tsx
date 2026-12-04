@@ -63,26 +63,37 @@ const TINTED_LOGOS: Record<string, { src: string; color: string }> = {
 const LOGO_EDGE =
   "[filter:drop-shadow(0_0_0.5px_rgba(15,23,42,0.9))_drop-shadow(0_0_1px_rgba(15,23,42,0.45))] dark:[filter:drop-shadow(0_0_1.5px_rgba(255,255,255,0.85))]";
 
-const DEPTH_STOPS = [
+const DEPTH_STOPS_DESKTOP = [
   { xPct: 0, scale: 1, opacity: 1 },
   { xPct: 94, scale: 0.78, opacity: 0.7 },
   { xPct: 166, scale: 0.58, opacity: 0.38 },
   { xPct: 224, scale: 0.44, opacity: 0 },
 ] as const;
 
+// On phones, keep adjacent cards slightly closer and higher-contrast so both left & right neighbors clearly peek in
+const DEPTH_STOPS_MOBILE = [
+  { xPct: 0, scale: 1, opacity: 1 },
+  { xPct: 95, scale: 0.84, opacity: 0.78 },
+  { xPct: 172, scale: 0.64, opacity: 0.35 },
+  { xPct: 230, scale: 0.48, opacity: 0 },
+] as const;
+
 const TURN_SLIDE_MS = 780; // Lenis-matched weighted slide duration (avoids instant snapping)
+const AUTOPLAY_DELAY_MS = 4500; // Matches Projects & Certificates rest interval between slides
+const AUTOPLAY_SLIDE_MS = 1100; // Matches Projects & Certificates smooth glide duration
 const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const easeOutQuart = (t: number) => 1 - Math.pow(1 - t, 4);
 
 /** Continuous visual depth pose for any float offset relative to the centered active card */
-function sampleSlotPose(offset: number) {
+function sampleSlotPose(offset: number, compact = false) {
+  const stops = compact ? DEPTH_STOPS_MOBILE : DEPTH_STOPS_DESKTOP;
   const abs = Math.min(3, Math.abs(offset));
   const sign = offset < 0 ? -1 : 1;
   const lo = Math.floor(abs);
   const hi = Math.min(3, lo + 1);
   const t = abs - lo;
-  const a = DEPTH_STOPS[lo];
-  const b = DEPTH_STOPS[hi];
+  const a = stops[lo];
+  const b = stops[hi];
 
   return {
     xPct: sign * (a.xPct + (b.xPct - a.xPct) * t),
@@ -223,6 +234,7 @@ function FloatingSkillField({
   const organizedRef = useRef(organized);
   const wasOrganizedRef = useRef(organized);
   const hoveredSkillRef = useRef<string | null>(hoveredSkill);
+  const keyboardFocusRef = useRef<string | null>(null);
   const lastImpulseTickRef = useRef(motionImpulseRef.current.tick);
   const fluidCurrentRef = useRef({ vx: 0, vy: 0 });
   const initializedRef = useRef(false);
@@ -256,7 +268,7 @@ function FloatingSkillField({
   const syncLayout = useCallback(
     (width: number, height: number) => {
       if (width <= 0 || height <= 0) return;
-      const tokenSize = 44;
+      const tokenSize = width < 235 ? 38 : 44;
       sizeRef.current = { width, height, tokenSize };
       const metrics = computeOrbitMetrics(width, height, tokenSize);
       orbitRef.current = metrics;
@@ -591,7 +603,8 @@ function FloatingSkillField({
             </span>
           ) : (
             <span className="text-[11px] font-medium tracking-wide text-muted-foreground/65 transition-opacity duration-300">
-              Hover an icon
+              <span className="hidden [@media(hover:hover)]:inline">Hover an icon</span>
+              <span className="inline [@media(hover:hover)]:hidden">Tap an icon</span>
             </span>
           )}
         </div>
@@ -615,17 +628,23 @@ function FloatingSkillField({
               type="button"
               tabIndex={interactive ? 0 : -1}
               aria-label={skill}
-              onPointerEnter={() => {
-                if (interactive) onHoverSkill(skill);
+              onPointerEnter={(event) => {
+                if (interactive && event.pointerType === "mouse") onHoverSkill(skill);
               }}
-              onPointerLeave={() => {
-                if (interactive && hoveredSkill === skill) onHoverSkill(null);
+              onPointerLeave={(event) => {
+                if (interactive && event.pointerType === "mouse" && hoveredSkill === skill) onHoverSkill(null);
               }}
-              onFocus={() => {
-                if (interactive) onHoverSkill(skill);
+              onFocus={(event) => {
+                if (interactive && event.currentTarget.matches(":focus-visible")) {
+                  keyboardFocusRef.current = skill;
+                  onHoverSkill(skill);
+                }
               }}
               onBlur={() => {
-                if (interactive && hoveredSkill === skill) onHoverSkill(null);
+                if (keyboardFocusRef.current === skill) {
+                  keyboardFocusRef.current = null;
+                  if (interactive && hoveredSkill === skill) onHoverSkill(null);
+                }
               }}
               onClick={(event) => {
                 if (!interactive) return;
@@ -665,6 +684,7 @@ function SkillCard({
   motionImpulseRef,
   seedOffset,
   onSelect,
+  onOrganizedChange,
 }: {
   category: SkillCategory;
   iconFor: (tech: string) => string | undefined;
@@ -676,6 +696,7 @@ function SkillCard({
   motionImpulseRef: MutableRefObject<MotionImpulse>;
   seedOffset: number;
   onSelect: () => void;
+  onOrganizedChange?: (organized: boolean) => void;
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [organized, setOrganized] = useState(false);
@@ -700,6 +721,15 @@ function SkillCard({
       setHoveredSkill(null);
     }
   }, [active, dragging, clearHoverTimer]);
+
+  // Let the parent carousel pause auto-scroll while the active card's orbital ring is open
+  useEffect(() => {
+    if (!active) return;
+    onOrganizedChange?.(organized);
+    return () => {
+      onOrganizedChange?.(false);
+    };
+  }, [active, organized, onOrganizedChange]);
 
   // On touch screens, tapping outside releases the orbit back to floating
   useEffect(() => {
@@ -781,22 +811,22 @@ function SkillCard({
     >
       <article
         className={cn(
-          "relative flex h-full min-h-[20.5rem] flex-col items-center text-center [container-type:inline-size] rounded-2xl border bg-card/60 p-6 [html[data-perf=high]_&]:bg-card/40 [html[data-perf=high]_&]:backdrop-blur-sm transition-all duration-500 ease-in-out sm:min-h-[22rem] sm:p-7",
+          "relative flex h-full min-h-[19.5rem] flex-col items-center text-center [container-type:inline-size] rounded-2xl border bg-card/60 px-4 py-5 [html[data-perf=high]_&]:bg-card/40 [html[data-perf=high]_&]:backdrop-blur-sm transition-all duration-500 ease-in-out sm:min-h-[22rem] sm:p-7",
           canInteract
             ? "border-border/60 shadow-sm [@media(hover:hover)]:hover:-translate-y-1 [@media(hover:hover)]:hover:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_14px_rgba(34,211,238,0.12)]"
             : "border-border/40",
           !active && !dragging && "hover:border-cyan-400/50",
         )}
       >
-        <div className="flex w-full items-center justify-center gap-3 [container-type:inline-size]">
-          <category.icon className={`h-6 w-6 shrink-0 ${category.color}`} strokeWidth={1.75} />
+        <div className="flex w-full items-center justify-center gap-2 sm:gap-3 [container-type:inline-size]">
+          <category.icon className={`h-5 w-5 shrink-0 sm:h-6 sm:w-6 ${category.color}`} strokeWidth={1.75} />
           <h3 className="min-w-0 truncate font-semibold leading-snug tracking-tight text-foreground" style={{ fontSize: titleSize }}>
             {category.title}
           </h3>
         </div>
 
         {category.description && (
-          <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{category.description}</p>
+          <p className="mt-2.5 text-[13px] leading-relaxed text-muted-foreground sm:mt-3 sm:text-sm">{category.description}</p>
         )}
 
         <FloatingSkillField
@@ -844,6 +874,22 @@ export function SkillsSection() {
   const dragFollowFrameRef = useRef(0);
   const wheelSnapTimerRef = useRef(0);
   const motionImpulseRef = useRef<MotionImpulse>({ dx: 0, dy: 0, tick: 0 });
+  const hoveringStageRef = useRef(false);
+  const focusedStageRef = useRef(false);
+  const cardOrganizedRef = useRef(false);
+  const nextAutoAtRef = useRef(0);
+
+  const resetAutoplay = useCallback(() => {
+    nextAutoAtRef.current = Date.now() + AUTOPLAY_DELAY_MS;
+  }, []);
+
+  const handleOrganizedChange = useCallback(
+    (isOrg: boolean) => {
+      cardOrganizedRef.current = isOrg;
+      if (!isOrg) resetAutoplay();
+    },
+    [resetAutoplay],
+  );
 
   // Live tap-and-hold drag tracking (one-by-one turn, matching useDragCarousel on Projects)
   const dragRef = useRef({
@@ -883,15 +929,16 @@ export function SkillsSection() {
   /** Effective pixel drag span for moving 1 full card slot (keeps dragging 1:1 with cursor/finger) */
   const cardDragSpan = useCallback(() => {
     const centerEl = cardSlotRefs.current.get(anchorRef.current);
-    const width = centerEl?.offsetWidth || Math.min(window.innerWidth * 0.8, 400);
-    return Math.max(220, width * 0.94);
+    const width = centerEl?.offsetWidth || Math.min(window.innerWidth * 0.66, 272);
+    return Math.max(190, width * 0.94);
   }, []);
 
   /** Paint every mounted card slot directly for 120fps drag & snap motion with zero per-frame React renders */
   const paintSlots = useCallback((pos: number) => {
+    const compact = typeof window !== "undefined" && window.innerWidth < 640;
     cardSlotRefs.current.forEach((el, virtualSlot) => {
       const offset = virtualSlot - pos;
-      const pose = sampleSlotPose(offset);
+      const pose = sampleSlotPose(offset, compact);
       el.style.transform = `translate3d(${pose.xPct.toFixed(3)}%, 0, 0) scale(${pose.scale.toFixed(4)})`;
       el.style.opacity = pose.opacity.toFixed(3);
       el.style.zIndex = String(pose.zIndex);
@@ -1024,6 +1071,13 @@ export function SkillsSection() {
     paintSlots(posRef.current);
   }, [visibleSlots, paintSlots]);
 
+  // Re-evaluate compact/desktop depth stops on viewport resize
+  useEffect(() => {
+    const onResize = () => paintSlots(posRef.current);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, [paintSlots]);
+
   // Pause floating physics off-screen or in background tabs
   useEffect(() => {
     const el = sectionRef.current;
@@ -1102,6 +1156,7 @@ export function SkillsSection() {
         const dir = gesture.accum > 0 ? 1 : -1;
         gesture.locked = true;
         gesture.accum = 0;
+        resetAutoplay();
         animateToVirtual(Math.round(posRef.current) + dir, TURN_SLIDE_MS, easeInOutCubic);
       }
     };
@@ -1111,13 +1166,43 @@ export function SkillsSection() {
       el.removeEventListener("wheel", onWheel);
       window.clearTimeout(wheelSnapTimerRef.current);
     };
-  }, [total, pushImpulse, animateToVirtual]);
+  }, [total, pushImpulse, animateToVirtual, resetAutoplay]);
+
+  // Smooth auto-scroll (matches Projects & Certificates): rests 4.5s then glides 1 card smoothly,
+  // pausing automatically on hover, drag, touch-orbit inspection, focus, off-screen, or hidden tab.
+  useEffect(() => {
+    if (!inView || !pageVisible || reduceMotion || total <= 1) return;
+    nextAutoAtRef.current = Date.now() + AUTOPLAY_DELAY_MS;
+
+    const timer = window.setInterval(() => {
+      if (
+        hoveringStageRef.current ||
+        focusedStageRef.current ||
+        cardOrganizedRef.current ||
+        dragRef.current.active ||
+        snapFrameRef.current ||
+        dragFollowFrameRef.current
+      ) {
+        nextAutoAtRef.current = Math.max(nextAutoAtRef.current, Date.now() + 900);
+        return;
+      }
+
+      const now = Date.now();
+      if (now < nextAutoAtRef.current) return;
+
+      nextAutoAtRef.current = now + AUTOPLAY_DELAY_MS + AUTOPLAY_SLIDE_MS;
+      animateToVirtual(Math.round(posRef.current) + 1, AUTOPLAY_SLIDE_MS, easeInOutCubic);
+    }, 250);
+
+    return () => window.clearInterval(timer);
+  }, [inView, pageVisible, reduceMotion, total, animateToVirtual]);
 
   // Tap-and-hold drag handlers (mouse & touch — strictly one card per turn, matching useDragCarousel)
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (total <= 1) return;
     if (event.pointerType === "mouse" && event.button !== 0) return;
 
+    resetAutoplay();
     stopSnapAnimation();
     window.clearTimeout(wheelSnapTimerRef.current);
     wheelGestureRef.current = { accum: 0, locked: false };
@@ -1218,6 +1303,7 @@ export function SkillsSection() {
       ? Math.min(TURN_SLIDE_MS, Math.max(420, (3.2 * remainingPx) / speed))
       : TURN_SLIDE_MS;
 
+    resetAutoplay();
     animateToVirtual(target, duration, isFlick ? easeOutQuart : easeInOutCubic);
   };
 
@@ -1233,9 +1319,11 @@ export function SkillsSection() {
     if (total <= 1) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
+      resetAutoplay();
       animateToVirtual(Math.round(posRef.current) - 1, TURN_SLIDE_MS, easeInOutCubic);
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
+      resetAutoplay();
       animateToVirtual(Math.round(posRef.current) + 1, TURN_SLIDE_MS, easeInOutCubic);
     }
   };
@@ -1308,6 +1396,28 @@ export function SkillsSection() {
             aria-label="Skill categories — drag left or right to browse"
             tabIndex={0}
             onKeyDown={handleStageKeyDown}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") hoveringStageRef.current = true;
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") {
+                hoveringStageRef.current = false;
+                resetAutoplay();
+              }
+            }}
+            onFocus={(event) => {
+              if (event.target instanceof HTMLElement && event.target.matches(":focus-visible")) {
+                focusedStageRef.current = true;
+              }
+            }}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+                if (focusedStageRef.current) {
+                  focusedStageRef.current = false;
+                  resetAutoplay();
+                }
+              }
+            }}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={finishDrag}
@@ -1334,7 +1444,7 @@ export function SkillsSection() {
                     else cardSlotRefs.current.delete(virtualSlot);
                   }}
                   data-skill-slot
-                  className="absolute w-[min(80vw,360px)] will-change-transform sm:w-[395px] lg:w-[420px]"
+                  className="absolute w-[min(66vw,272px)] will-change-transform sm:w-[395px] lg:w-[420px]"
                 >
                   <SkillCard
                     category={category}
@@ -1347,9 +1457,11 @@ export function SkillsSection() {
                     motionImpulseRef={motionImpulseRef}
                     seedOffset={categoryIndex + 1}
                     onSelect={() => {
+                      resetAutoplay();
                       const step = virtualSlot > anchorVirtual ? 1 : -1;
                       animateToVirtual(anchorVirtual + step, TURN_SLIDE_MS, easeInOutCubic);
                     }}
+                    onOrganizedChange={handleOrganizedChange}
                   />
                 </div>
               );
