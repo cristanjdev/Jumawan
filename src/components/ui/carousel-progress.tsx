@@ -1,8 +1,12 @@
-import type { MouseEvent } from "react";
+import { useState, type MouseEvent } from "react";
 
 /**
  * Where a paged carousel is: a thin bar filled up to the current page, with "2 / 19" beneath. Pressing the
  * bar jumps to the page at that point.
+ *
+ * The carousels loop, so going back one page from the first lands on the last (and on from the last, on the
+ * first). The row only moves one page then, so the bar changes at once instead of sweeping across its length,
+ * which would look like a race through every page.
  */
 export function CarouselProgress({
   page,
@@ -17,6 +21,14 @@ export function CarouselProgress({
   hint: string;
   onSeek: (page: number) => void;
 }) {
+  // The page shown last, and whether the bar slides to the current one (not across the loop's seam)
+  const [shown, setShown] = useState({ page, animate: true });
+  if (shown.page !== page) {
+    const last = pages - 1;
+    const acrossSeam = pages > 2 && ((shown.page === 0 && page === last) || (shown.page === last && page === 0));
+    setShown({ page, animate: !acrossSeam });
+  }
+
   const seek = (event: MouseEvent<HTMLDivElement>) => {
     const { left, width } = event.currentTarget.getBoundingClientRect();
     onSeek(Math.min(pages - 1, Math.max(0, Math.floor(((event.clientX - left) / width) * pages))));
@@ -36,7 +48,7 @@ export function CarouselProgress({
           className="h-1 overflow-hidden rounded-full bg-border/30"
         >
           <div
-            className="h-full rounded-full bg-cyan-400 transition-[width] duration-300 ease-out"
+            className={`h-full rounded-full bg-cyan-400 ${shown.animate ? "transition-[width] duration-300 ease-out" : ""}`}
             style={{ width: `${((page + 1) / pages) * 100}%` }}
           />
         </div>
