@@ -55,8 +55,9 @@ const App = () => {
           <GlobalGlow />
           <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <Routes>
-              <Route path="/" element={<Portfolio />} />
-              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/" element={<Portfolio />}>
+                <Route path="privacy" element={<Privacy />} />
+              </Route>
 
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />

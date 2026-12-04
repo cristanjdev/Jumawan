@@ -69,7 +69,7 @@ export function Footer() {
                 </li>
                 <li>
                   <a href="tel:+639617110582" className={link}>
-                    <Phone className="h-4 w-4" /> <span className="hidden sm:inline">+63 961 711 0582</span>
+                    <Phone className="h-4 w-4" /> <span className="hidden sm:inline">0961-711-0582</span>
                     <span className="sm:hidden">Call</span>
                   </a>
                 </li>

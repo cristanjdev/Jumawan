@@ -13,6 +13,7 @@ import { Footer } from "@/components/sections/footer";
 import { ChatbotLauncher } from "@/components/chatbot/chatbot-launcher";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { Outlet } from "react-router-dom";
 import { useMotionBudget } from "@/stores/usePerformanceStore";
 import { trackVisit } from "@/lib/analytics";
 import "@/styles/galaxy-background.css";
@@ -112,6 +113,7 @@ const Portfolio = () => {
       </main>
 
       <ChatbotLauncher />
+      <Outlet />
     </div>
   );
 };

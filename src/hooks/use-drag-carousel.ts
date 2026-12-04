@@ -52,6 +52,16 @@ export interface CarouselSlot {
   key: string;
 }
 
+/**
+ * The page a card belongs to. The last page always holds the last full set of cards (91 cards, 3 a page: 89-91), so
+ * it can overlap the page before it instead of padding a lone last card with the first ones, which looked like
+ * page 1 nudged over by a card.
+ */
+function pageOfCard(card: number, count: number, perPage: number, totalPages: number) {
+  if (card >= Math.max(0, count - perPage)) return totalPages - 1;
+  return Math.min(totalPages - 1, Math.floor(card / perPage));
+}
+
 export function useDragCarousel(count: number, { autoplay = true, paused = false }: { autoplay?: boolean; paused?: boolean } = {}) {
   const reduceMotion = useReducedMotion();
   const rowRef = useRef<HTMLDivElement | null>(null);
@@ -79,7 +89,7 @@ export function useDragCarousel(count: number, { autoplay = true, paused = false
   }, []);
 
   const totalPages = Math.max(1, Math.ceil(count / perPage));
-  const currentPage = Math.min(totalPages - 1, Math.floor(currentCard / perPage));
+  const currentPage = pageOfCard(currentCard, count, perPage, totalPages);
   // With more cards than fit on a page the row loops; `lead` copies are kept on each side (a page and a sliver)
   const loop = count > perPage;
   // Phones keep a few more, since quick swipes in a row can pass several copies before the row comes to rest
@@ -250,9 +260,16 @@ export function useDragCarousel(count: number, { autoplay = true, paused = false
   /** First card of a page; -1 and `totalPages` are the pages just outside the real ones, reached through the copies */
   const pageStart = (page: number) => {
     const { count: total, perPage: size, totalPages: pages } = live.current;
-    if (page < 0) return (pages - 1) * size - total;
+    const lastStart = Math.max(0, total - size);
+    if (page < 0) return lastStart - total;
     if (page >= pages) return total;
+    if (page === pages - 1) return lastStart;
     return page * size;
+  };
+
+  const currentPageOf = (card: number) => {
+    const { count: total, perPage: size, totalPages: pages } = live.current;
+    return pageOfCard(card, total, size, pages);
   };
 
   /**
@@ -321,8 +338,8 @@ export function useDragCarousel(count: number, { autoplay = true, paused = false
       }
       if (now < nextAt.current) return;
       nextAt.current = now + AUTOPLAY_DELAY + AUTOPLAY_SLIDE_MS;
-      const { currentCard: card, perPage: size } = live.current;
-      slideTo(pageStart(Math.floor(card / size) + 1), AUTOPLAY_SLIDE_MS, 1);
+      const { currentCard: card } = live.current;
+      slideTo(pageStart(currentPageOf(card) + 1), AUTOPLAY_SLIDE_MS, 1);
     }, 400);
 
     return () => {
@@ -333,6 +350,48 @@ export function useDragCarousel(count: number, { autoplay = true, paused = false
   }, [autoplayOn, row]);
 
   useEffect(() => stopAnimation, []);
+
+  // Desktop trackpad swipes and Shift + mouse wheel turn one page per gesture, like a drag. Left to the browser they
+  // scrolled freely: a small nudge left from the first page slid into the looped copies, stopped partway across a
+  // card, and flipped the progress bar to the last page.
+  const wheelTurn = useRef<(dir: 1 | -1) => void>(() => {});
+  wheelTurn.current = (dir) => {
+    touched();
+    const { currentCard: card, totalPages: pages, loop: looping } = live.current;
+    const page = currentPageOf(card) + dir;
+    if (!looping && (page < 0 || page >= pages)) return;
+    slideTo(pageStart(page), TURN_SLIDE_MS, looping ? dir : undefined);
+  };
+  useEffect(() => {
+    if (!row || isMobile) return;
+    let accum = 0;
+    let locked = false;
+    let idle = 0;
+    const onWheel = (event: WheelEvent) => {
+      // Shift + wheel is horizontal; browsers that don't swap the axes themselves still report it on deltaY
+      const dx = event.deltaX || (event.shiftKey ? event.deltaY : 0);
+      if (Math.abs(dx) < 1 || Math.abs(dx) <= Math.abs(event.shiftKey ? 0 : event.deltaY)) return;
+      event.preventDefault();
+      // One turn per gesture: the trackpad's momentum keeps sending events, so unlock once they stop
+      window.clearTimeout(idle);
+      idle = window.setTimeout(() => {
+        accum = 0;
+        locked = false;
+      }, 220);
+      if (locked) return;
+      accum += dx;
+      if (Math.abs(accum) >= 30) {
+        locked = true;
+        wheelTurn.current(accum > 0 ? 1 : -1);
+        accum = 0;
+      }
+    };
+    row.addEventListener("wheel", onWheel, { passive: false });
+    return () => {
+      row.removeEventListener("wheel", onWheel);
+      window.clearTimeout(idle);
+    };
+  }, [row, isMobile]);
 
   useEffect(() => {
     if (!row) return;
@@ -407,9 +466,9 @@ export function useDragCarousel(count: number, { autoplay = true, paused = false
     el.style.scrollSnapType = "";
     touched();
 
-    const { perPage: size, totalPages: pages, loop: looping } = live.current;
+    const { totalPages: pages, loop: looping } = live.current;
     const swipe = clientX - dragStartX.current;
-    const startPage = Math.min(pages - 1, Math.floor(dragStartCard.current / size));
+    const startPage = currentPageOf(dragStartCard.current);
     // The slide after letting go starts at the finger's speed (a finger that had stopped counts as still) and settles
     const speed = performance.now() - lastMove.current.t < 80 ? Math.abs(lastMove.current.v) : 0;
     const release = (target: number, dir?: 1 | -1) => {
