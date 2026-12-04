@@ -14,7 +14,8 @@
 /* Desktop: a floating window in the bottom-right corner, over the chat button */
 .portfolio-chat.chat-docked {
   width: min(32rem, calc(100vw - 3rem));
-  height: min(40rem, calc(100dvh - 5rem));
+  /* Shorter windows get a shorter chat that still clears the fixed header (6.5rem = header + the 1.5rem bottom gap + a little space) */
+  height: min(40rem, calc(100dvh - 6.5rem));
   transform-origin: bottom right;
   box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }

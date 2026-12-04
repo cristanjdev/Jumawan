@@ -7,7 +7,9 @@ import { useChatStore } from "./chat-store";
 const loadPanel = () => import("./chatbot-panel");
 const ChatbotPanel = lazy(loadPanel);
 // A floating panel needs enough room for both the conversation and the page behind it.
-const dockedQuery = "(min-width: 1024px) and (min-height: 700px)";
+// The floating window wherever it fits beside the page (tablets and up, including laptops at 125-150% display
+// scaling, whose browsers are only 600-700px tall); phones and very short windows get the full-screen sheet
+const dockedQuery = "(min-width: 768px) and (min-height: 480px)";
 
 export function ChatbotLauncher() {
   const open = useChatStore((s) => s.open);
