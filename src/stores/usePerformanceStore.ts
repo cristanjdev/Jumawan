@@ -9,8 +9,9 @@ import { create } from 'zustand';
  *
  * Smooth wheel scrolling runs on every tier; only the OS reduced-motion setting turns it off.
  *
- * The initial tier comes from hardware hints; a lightweight frame monitor then
- * downgrades (never upgrades) if the device can't keep up in practice. It only ever steps
+ * The initial tier comes from hardware hints (CPU cores, memory, and which GPU draws the page: integrated
+ * laptop graphics start at `medium`); a lightweight frame monitor, which judges frames against the screen's
+ * refresh rate, then downgrades (never upgrades) if the device can't keep up in practice. It only ever steps
  * down to `medium`: `low` (no parallax or blur) is for devices the hardware hints
  * flag as weak, or a deliberate `?perf=low`, so a slow page load can't strip the effects.
  * Override for testing with `?perf=low|medium|high` (`?perf=auto` clears it).
@@ -65,6 +66,9 @@ const detectTier = (): PerfTier => {
   if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? '')) return 'low';
   if (cores <= 2 || (memory !== undefined && memory <= 2)) return 'low';
 
+  const gpu = detectGpu();
+  if (gpu === 'software') return 'low';
+
   let tier: PerfTier = 'high';
   if (cores <= 4 || (memory !== undefined && memory <= 4)) tier = 'medium';
 
@@ -72,7 +76,39 @@ const detectTier = (): PerfTier => {
   const isPhone = window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 768;
   if (isPhone && tier === 'high') tier = 'medium';
 
+  // Laptop graphics built into the CPU (Intel Iris/UHD, AMD Radeon Graphics) can't keep the animated blurs and
+  // glows smooth at full-HD and high refresh rates, however fast the CPU is
+  if (gpu === 'integrated' && tier === 'high') tier = 'medium';
+
   return tier;
+};
+
+type GpuClass = 'software' | 'integrated' | 'discrete' | 'unknown';
+
+/**
+ * What draws the page, from the WebGL renderer name ("ANGLE (Intel, Intel(R) Iris(R) Xe Graphics Direct3D11 ...)").
+ * On laptops with two GPUs, Windows runs browsers on the built-in one unless told otherwise, so this is usually
+ * the integrated GPU even when a discrete one is fitted.
+ */
+const detectGpu = (): GpuClass => {
+  let renderer = '';
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl', { failIfMajorPerformanceCaveat: false }) as WebGLRenderingContext | null;
+    if (!gl) return 'unknown';
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    renderer = String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER) ?? '');
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+  } catch {
+    return 'unknown';
+  }
+  const r = renderer.toLowerCase();
+  if (/swiftshader|llvmpipe|softpipe|basic render|software/.test(r)) return 'software';
+  // Apple silicon is integrated but strong enough for every effect
+  if (/apple (m\d|gpu)/.test(r)) return 'discrete';
+  if (/nvidia|geforce|quadro|rtx|radeon (rx|pro)|arc\(tm\) a\d|arc a\d/.test(r)) return 'discrete';
+  if (/intel|radeon(\(tm\))? graphics|vega|radeon \d{3}m|mali|adreno|powervr/.test(r)) return 'integrated';
+  return 'unknown';
 };
 
 const applyToDocument = (tier: PerfTier) => {
@@ -95,7 +131,10 @@ export const usePerformanceStore = create<PerformanceState>((set) => ({
  */
 const startFrameMonitor = () => {
   const WINDOW_MS = 1000;
-  const SLOW_FRAME_MS = 33; // averaging slower than ~30fps
+  // A window is slow when its frames average half again as long as the screen's refresh interval: under ~40fps
+  // on a 60Hz screen, under ~80fps on a 144Hz one (where 50fps looks as choppy as 25 does at 60Hz)
+  const SLOW_RATIO = 1.5;
+  const MIN_SLOW_FRAME_MS = 12;
   const BAD_WINDOWS_TO_DOWNGRADE = 3;
   const SCROLL_GRACE_MS = 1500;
 
@@ -104,11 +143,16 @@ const startFrameMonitor = () => {
   let last = 0;
   let windowStart = 0;
   let frames = 0;
+  let deltas: number[] = [];
   let badWindows = 0;
+  // The screen's refresh interval, estimated from the quickest frames seen (even a struggling page hits some)
+  let refreshMs = 1000 / 60;
+  let refreshKnown = false;
 
   const resetWindow = (now: number) => {
     windowStart = now;
     frames = 0;
+    deltas = [];
   };
 
   const tick = (now: number) => {
@@ -127,10 +171,17 @@ const startFrameMonitor = () => {
       resetWindow(now);
     } else {
       frames++;
+      deltas.push(delta);
       const elapsed = now - windowStart;
       if (elapsed >= WINDOW_MS) {
         const avgFrame = elapsed / frames;
-        badWindows = avgFrame > SLOW_FRAME_MS ? badWindows + 1 : 0;
+        const quick = deltas.sort((a, b) => a - b)[Math.floor(deltas.length * 0.1)];
+        if (quick >= 4 && quick <= 40) {
+          refreshMs = refreshKnown ? Math.min(refreshMs, quick) : quick;
+          refreshKnown = true;
+        }
+        const slowFrameMs = Math.max(MIN_SLOW_FRAME_MS, refreshMs * SLOW_RATIO);
+        badWindows = avgFrame > slowFrameMs ? badWindows + 1 : 0;
         if (badWindows >= BAD_WINDOWS_TO_DOWNGRADE) {
           const next = TIERS[TIERS.indexOf(tier) - 1];
           setTier(next);
