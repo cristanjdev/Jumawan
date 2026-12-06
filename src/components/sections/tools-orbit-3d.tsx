@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type PointerEvent, type RefObject } from "react";
 import { useInView, useScroll } from "framer-motion";
-import { usePageVisible } from "@/hooks/use-page-visible";
+import { usePageInFocus } from "@/hooks/use-page-visible";
 import type { OrbitScene } from "@/lib/orbit-scene";
 import { useThemeStore } from "@/stores/useThemeStore";
 
@@ -111,7 +111,7 @@ export function ToolsOrbit3D({
   // Draw only while some of it is actually on screen: with a margin it kept rendering (bloom and all) just above
   // Certificates, out of sight, and cost that section its frame rate on integrated graphics
   const inView = useInView(wrapRef);
-  const pageVisible = usePageVisible();
+  const pageVisible = usePageInFocus();
   const dark = useThemeStore((s) => s.theme) === "dark";
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start end", "end start"] });
   const hasTools = rings.some((ring) => ring.length > 0);

@@ -6,7 +6,7 @@ import { snapshotRows } from "@/lib/content-snapshot";
 import { useProjectStore } from "@/stores/useProjectStore";
 import { api } from '../../../convex/_generated/api';
 import { useMotionBudget } from "@/stores/usePerformanceStore";
-import { usePageVisible } from "@/hooks/use-page-visible";
+import { usePageInFocus } from "@/hooks/use-page-visible";
 import { ToolsOrbit3D } from "./tools-orbit-3d";
 
 // "Next.js", "NextJS" and "next js" are the same technology
@@ -198,7 +198,7 @@ const MobileToolsLayout = ({
   const { ambient } = useMotionBudget();
   const layoutRef = useRef<HTMLDivElement>(null);
   const inView = useInView(layoutRef); // animate only while on screen
-  const pageVisible = usePageVisible();
+  const pageVisible = usePageInFocus();
   const active = inView && pageVisible;
   const scrollVelocity = useScrollVelocity(active);
   const allTools = [...innerRing, ...middleRing, ...outerRing];
@@ -391,7 +391,7 @@ const DesktopSolarSystem = ({
 }) => {
   const { tier, ambient, rich } = useMotionBudget();
   const inView = useInView(containerRef); // animate only while on screen
-  const pageVisible = usePageVisible();
+  const pageVisible = usePageInFocus();
   const active = inView && pageVisible;
   const loop = ambient && active;
   const loopRef = useRef(loop);

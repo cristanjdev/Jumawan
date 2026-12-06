@@ -24,6 +24,34 @@
   box-shadow: 0 20px 44px -16px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
+.portfolio-chat.chat-docked .chat-title {
+  font-size: 0.9375rem;
+}
+
+.portfolio-chat.chat-docked .chat-welcome-title {
+  font-size: 1.0625rem;
+}
+
+.portfolio-chat.chat-docked .chat-body {
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.portfolio-chat.chat-docked .chat-suggestion {
+  font-size: 0.84375rem;
+  line-height: 1.4;
+}
+
+.portfolio-chat.chat-docked .chat-input {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.portfolio-chat.chat-docked .chat-caption {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 /* Seamless composer dock: soft top fade for scrolled messages without a hard divider line */
 .portfolio-chat .chat-dock {
   background-color: transparent;
@@ -96,27 +124,47 @@
   scrollbar-width: thin;
   scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
   scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ---- Motion: opening, closing and new content (Radix waits for a closing animation before removing) ---- */
-@keyframes chat-pop-in { from { opacity: 0; transform: translateY(16px) scale(0.96); } }
-@keyframes chat-pop-out { to { opacity: 0; transform: translateY(16px) scale(0.96); } }
-@keyframes chat-sheet-in { from { opacity: 0; transform: translateY(32px); } }
-@keyframes chat-sheet-out { to { opacity: 0; transform: translateY(32px); } }
+@keyframes chat-pop-in { from { opacity: 0; transform: translateY(14px) scale(0.965); } }
+@keyframes chat-pop-out { to { opacity: 0; transform: translateY(10px) scale(0.97); } }
+@keyframes chat-sheet-in { from { opacity: 0; transform: translateY(28px); } }
+@keyframes chat-sheet-out { to { opacity: 0; transform: translateY(20px); } }
 @keyframes chat-fade-in { from { opacity: 0; } }
 @keyframes chat-fade-out { to { opacity: 0; } }
-@keyframes chat-zoom-in { from { opacity: 0; transform: scale(0.94); } }
+@keyframes chat-zoom-in { from { opacity: 0; transform: scale(0.95); } }
 @keyframes chat-zoom-out { to { opacity: 0; transform: scale(0.96); } }
 @keyframes chat-rise { from { opacity: 0; transform: translateY(8px); } }
+@keyframes chat-user-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+@keyframes chat-bot-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes chat-chip-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Plain, formal typing pulse */
+@keyframes chat-dot-pulse {
+  0%, 60%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  30% {
+    transform: translateY(-2.5px);
+    opacity: 0.9;
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .portfolio-chat.chat-docked[data-state="open"] { animation: chat-pop-in 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .portfolio-chat.chat-docked[data-state="open"] { animation: chat-pop-in 280ms cubic-bezier(0.22, 1, 0.36, 1); }
   .portfolio-chat.chat-docked[data-state="closed"] { animation: chat-pop-out 180ms cubic-bezier(0.4, 0, 1, 1) forwards; }
-  .portfolio-chat.chat-sheet[data-state="open"] { animation: chat-sheet-in 300ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .portfolio-chat.chat-sheet[data-state="open"] { animation: chat-sheet-in 320ms cubic-bezier(0.22, 1, 0.36, 1); }
   .portfolio-chat.chat-sheet[data-state="closed"] { animation: chat-sheet-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards; }
   .chat-fade[data-state="open"] { animation: chat-fade-in 220ms ease-out; }
   .chat-fade[data-state="closed"] { animation: chat-fade-out 180ms ease-in forwards; }
-  .chat-about[data-state="open"] { animation: chat-zoom-in 240ms cubic-bezier(0.16, 1, 0.3, 1); }
+  .chat-about[data-state="open"] { animation: chat-zoom-in 240ms cubic-bezier(0.22, 1, 0.36, 1); }
   .chat-about[data-state="closed"] { animation: chat-zoom-out 150ms ease-in forwards; }
-  .portfolio-chat .chat-enter { animation: chat-rise 280ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .portfolio-chat .chat-enter { animation: chat-rise 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .portfolio-chat .chat-user-enter { animation: chat-user-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .portfolio-chat .chat-bot-enter { animation: chat-bot-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .portfolio-chat .chat-chip-enter { animation: chat-chip-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .portfolio-chat .chat-typing-dot { animation: chat-dot-pulse 1.35s ease-in-out infinite; }
 }

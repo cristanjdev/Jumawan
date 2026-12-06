@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { useSkillStore, type SkillCategory } from "@/stores/useSkillStore";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
+import { useChatStore } from "@/components/chatbot/chat-store";
 import { useTechIcon } from "@/hooks/use-tech-icon";
 import { cn } from "@/lib/utils";
 
@@ -864,6 +865,8 @@ export function SkillsSection() {
 
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
+  // The floating icons and auto-slide hold still while the chat is open (see usePageInFocus)
+  const chatOpen = useChatStore((s) => s.open);
   const [anchorVirtual, setAnchorVirtual] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -1171,7 +1174,7 @@ export function SkillsSection() {
   // Smooth auto-scroll (matches Projects & Certificates): rests 4.5s then glides 1 card smoothly,
   // pausing automatically on hover, drag, touch-orbit inspection, focus, off-screen, or hidden tab.
   useEffect(() => {
-    if (!inView || !pageVisible || reduceMotion || total <= 1) return;
+    if (!inView || !pageVisible || chatOpen || reduceMotion || total <= 1) return;
     nextAutoAtRef.current = Date.now() + AUTOPLAY_DELAY_MS;
 
     const timer = window.setInterval(() => {
@@ -1195,7 +1198,7 @@ export function SkillsSection() {
     }, 250);
 
     return () => window.clearInterval(timer);
-  }, [inView, pageVisible, reduceMotion, total, animateToVirtual]);
+  }, [inView, pageVisible, chatOpen, reduceMotion, total, animateToVirtual]);
 
   // Tap-and-hold drag handlers (mouse & touch — strictly one card per turn, matching useDragCarousel)
   const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
@@ -1364,7 +1367,7 @@ export function SkillsSection() {
 
   if (total === 0) return null;
 
-  const physicsRunning = inView && pageVisible && !reduceMotion;
+  const physicsRunning = inView && pageVisible && !chatOpen && !reduceMotion;
 
   return (
     <section ref={sectionRef} id="skills" className="relative overflow-hidden py-14 sm:py-24">

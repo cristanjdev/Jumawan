@@ -18,12 +18,15 @@
       "questions": [
         "What are you?",
         "Are you an AI or ChatGPT?",
+        "What AI model are you using?",
+        "Which model powers this chat?",
+        "Are you using Gemini?",
         "How were you made?",
         "Are you a real person?",
         "Am I talking to a bot?",
         "Is this chat automated?"
       ],
-      "answer": "You're chatting with my portfolio, in my own words. The replies are written by Google's Gemini AI using only what's on this site, with a small model I built and trained myself as backup, so I'm not reading or typing them live. To talk with me directly, message me on Messenger or through the contact form."
+      "answer": "You're chatting with an automated portfolio assistant answering in my own words using only what's on this site, so I'm not reading or typing these replies live. I don't share details about the specific underlying AI model used. To talk with me directly, message me on Messenger or through the contact form."
     },
     {
       "id": "hobbies",

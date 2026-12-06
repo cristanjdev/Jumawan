@@ -132,7 +132,8 @@ const SAYS_NO = /^(?:no|nope|nah|not really|no thanks?|that's all|that is all)[.
 /** "your favorite project", "which project are you proudest of": my featured work */
 const ASKS_FAVORITE_WORK = /\b(?:fav(?:ou?rite)?|fave|best|proudest|top)\s+(?:projects?|works?|apps?|systems?)\b|\bproud(?:est)? of\b/i;
 
-const ASKS_IF_BOT = /\b(bot|robot|ai|a\.i\.|chatgpt|gpt|human|real person|really you|automated|virtual assistant|how were you made|what are you)\b/i;
+const ASKS_IF_BOT = /\b(bot|robot|ai|a\.i\.|chatgpt|gpt|human|real person|really you|automated|virtual assistant|how were you made|what are you|what (?:ai )?model|which (?:ai )?model|what llm|which llm|powered by|underlying model|model (?:are you|do you|is this))\b/i;
+const ASKS_CHAT_MODEL = /\b(?:what|which)\s+(?:ai\s+)?(?:model|llm|ai)\b|\b(?:are you|is this chat|is this bot)\s+(?:using|running|powered by)\b|\bmodel\s+(?:are you|do you|is this)\b|\bpowered by\b/i;
 
 const FOLLOW_UP = /\b(it|its|it's|that|this|that one|this one|the project|the app|the system)\b/i;
 
@@ -166,15 +167,36 @@ export class ChatEngine {
     const words = new Set(rawWords(question));
     const pick = <T,>(options: T[]) => options[hashString(question) % options.length];
     const of = (kind: EntityHit["kind"]) => hits.filter((h) => h.kind === kind);
-    const done = (r: Omit<Reply, "intent" | "confidence" | "confident" | "context"> & Partial<Reply>, confident = true): Reply => ({
-      intent,
-      confidence: top.p,
-      confident,
-      context: {},
-      ...r,
-    });
+    const normQ = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const askedNorm = normQ(question);
+    const done = (r: Omit<Reply, "intent" | "confidence" | "confident" | "context"> & Partial<Reply>, confident = true): Reply => {
+      const cleanedSuggestions = r.suggestions
+        ? r.suggestions.filter((s, idx, arr) => {
+            const key = normQ(s);
+            return key && key !== askedNorm && arr.findIndex((x) => normQ(x) === key) === idx;
+          })
+        : undefined;
+      return {
+        intent,
+        confidence: top.p,
+        confident,
+        context: {},
+        ...r,
+        suggestions: cleanedSuggestions?.length ? cleanedSuggestions : undefined,
+      };
+    };
 
     if (!question) return done(this.help());
+
+    // Direct questions about which AI model / LLM powers this chat never disclose the provider
+    const botFaq = this.k.profile.faq.find((f) => f.id === "bot");
+    if (botFaq && ASKS_CHAT_MODEL.test(question) && !/\b(projects?|built|portfolio|skills?|tools?)\b/i.test(question)) {
+      return done({
+        text: botFaq.answer,
+        links: [{ label: "Contact form", href: "#contact" }, { label: "Messenger", href: this.k.profile.messenger }],
+        intent: "help",
+      });
+    }
 
     // "Do you know Figma?" about a tool the portfolio doesn't list: say so plainly instead of guessing
     const unlisted = hits.length === 0 ? ASKS_ABOUT_TOOL.exec(question)?.[1]?.trim() : undefined;
