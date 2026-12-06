@@ -2,15 +2,16 @@
  * POST /api/chat: the portfolio chatbot's server side (a Vercel Function, free plan).
  *
  * 1. Gemini (Google's free tier, src/lib/chatbot/gemini.ts) writes the answer from the portfolio, with the
- *    recent conversation for follow-ups. Needs GEMINI_API_KEY; GEMINI_MODEL picks the model
- *    (default "gemini-flash-lite-latest", fast), GEMINI_FALLBACK_MODEL the one tried once when it's busy
- *    or out of quota (default "gemini-flash-latest").
+ *    recent conversation for follow-ups. Needs GEMINI_API_KEY. The model and its backup are chosen in the
+ *    admin's Chatbot page (src/lib/chatbot/model-config.ts reads them from Convex, at most once a minute);
+ *    GEMINI_MODEL / GEMINI_FALLBACK_MODEL are used when nothing was chosen or Convex can't be reached.
+ *    If Google retires a model, the next one answers and I get an email to pick a new one.
  * 2. If Gemini isn't set up, is out of free quota, or fails, my own trained model answers instead: the
  *    embedding model (potion-base-8M) with its fine-tuned adapter and an ensemble intent classifier, all
  *    in plain TypeScript, about 1 ms.
  *
  * The model files are this deployment's own static files (public/chatbot/), loaded once per instance.
- * No Convex, no database: nothing is stored about the questions here.
+ * Nothing is stored about the questions here (Convex is only read for the model choice).
  *
  *   request:  { "question": "What is it built with?", "context": { "projectId": "<id from an earlier reply>" },
  *               "history": [{ "role": "user" | "bot", "text": "..." }] }
@@ -33,7 +34,8 @@ import type { ChatContext, ChatEngine } from "../src/lib/chatbot/engine.js";
 import type { Knowledge } from "../src/lib/chatbot/knowledge.js";
 import { askGemini, type Turn } from "../src/lib/chatbot/gemini.js";
 import { hashIp, limitsFromEnv, memoryCounter } from "../src/lib/chatbot/limits.js";
-import { alertSettingsFromEnv, reportSpam, type SpamKind } from "../src/lib/chatbot/alerts.js";
+import { alertSettingsFromEnv, reportSpam, reportUnusableModel, type SpamKind } from "../src/lib/chatbot/alerts.js";
+import { chatModels, modelOrder } from "../src/lib/chatbot/model-config.js";
 import { checkBotId } from "botid/server";
 import { waitUntil } from "@vercel/functions";
 
@@ -152,12 +154,16 @@ export async function POST(request: Request): Promise<Response> {
     const geminiAllowed = allowance === "ok";
     if (apiKey && !geminiAllowed) console.log(JSON.stringify({ chat: "gemini_skipped", reason: allowance ?? "botid" }));
     if (apiKey && geminiAllowed) {
-      // Flash-Lite answers in 1-2 s; the full Flash model took 30 s on the free tier (Dec 2026), so it's only the backup
-      const model = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
-      const fallbackModel = process.env.GEMINI_FALLBACK_MODEL || "gemini-flash-latest";
-      const generated = await askGemini(knowledge, question, history, context, { apiKey, model, fallbackModel });
+      // Chosen in the admin's Chatbot page (read from Convex at most once a minute), else env, else defaults
+      const models = await chatModels(process.env);
+      const generated = await askGemini(knowledge, question, history, context, {
+        apiKey,
+        models: modelOrder(models),
+        // A retired model: the next one answers now, and I get an email to pick a new one
+        onUnusableModel: (model, status) => waitUntil(reportUnusableModel(limits.counter, model, status, alertSettingsFromEnv(process.env))),
+      });
       if (generated) {
-        console.log(JSON.stringify({ chat: "answered", intent: "gemini", ms: Date.now() - started }));
+        console.log(JSON.stringify({ chat: "answered", intent: "gemini", model: models.model, from: models.source, ms: Date.now() - started }));
         return json({ ...generated, source: "gemini" });
       }
     }

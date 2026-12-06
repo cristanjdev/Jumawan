@@ -134,6 +134,13 @@ export default defineSchema({
     is_active: v.boolean(),
   }).index("by_type", ["type"]),
 
+  // The Gemini models the portfolio chat uses, chosen in the admin's Chatbot page (one row; see chatbot.ts)
+  chatbot_settings: defineTable({
+    model: v.string(),
+    fallback_model: v.string(),
+    updated_at: v.number(),
+  }),
+
   about_section_images: defineTable({
     image_url: v.string(),
     label: v.string(),

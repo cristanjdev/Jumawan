@@ -169,10 +169,17 @@ const pick = <T>(ids: unknown, prefix: string, list: T[]) =>
 
 export interface GeminiOptions {
   apiKey: string;
-  model: string;
-  /** Tried once when the main model fails (busy, out of quota) */
-  fallbackModel?: string;
+  /**
+   * Tried in order: the main model, then the backup when it fails (busy, out of quota, or retired), then the
+   * built-in default. The next one is only tried while at least half the time budget is left.
+   */
+  models: string[];
   timeoutMs?: number;
+  /**
+   * Google answered that a model doesn't exist (404) or can't do this request (400): usually a model that was
+   * retired. The chat carries on with the next model; this lets the caller email me to pick a new one.
+   */
+  onUnusableModel?: (model: string, status: number) => void;
 }
 
 /** Asks Gemini. Returns null on any failure, so the caller can fall back to the trained bot. */
@@ -209,14 +216,19 @@ export async function askGemini(k: Knowledge, question: string, history: Turn[],
       if (res.ok) return res;
       // 429 = the free quota is used up for now, 503 = Google is busy; logged for debugging (never the question)
       console.warn(JSON.stringify({ chat: "gemini_failed", model, status: res.status, body: (await res.text().catch(() => "")).slice(0, 300) }));
+      if (res.status === 404 || res.status === 400) options.onUnusableModel?.(model, res.status);
     } catch (error) {
       console.warn(JSON.stringify({ chat: "gemini_unreachable", model, error: String(error) }));
     }
     return null;
   };
-  let res = await call(options.model);
-  // Busy or out of quota: the lighter model has its own capacity and quota, so try it once if there's time left
-  if (!res && options.fallbackModel && options.fallbackModel !== options.model && Date.now() - started < budget / 2) res = await call(options.fallbackModel);
+  // Each model has its own capacity and quota, so when one fails the next may still answer
+  let res: Response | null = null;
+  for (const [i, model] of [...new Set(options.models.filter(Boolean))].entries()) {
+    if (i > 0 && Date.now() - started >= budget / 2) break;
+    res = await call(model);
+    if (res) break;
+  }
   if (!res) return null;
 
   let out: { text?: unknown; projects?: unknown; certificates?: unknown; links?: unknown; suggestions?: unknown };

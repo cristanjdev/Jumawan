@@ -12,7 +12,8 @@ function apiDevServer(): Plugin {
   return {
     name: "api-dev-server",
     configResolved(config) {
-      for (const [key, value] of Object.entries(loadEnv(config.mode, config.root, "GEMINI_"))) process.env[key] ??= value;
+      // VITE_CONVEX_URL: where the function reads the model chosen in the admin (src/lib/chatbot/model-config.ts)
+      for (const [key, value] of Object.entries(loadEnv(config.mode, config.root, ["GEMINI_", "VITE_CONVEX_URL"]))) process.env[key] ??= value;
     },
     configureServer(server) {
       server.middlewares.use("/api/chat", (req, res) => handleApi(req, res, () => server.ssrLoadModule("/api/chat.ts"), server.ssrFixStacktrace));

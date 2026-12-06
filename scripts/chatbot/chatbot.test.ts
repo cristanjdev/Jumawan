@@ -89,6 +89,10 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
     emails.push({ auth: new Headers(init?.headers).get("authorization"), ...JSON.parse(String(init?.body)) });
     return Response.json({ id: "email-1" });
   }
+  if (url.hostname === "convex.test") {
+    convexReads++;
+    return convexChoice === "down" ? new Response("down", { status: 500 }) : Response.json({ status: "success", value: convexChoice });
+  }
   if (url.hostname === "redis.test") return redis(JSON.parse(String(init?.body)), new Headers(init?.headers).get("authorization"));
   if (url.hostname === "generativelanguage.googleapis.com") {
     if (!gemini) throw new Error("Gemini called without a stand-in");
@@ -97,6 +101,10 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
   return realFetch(input, init);
 }) as typeof fetch;
 delete process.env.GEMINI_API_KEY;
+
+// The model chosen in the admin, as Convex's HTTP API returns it (or Convex being down)
+let convexChoice: { model: string; fallbackModel: string } | null | "down" = null;
+let convexReads = 0;
 
 // Emails "sent" through the Resend stand-in
 const emails: { auth: string | null; from: string; to: string[]; subject: string; text: string }[] = [];
@@ -254,6 +262,65 @@ test("past a visitor's daily Gemini cap, my trained model answers; Redis keeps t
     redisDown = false;
     gemini = null;
     for (const key of ["GEMINI_API_KEY", "CHAT_GEMINI_PER_IP_DAY", "KV_REST_API_URL", "KV_REST_API_TOKEN"]) delete process.env[key];
+  }
+});
+
+test("the models chosen in the admin are used, read from Convex at most once a minute", async () => {
+  const { chatModels, modelOrder, resetModelCache } = await import("../../src/lib/chatbot/model-config");
+  const env = { VITE_CONVEX_URL: "https://convex.test", GEMINI_MODEL: "gemini-env" };
+  const t = Date.now();
+  resetModelCache();
+  convexReads = 0;
+  convexChoice = { model: "models/gemini-9-flash-lite", fallbackModel: "gemini-9-flash" };
+  assert.deepEqual(await chatModels(env, fetch, t), { model: "gemini-9-flash-lite", fallbackModel: "gemini-9-flash", source: "admin" });
+  assert.deepEqual(await chatModels(env, fetch, t + 30_000), { model: "gemini-9-flash-lite", fallbackModel: "gemini-9-flash", source: "admin" });
+  assert.equal(convexReads, 1);
+  // The built-in default is always the last resort
+  assert.deepEqual(modelOrder(await chatModels(env, fetch, t)), ["gemini-9-flash-lite", "gemini-9-flash", "gemini-flash-lite-latest"]);
+  // Nothing saved yet: the environment's choice, then the defaults
+  resetModelCache();
+  convexChoice = null;
+  assert.deepEqual(await chatModels(env, fetch), { model: "gemini-env", fallbackModel: "gemini-flash-latest", source: "env" });
+  resetModelCache();
+  assert.equal((await chatModels({ VITE_CONVEX_URL: "https://convex.test" }, fetch)).source, "default");
+  // A junk value in Convex is ignored
+  resetModelCache();
+  convexChoice = { model: "<script>", fallbackModel: "x" };
+  assert.equal((await chatModels({ VITE_CONVEX_URL: "https://convex.test" }, fetch)).model, "gemini-flash-lite-latest");
+  // Convex down: the last good choice is kept
+  resetModelCache();
+  convexChoice = { model: "gemini-9-flash-lite", fallbackModel: "gemini-9-flash" };
+  await chatModels(env, fetch, t);
+  convexChoice = "down";
+  assert.equal((await chatModels(env, fetch, t + 61 * 60_000)).model, "gemini-9-flash-lite");
+  resetModelCache();
+  convexChoice = null;
+});
+
+test("a retired model: the chat moves on to the backup, and emails me once a day to pick a new one", async () => {
+  const { resetModelCache } = await import("../../src/lib/chatbot/model-config");
+  Object.assign(process.env, { GEMINI_API_KEY: "test-key", VITE_CONVEX_URL: "https://convex.test", RESEND_API_KEY: "re_test", ALERT_EMAIL_TO: "me@example.com" });
+  resetModelCache();
+  convexChoice = { model: "gemini-retired", fallbackModel: "gemini-backup" };
+  const tried: string[] = [];
+  gemini = (_body, model) => {
+    tried.push(model);
+    return model === "gemini-retired" ? new Response(JSON.stringify({ error: { code: 404, message: "not found" } }), { status: 404 }) : geminiSays({ text: "Hello!", projects: [], certificates: [], links: [], suggestions: [] })();
+  };
+  emails.length = 0;
+  try {
+    for (let i = 0; i < 2; i++) assert.equal((await (await call(JSON.stringify({ question: "hi" }))).json()).source, "gemini");
+    assert.deepEqual(tried, ["gemini-retired", "gemini-backup", "gemini-retired", "gemini-backup"]);
+    for (let i = 0; i < 50 && emails.length === 0; i++) await new Promise((r) => setTimeout(r, 20));
+    await new Promise((r) => setTimeout(r, 50));
+    const modelEmails = emails.filter((e) => e.subject.includes("gemini-retired"));
+    assert.equal(modelEmails.length, 1);
+    assert.match(modelEmails[0].text, /Chatbot page/);
+  } finally {
+    gemini = null;
+    convexChoice = null;
+    resetModelCache();
+    for (const key of ["GEMINI_API_KEY", "VITE_CONVEX_URL", "RESEND_API_KEY", "ALERT_EMAIL_TO"]) delete process.env[key];
   }
 });
 

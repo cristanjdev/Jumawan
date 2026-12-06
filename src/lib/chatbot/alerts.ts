@@ -28,6 +28,8 @@ export interface AlertSettings {
   from: string;
   /** Link to the Vercel project, for the "see more" line */
   dashboard?: string;
+  /** The admin's Chatbot page, where the model is chosen */
+  adminUrl?: string;
 }
 
 const hourOf = (now: number) => Math.floor(now / 3_600_000);
@@ -101,6 +103,48 @@ export async function reportSpam(counter: Counter, kind: SpamKind, ipHash: strin
   }
 }
 
+export function modelEmail(model: string, status: number, now: number, adminUrl: string) {
+  const subject = `Portfolio chat: the AI model "${model}" stopped working`;
+  const text = [
+    `At ${when(now)}, Google answered that the chat's AI model "${model}" ${status === 404 ? "no longer exists (it was probably retired)" : "can't answer the chat's requests"} (HTTP ${status}).`,
+    "",
+    "Nothing is down: the chat moved on to the backup model, then the built-in default, and visitors still get answers.",
+    "",
+    `To fix it, open the admin's Chatbot page (${adminUrl}), pick a current model, press Test, then Save.`,
+    "The live chat picks up the change within about a minute. No code change or Publish is needed.",
+    "",
+    "You'll get at most one of these emails a day for each model.",
+  ].join("\n");
+  return { subject, text };
+}
+
+/**
+ * Emails me (at most once a day per model) that a model Google says is gone or unusable is still selected.
+ * Never throws: a failed alert must not break the chat.
+ */
+export async function reportUnusableModel(counter: Counter, model: string, status: number, settings: AlertSettings | null, now = Date.now()): Promise<"sent" | "counted" | "failed"> {
+  try {
+    const day = Math.floor(now / 86_400_000);
+    if ((await counter.hit(`alert:model:${day}:${model}`, 2 * 86_400)) !== 1 || !settings) return "counted";
+    const { subject, text } = modelEmail(model, status, now, settings.adminUrl ?? "the admin site, Chatbot page");
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { authorization: `Bearer ${settings.apiKey}`, "content-type": "application/json" },
+      body: JSON.stringify({ from: settings.from, to: [settings.to], subject, text }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) {
+      console.warn(JSON.stringify({ chat: "alert_failed", status: res.status, body: (await res.text().catch(() => "")).slice(0, 300) }));
+      return "failed";
+    }
+    console.log(JSON.stringify({ chat: "alert_sent", kind: "unusable_model", model }));
+    return "sent";
+  } catch (error) {
+    console.warn(JSON.stringify({ chat: "alert_failed", error: String(error) }));
+    return "failed";
+  }
+}
+
 /** The email settings from the environment; null (count only, no email) without a Resend key or an address */
 export function alertSettingsFromEnv(env: Record<string, string | undefined>): AlertSettings | null {
   const apiKey = env.RESEND_API_KEY;
@@ -111,5 +155,6 @@ export function alertSettingsFromEnv(env: Record<string, string | undefined>): A
     to,
     from: env.ALERT_EMAIL_FROM || "Portfolio chat <onboarding@resend.dev>",
     dashboard: env.ALERT_DASHBOARD_URL || "https://vercel.com/blutechs-projects-11ef21f1/cjjumawan14/firewall",
+    adminUrl: env.ADMIN_CHATBOT_URL || "the admin site, Chatbot page",
   };
 }
