@@ -400,7 +400,6 @@ const DesktopSolarSystem = ({
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
-    layoutEffect: false // Prevents warning during SSR/initial render
   });
 
   const smoothProgress = useSpring(scrollYProgress, {

@@ -24,8 +24,11 @@ interface ChatState {
   messages: ChatMessage[];
   context: ChatContext;
   busy: boolean;
+  revealingId: number | null;
   setOpen: (open: boolean) => void;
   add: (message: Omit<ChatMessage, "id">) => void;
+  commitReply: (message: Omit<ChatMessage, "id">, nextContext: ChatContext | undefined, reveal: boolean) => void;
+  clearRevealing: (id?: number) => void;
   setContext: (context: ChatContext) => void;
   setBusy: (busy: boolean) => void;
   reset: () => void;
@@ -39,9 +42,22 @@ export const useChatStore = create<ChatState>((set) => ({
   messages: [WELCOME],
   context: {},
   busy: false,
-  setOpen: (open) => set({ open }),
+  revealingId: null,
+  setOpen: (open) => set((s) => ({ open, revealingId: open ? s.revealingId : null })),
   add: (message) => set((s) => ({ messages: [...s.messages, { ...message, id: nextId++ }].slice(-60) })),
+  commitReply: (message, nextContext, reveal) =>
+    set((s) => {
+      const id = nextId++;
+      return {
+        messages: [...s.messages, { ...message, id }].slice(-60),
+        context: nextContext ?? s.context,
+        busy: false,
+        revealingId: reveal ? id : null,
+      };
+    }),
+  clearRevealing: (id) =>
+    set((s) => (id === undefined || s.revealingId === id ? { revealingId: null } : s)),
   setContext: (context) => set({ context }),
   setBusy: (busy) => set({ busy }),
-  reset: () => set({ messages: [WELCOME], context: {}, busy: false }),
+  reset: () => set({ messages: [WELCOME], context: {}, busy: false, revealingId: null }),
 }));

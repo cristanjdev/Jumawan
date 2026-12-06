@@ -46,7 +46,6 @@ const Portfolio = () => {
   const { scrollYProgress } = useScroll({
     target: galaxyRef,
     offset: ["start start", "end end"],
-    layoutEffect: false
   });
 
   // Direct scroll transforms — no spring for better scroll performance

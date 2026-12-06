@@ -86,10 +86,9 @@ const GITHUB_URL = "https://github.com/cristanjdev";
 // ---- The panel -----------------------------------------------------------------------------------------
 
 export default function ChatbotPanel({ open, docked }: { open: boolean; docked: boolean }) {
-  const { messages, context, busy, add, setContext, setBusy, setOpen, reset } = useChatStore();
+  const { messages, context, busy, revealingId, add, commitReply, clearRevealing, setBusy, setOpen, reset } = useChatStore();
   const [draft, setDraft] = useState("");
   const [messengerOpen, setMessengerOpen] = useState(false);
-  const [revealingId, setRevealingId] = useState<number | null>(null);
   const [showTyping, setShowTyping] = useState(false);
   const [viewport, setViewport] = useState<{ top: number; height: number }>();
   const [transcript, setTranscript] = useState<HTMLDivElement | null>(null);
@@ -105,10 +104,10 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
       void browserEngine();
     } else {
       setMessengerOpen(false);
-      setRevealingId(null);
+      clearRevealing();
       setShowTyping(false);
     }
-  }, [open]);
+  }, [open, clearRevealing]);
 
   // Brief responsive delay so the user's message settles before the typing indicator appears
   useEffect(() => {
@@ -213,15 +212,21 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
         await pause(Math.max(0, minBeat - (Date.now() - started)));
       }
       if (reply) {
-        add({ role: "bot", text: reply.text, cards: reply.cards, links: reply.links, suggestions: reply.suggestions, source });
-        setContext(reply.context ?? {});
+        commitReply(
+          { role: "bot", text: reply.text, cards: reply.cards, links: reply.links, suggestions: reply.suggestions, source },
+          reply.context ?? {},
+          !reduceMotion,
+        );
       } else {
-        add({ role: "bot", text: "I can't answer right now. Please try again shortly, or send me a message through the contact form.", links: [{ label: "Contact form", href: "#contact" }] });
-      }
-      if (!reduceMotion) {
-        const added = useChatStore.getState().messages;
-        const newest = added[added.length - 1];
-        if (newest?.role === "bot") setRevealingId(newest.id);
+        commitReply(
+          {
+            role: "bot",
+            text: "I can't answer right now. Please try again shortly, or send me a message through the contact form.",
+            links: [{ label: "Contact form", href: "#contact" }],
+          },
+          undefined,
+          !reduceMotion,
+        );
       }
     } finally {
       setBusy(false);
@@ -298,7 +303,6 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
             <button
               type="button"
               onClick={() => {
-                setRevealingId(null);
                 reset();
                 setDraft("");
                 titleRef.current?.focus({ preventScroll: true });
@@ -344,25 +348,22 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
                   message={m}
                   compact={docked}
                   animate={m.id === revealingId}
-                  onRevealComplete={() => setRevealingId((curr) => (curr === m.id ? null : curr))}
+                  onRevealComplete={() => clearRevealing(m.id)}
                   onLink={openLink}
                   onCard={openCard}
                 />
               </div>
             ))}
           </div>
-          {showTyping && (
-            <div role="status" className={cn("chat-bot-enter space-y-1.5", docked ? "mt-3" : "mt-4")}>
-              <span aria-hidden="true" className="chat-caption flex items-center gap-1.5 font-medium text-muted-foreground">
-                <BrandLogo className={cn("-translate-y-0.5 opacity-90", docked ? "h-4" : "h-5")} alt="" />
-                Cristan Jade Jumawan
-              </span>
+          {busy && showTyping && (
+            <div role="status" className={cn("chat-bot-enter flex items-center gap-2", docked ? "mt-3" : "mt-4")}>
+              <BrandLogo className={cn("shrink-0 opacity-90", docked ? "h-4" : "h-5")} alt="" />
               <span className="sr-only">Cristan is typing</span>
               <div
                 aria-hidden="true"
                 className={cn(
-                  "inline-flex items-center gap-1.5 rounded-2xl rounded-tl-sm bg-[var(--modal-btn-bg)]",
-                  docked ? "px-3.5 py-3" : "px-4 py-3.5",
+                  "inline-flex items-center gap-1.5 rounded-full bg-[var(--modal-btn-bg)]",
+                  docked ? "px-3 py-2" : "px-3.5 py-2.5",
                 )}
               >
                 {[0, 1, 2].map((i) => (
@@ -678,6 +679,8 @@ function Message({
       return;
     }
 
+    setRevealDone(false);
+
     // Keep **bold** spans intact while streaming words smoothly at 60fps
     const tokens = message.text.match(/\*\*[^*]+\*\*|\S+\s*|\s+/g) ?? [message.text];
     if (tokens.length <= 2) {
@@ -743,53 +746,96 @@ function Message({
         </div>
 
         {revealDone && message.cards?.length ? (
-          <div className="grid gap-1.5">
-            {message.cards.map((card, i) => (
-              <button
-                key={`${card.type}:${card.id}`}
-                type="button"
-                onClick={() => onCard(card)}
-                aria-label={`View ${card.title}`}
-                style={{ animationDelay: `${i * 55}ms` }}
-                className={cn(
-                  "chat-chip-enter group flex items-center rounded-xl border border-[var(--modal-btn-border)] text-left transition-[border-color,background-color,transform] duration-200 hover:-translate-y-[1px] hover:border-primary/40 hover:bg-[var(--modal-btn-bg)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary",
-                  compact ? "gap-2.5 p-1.5 pr-2.5" : "gap-3 p-2 pr-3",
-                )}
-              >
-                {card.image ? (
-                  <img
-                    src={card.image}
-                    alt=""
-                    loading="lazy"
-                    className={cn(
-                      "shrink-0 rounded-[6px] border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] object-cover",
-                      compact ? "size-9" : "size-10",
+          message.cards.length === 1 ? (
+            (() => {
+              const card = message.cards[0];
+              return (
+                <button
+                  key={`${card.type}:${card.id}`}
+                  type="button"
+                  onClick={() => onCard(card)}
+                  aria-label={`View ${card.title}`}
+                  className="chat-chip-enter group flex w-full items-stretch overflow-hidden rounded-xl border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] text-left transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_6px_18px_-8px_rgba(15,23,42,0.22)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <span className="relative aspect-[16/10] w-28 shrink-0 overflow-hidden border-r border-[var(--modal-btn-border)] bg-foreground/[0.04]">
+                    {card.image ? (
+                      <img
+                        src={card.image}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <span className="grid h-full w-full place-items-center text-muted-foreground">
+                        {card.type === "project" ? <FolderOpen className="size-5" /> : <Award className="size-5" />}
+                      </span>
                     )}
-                  />
-                ) : (
-                  <span
-                    className={cn(
-                      "grid shrink-0 place-items-center rounded-[6px] border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] text-muted-foreground",
-                      compact ? "size-9" : "size-10",
-                    )}
-                  >
-                    {card.type === "project" ? <FolderOpen className="size-4" /> : <Award className="size-4" />}
                   </span>
-                )}
-                <span className="min-w-0 flex-1">
-                  <span className="block break-words font-medium">{card.title}</span>
-                  <span className="chat-caption block truncate text-muted-foreground">{card.subtitle}</span>
-                </span>
-                <ChevronRight
-                  className={cn(
-                    "shrink-0 text-muted-foreground transition-[color,transform] duration-200 group-hover:translate-x-0.5 group-hover:text-primary",
-                    compact ? "size-4" : "size-5",
-                  )}
-                  aria-hidden="true"
-                />
-              </button>
-            ))}
-          </div>
+                  <span className="flex min-w-0 flex-1 items-center justify-between gap-2 px-3 py-2.5">
+                    <span className="min-w-0">
+                      <span className="line-clamp-2 break-words text-[13.5px] font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
+                        {card.title}
+                      </span>
+                      <span className="mt-0.5 block truncate text-[12px] leading-snug text-muted-foreground">
+                        {card.subtitle}
+                      </span>
+                    </span>
+                    <ArrowUpRight
+                      className="size-4 shrink-0 text-muted-foreground/60 transition-[color,transform] duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </button>
+              );
+            })()
+          ) : (
+            <div className={cn("grid grid-cols-2", compact ? "gap-2" : "gap-2.5")}>
+              {message.cards.map((card, i) => (
+                <button
+                  key={`${card.type}:${card.id}`}
+                  type="button"
+                  onClick={() => onCard(card)}
+                  aria-label={`View ${card.title}`}
+                  style={{ animationDelay: `${i * 55}ms` }}
+                  className="chat-chip-enter group flex flex-col overflow-hidden rounded-xl border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] text-left transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_6px_18px_-8px_rgba(15,23,42,0.22)] active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                >
+                  <span className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--modal-btn-border)] bg-foreground/[0.04]">
+                    {card.image ? (
+                      <img
+                        src={card.image}
+                        alt=""
+                        loading="lazy"
+                        className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+                      />
+                    ) : (
+                      <span className="grid h-full w-full place-items-center text-muted-foreground">
+                        {card.type === "project" ? <FolderOpen className="size-5" /> : <Award className="size-5" />}
+                      </span>
+                    )}
+                  </span>
+                  <span className={cn("w-full", compact ? "px-2.5 py-2" : "px-3 py-2.5")}>
+                    <span className="flex items-start justify-between gap-1.5">
+                      <span
+                        className={cn(
+                          "line-clamp-2 min-w-0 flex-1 break-words font-semibold leading-snug text-foreground transition-colors group-hover:text-primary",
+                          compact ? "text-[13px]" : "text-[13.5px]",
+                        )}
+                      >
+                        {card.title}
+                      </span>
+                      <ArrowUpRight
+                        className="size-3.5 shrink-0 translate-y-[2px] text-muted-foreground/60 transition-[color,transform] duration-200 group-hover:-translate-y-[0.5px] group-hover:translate-x-[1.5px] group-hover:text-primary"
+                        aria-hidden="true"
+                      />
+                    </span>
+                    <span className="mt-0.5 block truncate text-[11.5px] leading-snug text-muted-foreground">
+                      {card.subtitle}
+                    </span>
+                  </span>
+                </button>
+              ))}
+            </div>
+          )
         ) : null}
 
         {revealDone && message.links?.length ? (
