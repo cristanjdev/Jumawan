@@ -9,7 +9,7 @@ export interface ChatMessage {
   links?: ReplyLink[];
   suggestions?: string[];
   /** Which model answered */
-  source?: "browser" | "server";
+  source?: "browser" | "server" | "gemini";
 }
 
 export const WELCOME: ChatMessage = {

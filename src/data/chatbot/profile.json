@@ -23,7 +23,7 @@
         "Am I talking to a bot?",
         "Is this chat automated?"
       ],
-      "answer": "You're chatting with my portfolio, in my own words. I built and trained this chat myself, without ChatGPT or any paid AI, so the replies come instantly from what's on this site, and I'm not reading them live. To talk with me directly, message me on Messenger or through the contact form."
+      "answer": "You're chatting with my portfolio, in my own words. The replies are written by Google's Gemini AI using only what's on this site, with a small model I built and trained myself as backup, so I'm not reading or typing them live. To talk with me directly, message me on Messenger or through the contact form."
     },
     {
       "id": "hobbies",

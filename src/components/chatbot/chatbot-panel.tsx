@@ -30,22 +30,22 @@ function browserEngine() {
   return engine;
 }
 
-/** The server model, for questions the browser model isn't sure about */
-async function askServer(question: string, context: Reply["context"]): Promise<Reply | null> {
+/** The server (Gemini, with my trained model as its backup): answers every question first */
+async function askServer(question: string, context: Reply["context"], history: { role: "user" | "bot"; text: string }[]): Promise<(Reply & { source?: ChatMessage["source"] }) | null> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 6000);
+  const timer = setTimeout(() => controller.abort(), 15_000);
   try {
     const res = await fetch("/api/chat", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ question, context }),
+      body: JSON.stringify({ question, context, history }),
       signal: controller.signal,
     });
     if (res.status === 429) {
       return { text: "Please wait a minute before sending another question.", intent: "rate_limited", confidence: 1, confident: true, context };
     }
     if (!res.ok) return null;
-    const reply = (await res.json()) as Reply;
+    const reply = (await res.json()) as Reply & { source?: ChatMessage["source"] };
     return typeof reply?.text === "string" ? reply : null;
   } catch {
     return null;
@@ -127,23 +127,29 @@ export default function ChatbotPanel({ open, docked }: { open: boolean; docked: 
     if (!question || useChatStore.getState().busy) return;
     if (docked) inputRef.current?.focus({ preventScroll: true });
     setDraft("");
+    // The recent conversation (before this question), so follow-ups like "what about the second one?" work
+    const history = useChatStore
+      .getState()
+      .messages.filter((m) => m.id !== 0)
+      .slice(-8)
+      .map((m) => ({ role: m.role, text: m.text }));
     add({ role: "user", text: question });
     setBusy(true);
     const started = Date.now();
     try {
       let reply: Reply | null = null;
-      let source: ChatMessage["source"] = "browser";
-      try {
-        reply = (await browserEngine()).reply(question, context);
-      } catch {
-        reply = null;
-      }
-      // Not sure (or the browser model didn't load): ask the server's bigger model
-      if (!reply || !reply.confident) {
-        const better = await askServer(question, context);
-        if (better) {
-          reply = better;
-          source = "server";
+      let source: ChatMessage["source"] = "server";
+      const answered = await askServer(question, context, history);
+      if (answered) {
+        reply = answered;
+        source = answered.source ?? "server";
+      } else {
+        // The server is unreachable: my trained model answers right here in the browser
+        try {
+          reply = (await browserEngine()).reply(question, context);
+          source = "browser";
+        } catch {
+          reply = null;
         }
       }
       // A short beat, so an instant answer doesn't feel abrupt
@@ -366,9 +372,9 @@ function AboutThisChat({
   onOpenContact: () => void;
 }) {
   const points = [
-    { icon: Zap, title: "Instant", text: "Answers right away, written in my own words." },
+    { icon: Zap, title: "Quick", text: "Answers in seconds, in my own words." },
     { icon: Bot, title: "Automatic", text: "I'm not typing these replies live." },
-    { icon: ShieldCheck, title: "Private", text: "Your questions aren't saved or logged." },
+    { icon: ShieldCheck, title: "Privacy", text: "My site doesn't save your questions. Google's Gemini reads them to write the reply." },
   ];
   return (
     <Dialog.Root>
@@ -435,8 +441,8 @@ function AboutThisChat({
               How it's built
             </p>
             <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13px]">
-              A small custom model I trained myself — no ChatGPT or paid AI behind it. Runs mostly in your browser and
-              retrains whenever I update the site.
+              Replies are written by Google's Gemini AI, using only what's on this site. If it's busy, a small model I
+              built and trained myself answers instead. Both stay up to date whenever I update the site.
             </p>
           </div>
 

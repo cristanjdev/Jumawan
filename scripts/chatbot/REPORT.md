@@ -15,7 +15,7 @@ Cross-validated, on examples each model hadn't seen: TF-IDF 74.3%, embeddings 73
 | | Top-1 | Top-3 | MRR |
 |---|---|---|---|
 | Base model | 49.4% | 64.2% | 0.593 |
-| Fine-tuned | 61.7% | 70.4% | 0.693 |
+| Fine-tuned | 60.5% | 69.1% | 0.681 |
 
 The fine-tuned adapter is used.
 
@@ -37,6 +37,6 @@ Misses:
 - Holdout: "asa siya nag-eskwela?": expected education, got unknown
 - Holdout: "was he a dean's lister": expected certificate~dean, got education
 
-Server answer time: 1.7 ms per question. Training took 54.8 s.
+Server answer time: 1.2 ms per question. Training took 28.0 s.
 
 Wrote public/chatbot/bot.json (237 KB) and server.json (95 KB).

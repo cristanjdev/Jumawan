@@ -1,12 +1,19 @@
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import type { Plugin } from "vite";
 
-/** In `npm run dev` and `npm run preview`, answers /api/chat with the same function Vercel runs (api/chat.ts) */
+/**
+ * In `npm run dev` and `npm run preview`, answers /api/chat with the same function Vercel runs (api/chat.ts).
+ * The function reads GEMINI_API_KEY / GEMINI_MODEL from process.env, as on Vercel, so they're loaded here
+ * from .env.local (server side only: without the VITE_ prefix they never reach the browser bundle).
+ */
 function apiDevServer(): Plugin {
   return {
     name: "api-dev-server",
+    configResolved(config) {
+      for (const [key, value] of Object.entries(loadEnv(config.mode, config.root, "GEMINI_"))) process.env[key] ??= value;
+    },
     configureServer(server) {
       server.middlewares.use("/api/chat", (req, res) => handleApi(req, res, () => server.ssrLoadModule("/api/chat.ts"), server.ssrFixStacktrace));
     },

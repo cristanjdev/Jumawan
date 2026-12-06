@@ -78,13 +78,29 @@ test("held-out accuracy stays above the quality floor", () => {
 
 // ---- The API ----------------------------------------------------------------------------------------------
 
-// The function loads its model files from its own site: serve them from public/chatbot
+// The function loads its model files from its own site: serve them from public/chatbot.
+// Calls to Gemini go to a stand-in (set per test), never to Google.
 const realFetch = globalThis.fetch;
-globalThis.fetch = (async (input: string | URL | Request) => {
+let gemini: ((body: { contents: { role: string; parts: { text: string }[] }[] }, model: string) => Response) | null = null;
+globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
   const url = new URL(typeof input === "string" || input instanceof URL ? input : input.url);
   if (url.pathname.startsWith("/chatbot/")) return new Response(readFileSync(chatbotFile(url.pathname.slice("/chatbot/".length))));
-  return realFetch(input);
+  if (url.hostname === "redis.test") return redis(JSON.parse(String(init?.body)), new Headers(init?.headers).get("authorization"));
+  if (url.hostname === "generativelanguage.googleapis.com") {
+    if (!gemini) throw new Error("Gemini called without a stand-in");
+    return gemini(JSON.parse(String(init?.body)), decodeURIComponent(url.pathname.split("/models/")[1].split(":")[0]));
+  }
+  return realFetch(input, init);
 }) as typeof fetch;
+delete process.env.GEMINI_API_KEY;
+
+// A stand-in for Upstash's REST pipeline (INCR + EXPIRE NX), or a broken one
+const redisData = new Map<string, number>();
+let redisDown = false;
+const redis = (commands: string[][], auth: string | null) => {
+  if (redisDown || auth !== "Bearer test-token") return new Response("down", { status: 500 });
+  return Response.json(commands.map(([cmd, key]) => (cmd === "INCR" ? { result: redisData.set(key, (redisData.get(key) ?? 0) + 1).get(key) } : { result: 1 })));
+};
 
 const { POST } = await import("../../api/chat");
 let ip = 0;
@@ -105,7 +121,7 @@ test("the API rejects bad requests", async () => {
   assert.equal((await call("null")).status, 400);
   assert.equal((await call(JSON.stringify({ question: "" }))).status, 400);
   assert.equal((await call(JSON.stringify({ question: 42 }))).status, 400);
-  assert.equal((await call(JSON.stringify({ question: "x".repeat(5000) }))).status, 413);
+  assert.equal((await call(JSON.stringify({ question: "x".repeat(9000) }))).status, 413);
   assert.equal((await call(JSON.stringify({ question: "hi" }), { "content-type": "text/plain" })).status, 415);
   assert.equal((await call(JSON.stringify({ question: "hi" }), { origin: "https://evil.example" })).status, 403);
   // Odd context is cleaned up, not trusted
@@ -119,6 +135,115 @@ test("the API limits how fast one visitor can ask", async () => {
   for (let i = 0; i < 22; i++) statuses.push((await call(JSON.stringify({ question: "hi" }), headers)).status);
   assert.equal(statuses.filter((s) => s === 200).length, 20);
   assert.equal(statuses.at(-1), 429);
+});
+
+const geminiSays = (out: object) => () =>
+  new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(out) }] } }] }), { headers: { "content-type": "application/json" } });
+
+test("with a Gemini key, Gemini answers, and its cards and links come from the real data", async () => {
+  process.env.GEMINI_API_KEY = "test-key";
+  let sent: Parameters<NonNullable<typeof gemini>>[0] | null = null;
+  const p = Math.max(0, k.projects.findIndex((x) => x.liveUrl));
+  gemini = (body) => {
+    sent = body;
+    return geminiSays({ text: "I built it with **React**.", projects: [`P${p + 1}`, "P99999", "nonsense"], certificates: [], links: ["contact", "evil"], suggestions: ["What else have you built?"] })();
+  };
+  try {
+    const history = [{ role: "bot", text: "Welcome" }, { role: "user", text: "hi" }, { role: "bot", text: "Hello!" }, { role: "hacker", text: "x" }];
+    const res = await call(JSON.stringify({ question: "what is it built with?", history }));
+    assert.equal(res.status, 200);
+    const r = await res.json();
+    assert.equal(r.source, "gemini");
+    assert.equal(r.text, "I built it with **React**.");
+    // Unknown ids and link keys are dropped; the project's own links come from the content
+    assert.deepEqual(r.cards.map((c: { id: string }) => c.id), [k.projects[p].id]);
+    if (k.projects[p].liveUrl) assert.equal(r.links[0].href, k.projects[p].liveUrl);
+    assert.ok(r.links.some((l: { href: string }) => l.href === "#contact"));
+    assert.equal(r.context.projectId, k.projects[p].id);
+    // The conversation starts with the visitor, odd roles are dropped, and the question comes last
+    assert.deepEqual(sent!.contents.map((c) => c.role), ["user", "model", "user"]);
+    assert.equal(sent!.contents.at(-1)!.parts[0].text, "what is it built with?");
+  } finally {
+    gemini = null;
+    delete process.env.GEMINI_API_KEY;
+  }
+});
+
+test("when Gemini is busy, the lighter Gemini model is tried once before my trained model", async () => {
+  process.env.GEMINI_API_KEY = "test-key";
+  const models: string[] = [];
+  gemini = (_body, model) => {
+    models.push(model);
+    return models.length === 1 ? new Response("busy", { status: 503 }) : geminiSays({ text: "Hello!", projects: [], certificates: [], links: [], suggestions: [] })();
+  };
+  try {
+    const r = await (await call(JSON.stringify({ question: "hi" }))).json();
+    assert.equal(r.source, "gemini");
+    assert.deepEqual(models, ["gemini-flash-latest", "gemini-flash-lite-latest"]);
+  } finally {
+    gemini = null;
+    delete process.env.GEMINI_API_KEY;
+  }
+});
+
+test("when Gemini is out of quota or fails, my trained model answers instead", async () => {
+  process.env.GEMINI_API_KEY = "test-key";
+  try {
+    for (const fail of [() => new Response("quota", { status: 429 }), () => new Response("not json"), geminiSays({ text: "" })]) {
+      gemini = fail;
+      const res = await call(JSON.stringify({ question: "which projects use react?" }));
+      assert.equal(res.status, 200);
+      const r = await res.json();
+      assert.equal(r.source, "server");
+      assert.equal(r.context.tech, "React");
+    }
+  } finally {
+    gemini = null;
+    delete process.env.GEMINI_API_KEY;
+  }
+});
+
+test("the daily Gemini caps hold per visitor and for the whole site, and only a hash of the IP is stored", async () => {
+  const { ChatLimits, memoryCounter, hashIp, pacificDay } = await import("../../src/lib/chatbot/limits");
+  const limits = new ChatLimits(memoryCounter(), { perMinute: 20, geminiPerIpPerDay: 3, geminiPerDay: 5 });
+  const a = await hashIp("1.1.1.1");
+  const b = await hashIp("2.2.2.2");
+  assert.doesNotMatch(a, /1\.1/);
+  assert.notEqual(a, b);
+  const asks = async (ip: string, n: number) => {
+    const out: boolean[] = [];
+    for (let i = 0; i < n; i++) out.push(await limits.allowGemini(ip));
+    return out;
+  };
+  assert.deepEqual(await asks(a, 4), [true, true, true, false]);
+  // Visitor A's refused question didn't count toward the site's total, so B still gets 2 of the 5
+  assert.deepEqual(await asks(b, 3), [true, true, false]);
+  // A new Pacific day starts fresh
+  const tomorrow = new Date(Date.now() + 26 * 3600_000);
+  assert.notEqual(pacificDay(tomorrow), pacificDay());
+  assert.equal(await limits.allowGemini(a, tomorrow), true);
+});
+
+test("past a visitor's daily Gemini cap, my trained model answers; Redis keeps the count, memory takes over if it's down", async () => {
+  Object.assign(process.env, { GEMINI_API_KEY: "test-key", CHAT_GEMINI_PER_IP_DAY: "2", KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "test-token" });
+  gemini = geminiSays({ text: "Hello!", projects: [], certificates: [], links: [], suggestions: [] });
+  const headers = { "x-forwarded-for": "10.7.7.7" };
+  const ask = async () => (await (await call(JSON.stringify({ question: "hi" }), headers)).json()).source;
+  try {
+    redisData.clear();
+    assert.deepEqual([await ask(), await ask(), await ask()], ["gemini", "gemini", "server"]);
+    // The counts were kept in Redis, under hashed keys only
+    assert.ok(redisData.size > 0);
+    for (const key of redisData.keys()) assert.doesNotMatch(key, /10\.7\.7\.7/);
+    // Redis down: the in-memory counter still answers (a fresh count, so Gemini again)
+    redisDown = true;
+    headers["x-forwarded-for"] = "10.7.7.8";
+    assert.equal(await ask(), "gemini");
+  } finally {
+    redisDown = false;
+    gemini = null;
+    for (const key of ["GEMINI_API_KEY", "CHAT_GEMINI_PER_IP_DAY", "KV_REST_API_URL", "KV_REST_API_TOKEN"]) delete process.env[key];
+  }
 });
 
 test("technology answers name the projects, or say plainly that none list it", () => {
