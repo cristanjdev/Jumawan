@@ -146,7 +146,7 @@ test("with a Gemini key, Gemini answers, and its cards and links come from the r
   const p = Math.max(0, k.projects.findIndex((x) => x.liveUrl));
   gemini = (body) => {
     sent = body;
-    return geminiSays({ text: "I built it with **React**.", projects: [`P${p + 1}`, "P99999", "nonsense"], certificates: [], links: ["contact", "evil"], suggestions: ["What else have you built?"] })();
+    return geminiSays({ text: "I built it with **React** [P1].", projects: [`P${p + 1}`, "P99999", "nonsense"], certificates: [], links: ["contact", "evil"], suggestions: ["What else have you built?"] })();
   };
   try {
     const history = [{ role: "bot", text: "Welcome" }, { role: "user", text: "hi" }, { role: "bot", text: "Hello!" }, { role: "hacker", text: "x" }];
@@ -169,7 +169,7 @@ test("with a Gemini key, Gemini answers, and its cards and links come from the r
   }
 });
 
-test("when Gemini is busy, the lighter Gemini model is tried once before my trained model", async () => {
+test("when Gemini is busy, the other Gemini model is tried once before my trained model", async () => {
   process.env.GEMINI_API_KEY = "test-key";
   const models: string[] = [];
   gemini = (_body, model) => {
@@ -179,7 +179,7 @@ test("when Gemini is busy, the lighter Gemini model is tried once before my trai
   try {
     const r = await (await call(JSON.stringify({ question: "hi" }))).json();
     assert.equal(r.source, "gemini");
-    assert.deepEqual(models, ["gemini-flash-latest", "gemini-flash-lite-latest"]);
+    assert.deepEqual(models, ["gemini-flash-lite-latest", "gemini-flash-latest"]);
   } finally {
     gemini = null;
     delete process.env.GEMINI_API_KEY;

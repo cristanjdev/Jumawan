@@ -3,8 +3,8 @@
  *
  * 1. Gemini (Google's free tier, src/lib/chatbot/gemini.ts) writes the answer from the portfolio, with the
  *    recent conversation for follow-ups. Needs GEMINI_API_KEY; GEMINI_MODEL picks the model
- *    (default "gemini-flash-latest"), GEMINI_FALLBACK_MODEL the one tried once when it's busy or out of
- *    quota (default "gemini-flash-lite-latest").
+ *    (default "gemini-flash-lite-latest", fast), GEMINI_FALLBACK_MODEL the one tried once when it's busy
+ *    or out of quota (default "gemini-flash-latest").
  * 2. If Gemini isn't set up, is out of free quota, or fails, my own trained model answers instead: the
  *    embedding model (potion-base-8M) with its fine-tuned adapter and an ensemble intent classifier, all
  *    in plain TypeScript, about 1 ms.
@@ -140,8 +140,9 @@ export async function POST(request: Request): Promise<Response> {
     const geminiAllowed = !!apiKey && (bot === "human" || !process.env.VERCEL) && (await limits.allowGemini(ipHash));
     if (apiKey && !geminiAllowed) console.log(JSON.stringify({ chat: "gemini_skipped", reason: bot === "unchecked" && process.env.VERCEL ? "botid" : "daily_cap" }));
     if (apiKey && geminiAllowed) {
-      const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
-      const fallbackModel = process.env.GEMINI_FALLBACK_MODEL || "gemini-flash-lite-latest";
+      // Flash-Lite answers in 1-2 s; the full Flash model took 30 s on the free tier (Dec 2026), so it's only the backup
+      const model = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
+      const fallbackModel = process.env.GEMINI_FALLBACK_MODEL || "gemini-flash-latest";
       const generated = await askGemini(knowledge, question, history, context, { apiKey, model, fallbackModel });
       if (generated) {
         console.log(JSON.stringify({ chat: "answered", intent: "gemini", ms: Date.now() - started }));
