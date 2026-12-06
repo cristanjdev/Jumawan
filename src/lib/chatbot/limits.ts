@@ -24,6 +24,8 @@ export const DEFAULT_LIMITS: LimitSettings = { perMinute: 20, geminiPerIpPerDay:
 /** Adds one to a counter and returns the new count; the counter disappears after ttlSeconds */
 export interface Counter {
   hit(key: string, ttlSeconds: number): Promise<number>;
+  /** The current count (0 if none) */
+  get(key: string): Promise<number>;
 }
 
 export function memoryCounter(): Counter {
@@ -39,27 +41,36 @@ export function memoryCounter(): Counter {
       }
       return ++entry.n;
     },
+    async get(key) {
+      const entry = counts.get(key);
+      return entry && entry.expires >= Date.now() ? entry.n : 0;
+    },
   };
 }
 
 /** Upstash's REST API: INCR, then set the expiry only when the key is new. Throws on any failure. */
 export function redisCounter(url: string, token: string, timeoutMs = 1500): Counter {
+  const run = async (commands: string[][]) => {
+    const res = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
+      body: JSON.stringify(commands),
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    if (!res.ok) throw new Error(`redis ${res.status}`);
+    const out = (await res.json()) as { result?: unknown; error?: string }[];
+    if (out?.[0]?.error) throw new Error(`redis: ${out[0].error}`);
+    return out?.[0]?.result;
+  };
   return {
     async hit(key, ttlSeconds) {
-      const res = await fetch(`${url.replace(/\/$/, "")}/pipeline`, {
-        method: "POST",
-        headers: { authorization: `Bearer ${token}`, "content-type": "application/json" },
-        body: JSON.stringify([
-          ["INCR", key],
-          ["EXPIRE", key, String(ttlSeconds), "NX"],
-        ]),
-        signal: AbortSignal.timeout(timeoutMs),
-      });
-      if (!res.ok) throw new Error(`redis ${res.status}`);
-      const out = (await res.json()) as { result?: unknown; error?: string }[];
-      const n = Number(out?.[0]?.result);
-      if (!Number.isFinite(n)) throw new Error(`redis: ${out?.[0]?.error ?? "bad reply"}`);
+      const n = Number(await run([["INCR", key], ["EXPIRE", key, String(ttlSeconds), "NX"]]));
+      if (!Number.isFinite(n)) throw new Error("redis: bad reply");
       return n;
+    },
+    async get(key) {
+      const value = await run([["GET", key]]);
+      return value == null ? 0 : Number(value) || 0;
     },
   };
 }
@@ -76,6 +87,13 @@ export function counterWithFallback(primary: Counter | null, fallback: Counter):
         return fallback.hit(key, ttlSeconds);
       }
     },
+    async get(key) {
+      try {
+        return await primary.get(key);
+      } catch {
+        return fallback.get(key);
+      }
+    },
   };
 }
 
@@ -89,7 +107,7 @@ export const pacificDay = (now = new Date()) => new Intl.DateTimeFormat("en-CA",
 
 export class ChatLimits {
   constructor(
-    private readonly counter: Counter,
+    readonly counter: Counter,
     private readonly settings: LimitSettings = DEFAULT_LIMITS,
   ) {}
 
@@ -100,14 +118,14 @@ export class ChatLimits {
   }
 
   /**
-   * Takes one Gemini answer from this visitor's and the site's daily allowance. False when either is used up
+   * Takes one Gemini answer from this visitor's and the site's daily allowance: "ok", or which cap is used up
    * (the trained bot answers then). The site count only moves when the visitor still has allowance left.
    */
-  async allowGemini(ipHash: string, now = new Date()): Promise<boolean> {
+  async allowGemini(ipHash: string, now = new Date()): Promise<"ok" | "ip_daily_cap" | "site_daily_cap"> {
     const day = pacificDay(now);
     const TWO_DAYS = 2 * 24 * 3600;
-    if ((await this.counter.hit(`chat:gi:${ipHash}:${day}`, TWO_DAYS)) > this.settings.geminiPerIpPerDay) return false;
-    return (await this.counter.hit(`chat:g:${day}`, TWO_DAYS)) <= this.settings.geminiPerDay;
+    if ((await this.counter.hit(`chat:gi:${ipHash}:${day}`, TWO_DAYS)) > this.settings.geminiPerIpPerDay) return "ip_daily_cap";
+    return (await this.counter.hit(`chat:g:${day}`, TWO_DAYS)) <= this.settings.geminiPerDay ? "ok" : "site_daily_cap";
   }
 }
 

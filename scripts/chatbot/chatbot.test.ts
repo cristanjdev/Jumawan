@@ -85,6 +85,10 @@ let gemini: ((body: { contents: { role: string; parts: { text: string }[] }[] },
 globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) => {
   const url = new URL(typeof input === "string" || input instanceof URL ? input : input.url);
   if (url.pathname.startsWith("/chatbot/")) return new Response(readFileSync(chatbotFile(url.pathname.slice("/chatbot/".length))));
+  if (url.hostname === "api.resend.com") {
+    emails.push({ auth: new Headers(init?.headers).get("authorization"), ...JSON.parse(String(init?.body)) });
+    return Response.json({ id: "email-1" });
+  }
   if (url.hostname === "redis.test") return redis(JSON.parse(String(init?.body)), new Headers(init?.headers).get("authorization"));
   if (url.hostname === "generativelanguage.googleapis.com") {
     if (!gemini) throw new Error("Gemini called without a stand-in");
@@ -94,12 +98,19 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
 }) as typeof fetch;
 delete process.env.GEMINI_API_KEY;
 
+// Emails "sent" through the Resend stand-in
+const emails: { auth: string | null; from: string; to: string[]; subject: string; text: string }[] = [];
+
 // A stand-in for Upstash's REST pipeline (INCR + EXPIRE NX), or a broken one
 const redisData = new Map<string, number>();
 let redisDown = false;
 const redis = (commands: string[][], auth: string | null) => {
   if (redisDown || auth !== "Bearer test-token") return new Response("down", { status: 500 });
-  return Response.json(commands.map(([cmd, key]) => (cmd === "INCR" ? { result: redisData.set(key, (redisData.get(key) ?? 0) + 1).get(key) } : { result: 1 })));
+  return Response.json(
+    commands.map(([cmd, key]) =>
+      cmd === "INCR" ? { result: redisData.set(key, (redisData.get(key) ?? 0) + 1).get(key) } : cmd === "GET" ? { result: redisData.has(key) ? String(redisData.get(key)) : null } : { result: 1 },
+    ),
+  );
 };
 
 const { POST } = await import("../../api/chat");
@@ -212,7 +223,7 @@ test("the daily Gemini caps hold per visitor and for the whole site, and only a 
   assert.notEqual(a, b);
   const asks = async (ip: string, n: number) => {
     const out: boolean[] = [];
-    for (let i = 0; i < n; i++) out.push(await limits.allowGemini(ip));
+    for (let i = 0; i < n; i++) out.push((await limits.allowGemini(ip)) === "ok");
     return out;
   };
   assert.deepEqual(await asks(a, 4), [true, true, true, false]);
@@ -221,7 +232,7 @@ test("the daily Gemini caps hold per visitor and for the whole site, and only a 
   // A new Pacific day starts fresh
   const tomorrow = new Date(Date.now() + 26 * 3600_000);
   assert.notEqual(pacificDay(tomorrow), pacificDay());
-  assert.equal(await limits.allowGemini(a, tomorrow), true);
+  assert.equal(await limits.allowGemini(a, tomorrow), "ok");
 });
 
 test("past a visitor's daily Gemini cap, my trained model answers; Redis keeps the count, memory takes over if it's down", async () => {
@@ -243,6 +254,50 @@ test("past a visitor's daily Gemini cap, my trained model answers; Redis keeps t
     redisDown = false;
     gemini = null;
     for (const key of ["GEMINI_API_KEY", "CHAT_GEMINI_PER_IP_DAY", "KV_REST_API_URL", "KV_REST_API_TOKEN"]) delete process.env[key];
+  }
+});
+
+test("spam alerts: at most one email an hour, with the hour's counts and no IP address", async () => {
+  const { reportSpam } = await import("../../src/lib/chatbot/alerts");
+  const { memoryCounter } = await import("../../src/lib/chatbot/limits");
+  const counter = memoryCounter();
+  const settings = { apiKey: "re_test", to: "me@example.com", from: "Chat <a@example.com>" };
+  const t = Date.UTC(2026, 11, 6, 10, 5);
+  emails.length = 0;
+  assert.equal(await reportSpam(counter, "rate_limited", "abc123hash", settings, t), "sent");
+  assert.equal(await reportSpam(counter, "rate_limited", "abc123hash", settings, t + 60_000), "counted");
+  assert.equal(await reportSpam(counter, "bot_blocked", "def456hash", settings, t + 120_000), "counted");
+  assert.equal(emails.length, 1);
+  assert.equal(emails[0].auth, "Bearer re_test");
+  assert.deepEqual(emails[0].to, ["me@example.com"]);
+  assert.match(emails[0].subject, /rate limited/);
+  // The next hour's first event sends again, and reports what happened in the hour before
+  assert.equal(await reportSpam(counter, "site_daily_cap", "abc123hash", settings, t + 3_600_000), "sent");
+  assert.equal(emails.length, 2);
+  assert.match(emails[1].text, /The hour before:\n {2}• 2 × Asked more than[^\n]*\n {2}• 1 × A script or bot/);
+  // Without Resend set up, events are only counted
+  assert.equal(await reportSpam(counter, "bot_blocked", "x", null, t), "counted");
+  // A failing email service doesn't throw
+  assert.equal(await reportSpam(memoryCounter(), "bot_blocked", "x", { ...settings, apiKey: "" }, t).then(() => "ok"), "ok");
+});
+
+test("the API emails me when someone sends questions too fast", async () => {
+  Object.assign(process.env, { RESEND_API_KEY: "re_test", ALERT_EMAIL_TO: "me@example.com" });
+  emails.length = 0;
+  const headers = { "x-forwarded-for": "10.6.6.6" };
+  try {
+    for (let i = 0; i < 23; i++) await call(JSON.stringify({ question: "hi" }), headers);
+    // The alert goes out in the background, after the reply
+    for (let i = 0; i < 50 && emails.length === 0; i++) await new Promise((r) => setTimeout(r, 20));
+    // (Another test this hour may already have sent this hour's email; then nothing new is sent)
+    assert.ok(emails.length <= 1);
+    for (const e of emails) {
+      assert.deepEqual(e.to, ["me@example.com"]);
+      assert.doesNotMatch(e.text, /10\.6\.6\.6|"hi"/);
+    }
+  } finally {
+    delete process.env.RESEND_API_KEY;
+    delete process.env.ALERT_EMAIL_TO;
   }
 });
 

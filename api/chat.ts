@@ -24,6 +24,7 @@
  *  - src/lib/chatbot/limits.ts: 20 questions a minute per IP, plus daily Gemini caps per IP and for the
  *    whole site, counted in Upstash Redis when connected; past a Gemini cap the trained model answers.
  *  - the Vercel Firewall can rate-limit /api/chat before this function even runs (set in the dashboard).
+ *  - src/lib/chatbot/alerts.ts emails me (at most once an hour) when any of the above catches spam.
  * Logs one line per question with the intent and timing, never the question or the IP.
  */
 import { parseModel } from "../src/lib/chatbot/embedder.js";
@@ -32,7 +33,9 @@ import type { ChatContext, ChatEngine } from "../src/lib/chatbot/engine.js";
 import type { Knowledge } from "../src/lib/chatbot/knowledge.js";
 import { askGemini, type Turn } from "../src/lib/chatbot/gemini.js";
 import { hashIp, limitsFromEnv, memoryCounter } from "../src/lib/chatbot/limits.js";
+import { alertSettingsFromEnv, reportSpam, type SpamKind } from "../src/lib/chatbot/alerts.js";
 import { checkBotId } from "botid/server";
+import { waitUntil } from "@vercel/functions";
 
 const MAX_QUESTION = 300;
 const MAX_BODY = 8192;
@@ -103,7 +106,12 @@ export async function POST(request: Request): Promise<Response> {
   const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || request.headers.get("x-real-ip") || "unknown";
   const ipHash = await hashIp(ip);
   const limits = limitsFromEnv(process.env, memory);
-  if (await limits.tooFast(ipHash)) return json({ error: "Too many questions. Please wait a minute." }, 429, { "retry-after": "60" });
+  // Counted, and emailed at most once an hour, after the reply has gone out
+  const spam = (kind: SpamKind) => waitUntil(reportSpam(limits.counter, kind, ipHash, alertSettingsFromEnv(process.env)));
+  if (await limits.tooFast(ipHash)) {
+    spam("rate_limited");
+    return json({ error: "Too many questions. Please wait a minute." }, 429, { "retry-after": "60" });
+  }
 
   if (!(request.headers.get("content-type") ?? "").includes("application/json")) return json({ error: "Send JSON" }, 415);
   const raw = await request.text();
@@ -128,6 +136,7 @@ export async function POST(request: Request): Promise<Response> {
 
   const bot = await botVerdict(request);
   if (bot === "bot") {
+    spam("bot_blocked");
     console.log(JSON.stringify({ chat: "blocked_bot" }));
     return json({ error: "This chat only answers people using the website." }, 403);
   }
@@ -137,8 +146,11 @@ export async function POST(request: Request): Promise<Response> {
     const { engine, knowledge } = await engineFor(url.origin);
     const apiKey = process.env.GEMINI_API_KEY;
     // On Vercel, Gemini only answers visitors BotID has confirmed; the daily caps keep the free quota for everyone
-    const geminiAllowed = !!apiKey && (bot === "human" || !process.env.VERCEL) && (await limits.allowGemini(ipHash));
-    if (apiKey && !geminiAllowed) console.log(JSON.stringify({ chat: "gemini_skipped", reason: bot === "unchecked" && process.env.VERCEL ? "botid" : "daily_cap" }));
+    const verified = bot === "human" || !process.env.VERCEL;
+    const allowance = apiKey && verified ? await limits.allowGemini(ipHash) : null;
+    if (allowance === "ip_daily_cap" || allowance === "site_daily_cap") spam(allowance);
+    const geminiAllowed = allowance === "ok";
+    if (apiKey && !geminiAllowed) console.log(JSON.stringify({ chat: "gemini_skipped", reason: allowance ?? "botid" }));
     if (apiKey && geminiAllowed) {
       // Flash-Lite answers in 1-2 s; the full Flash model took 30 s on the free tier (Dec 2026), so it's only the backup
       const model = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
