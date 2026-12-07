@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
-import { ArrowRight, ArrowUpRight, Award, Bot, BriefcaseBusiness, ChevronRight, CircleAlert, Code2, Cpu, FolderOpen, Github, MessageCircle, RotateCcw, SendHorizontal, ShieldCheck, X, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Award, BookOpen, Bot, BriefcaseBusiness, ChevronRight, CircleAlert, Code2, FolderOpen, Github, MessageCircle, RotateCcw, SendHorizontal, ShieldCheck, X, Zap } from "lucide-react";
 import { browserBot, type BrowserBundle } from "@/lib/chatbot/bot";
 import type { Card, ChatEngine, Reply, ReplyLink } from "@/lib/chatbot/engine";
 import { BrandLogo } from "@/components/ui/brand-logo";
@@ -515,10 +515,11 @@ function AboutThisChat({
   onOpenMessenger: () => void;
   onOpenContact: () => void;
 }) {
-  const points = [
-    { icon: Zap, title: "Quick", text: "Answers in seconds, in my own words." },
-    { icon: Bot, title: "Automatic", text: "I'm not typing these replies live." },
-    { icon: ShieldCheck, title: "Privacy", text: "Your questions aren't saved on my site—only processed to write each reply." },
+  const tiles = [
+    { icon: Bot, title: "AI-Assisted", text: "Replies automatically in my voice; I'm not typing live." },
+    { icon: BookOpen, title: "Site-Grounded", text: "Uses only my live projects, skills & experience here." },
+    { icon: Zap, title: "Always Ready", text: "Switches to a local backup whenever the service is busy." },
+    { icon: ShieldCheck, title: "Private", text: "Not stored on this site. Please avoid sensitive info." },
   ];
   return (
     <Dialog.Root>
@@ -550,43 +551,34 @@ function AboutThisChat({
             compact ? "p-4" : "p-4 sm:p-5",
           )}
         >
-          <div className="flex items-start justify-between gap-2">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
               <AssistantMark className={cn("ring-2 ring-primary/20", compact ? "size-8" : "size-9")} size={compact ? 32 : 36} />
-              <div className="min-w-0">
-                <Dialog.Title className="whitespace-nowrap text-[0.9375rem] font-semibold leading-snug tracking-tight">
-                  How this chat works
-                </Dialog.Title>
-                <Dialog.Description className="mt-0.5 text-[12px] leading-snug text-muted-foreground">
-                  A quick way to explore my work, any time.
-                </Dialog.Description>
-              </div>
+              <Dialog.Title className="whitespace-nowrap text-[0.9375rem] font-semibold leading-snug tracking-tight">
+                How this chat works
+              </Dialog.Title>
             </div>
-            <span className="mt-0.5 shrink-0 rounded-[4px] border border-foreground/15 bg-foreground/[0.04] px-1.5 py-[3px] text-[9.5px] font-semibold uppercase leading-none tracking-[0.12em] text-muted-foreground">
+            <span className="shrink-0 rounded-[4px] border border-foreground/15 bg-foreground/[0.04] px-1.5 py-[3px] text-[9.5px] font-semibold uppercase leading-none tracking-[0.12em] text-muted-foreground">
               BETA
             </span>
           </div>
+          <Dialog.Description className="sr-only">
+            Overview of how this portfolio chat answers questions, handles fallback reliability, and protects your privacy.
+          </Dialog.Description>
 
-          <ul className={cn("mt-3.5", compact ? "space-y-2" : "space-y-2.5")}>
-            {points.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-baseline gap-2 text-[12.5px] leading-relaxed">
-                <Icon className="size-3.5 shrink-0 translate-y-[2px] text-primary" aria-hidden="true" />
-                <span className="w-[4.25rem] shrink-0 font-semibold text-foreground">{title}</span>
-                <span className="min-w-0 flex-1 text-muted-foreground">{text}</span>
-              </li>
+          <div className="mt-3.5 grid grid-cols-1 gap-2 min-[340px]:grid-cols-2">
+            {tiles.map(({ icon: Icon, title, text }) => (
+              <div
+                key={title}
+                className="rounded-xl border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-3 py-2.5"
+              >
+                <p className="flex items-center gap-1.5 text-[12px] font-semibold leading-snug text-foreground">
+                  <Icon className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                  <span>{title}</span>
+                </p>
+                <p className="mt-1 text-[11.5px] leading-snug text-muted-foreground">{text}</p>
+              </div>
             ))}
-          </ul>
-
-          {/* For technical visitors: what's actually running */}
-          <div className="mt-3.5 rounded-xl border border-[var(--modal-btn-border)] bg-[var(--modal-btn-bg)] px-3.5 py-2.5">
-            <p className="flex items-center gap-2 text-[12.5px] font-semibold text-foreground">
-              <Cpu className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
-              How it's built
-            </p>
-            <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">
-              Replies are generated automatically using only what's on this site, backed by a lightweight custom model
-              for reliability. Everything stays up to date whenever I update the site.
-            </p>
           </div>
 
           <div
