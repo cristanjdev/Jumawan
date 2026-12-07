@@ -691,3 +691,9 @@ All colors MUST be HSL.
   scroll-snap-align: center;
   scroll-snap-stop: always;
 }
+
+/* One-color tool logos (public/tool-icons/*-mono.svg) are drawn dark, with no background tile; in dark mode they
+   turn white so they read like the other logos */
+html.dark img[src*="-mono.svg"] {
+  filter: invert(1);
+}
