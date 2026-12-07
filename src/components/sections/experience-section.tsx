@@ -181,7 +181,7 @@ export function ExperienceSection() {
                     tags={exp.technologies ?? []}
                     tagsLabel="Tech stack"
                     media={{ src: exp.image_url, alt: `${exp.position} at ${exp.company}` }}
-                    icons={<TechIcons technologies={exp.technologies ?? []} />}
+                    icons={<TechIcons technologies={exp.technologies ?? []} singleLine />}
                     onOpen={() => open(exp)}
                   />
                 </motion.div>
