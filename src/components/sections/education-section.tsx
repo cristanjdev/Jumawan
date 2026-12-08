@@ -1,13 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/ui/reveal";
 import { ArrowRight, BookOpen, CircleDashed, GraduationCap } from "lucide-react";
 import { DetailBlock, DetailCard, DetailDialog, MediaSplit, StatusMark, TagList } from "@/components/ui/detail-card";
 import { useLatest } from "@/hooks/use-latest";
 import { useReturnFocus } from "@/hooks/use-return-focus";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
-import { reveal } from "@/lib/section-ui";
 import { cn } from "@/lib/utils";
 import { Achievement, Education, useEducationStore } from "@/stores/useEducationStore";
 
@@ -149,18 +148,18 @@ export function EducationSection() {
     <section id="education" className="relative overflow-hidden py-14 sm:py-24">
       <div className="container relative z-10 px-4 md:px-6">
         <div className="mx-auto max-w-6xl">
-          <motion.div {...reveal} className="mx-auto mb-14 flex w-fit flex-col items-center sm:mb-16">
+          <Reveal className="mx-auto mb-14 flex w-fit flex-col items-center sm:mb-16">
             <h2 className="mb-4 text-center text-[clamp(1.5rem,7.2vw,2.25rem)] font-bold md:text-5xl">
               <span className="text-cyan-400">Education</span>
             </h2>
             <p className="mx-auto max-w-2xl text-center text-base sm:text-lg font-medium text-muted-foreground">
               My academic background and qualifications
             </p>
-          </motion.div>
+          </Reveal>
 
           <div className="grid gap-5 md:grid-cols-2">
             {education.map((edu) => (
-              <motion.div key={edu.id} {...reveal} className="h-full min-w-0">
+              <Reveal key={edu.id} y={24} scale={0.99} className="h-full min-w-0">
                 <DetailCard
                   period={edu.period}
                   lead={edu.level && <StatusMark icon={BookOpen}>{titleCase(edu.level)}</StatusMark>}
@@ -173,7 +172,7 @@ export function EducationSection() {
                   media={{ src: edu.image_url, alt: edu.school, badge: edu.status && statusBadge(edu) }}
                   onOpen={() => open(edu)}
                 />
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>

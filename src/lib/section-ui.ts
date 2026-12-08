@@ -19,10 +19,7 @@ export const mediaLabel =
 /** Soft dark fade along the bottom edge of a card image, behind a `mediaLabel` */
 export const mediaScrim = "pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/50 to-transparent";
 
-/** Fade-up on scroll, once */
-export const reveal = {
-  initial: { opacity: 0, y: 16 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true, amount: 0.1 },
-  transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] as const },
-};
+/** Signature Expo-Out deceleration curve (Apple / Linear feel): effortless onset, silky coast to rest */
+export const REVEAL_EASE = [0.16, 1, 0.3, 1] as const;
+
+// Scroll reveals: use <Reveal> (components/ui/reveal) or useReveal (hooks/use-reveal); the trigger is lib/reveal

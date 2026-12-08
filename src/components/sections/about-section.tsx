@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useCallback, type PointerEvent as ReactPointerEvent } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
+import { Reveal } from "@/components/ui/reveal";
 import Autoplay from "embla-carousel-autoplay";
 
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
@@ -106,42 +107,14 @@ export function AboutSection() {
         };
     }, [carouselApi, onSelect]);
 
-    const containerVariants = useMemo(() => ({
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.225,
-                delayChildren: 0.3,
-            },
-        },
-    }), []);
-
-    const itemVariants = useMemo(() => ({
-        hidden: { y: 30, opacity: 0 },
-        visible: {
-            y: 0,
-            opacity: 1,
-            transition: {
-                duration: 1.2,
-                ease: [0.25, 0.46, 0.45, 0.94] as const,
-            },
-        },
-    }), []);
 
 
     return (
         <section id="about" className="relative overflow-hidden pt-8 pb-14 sm:pb-24">
             <div className="container px-4 md:px-6 relative z-10">
-                <motion.div
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={{ once: true, amount: 0.1, margin: "0px 0px -100px 0px" }}
-                    variants={containerVariants}
-                    className="max-w-6xl mx-auto"
-                >
+                <div className="max-w-6xl mx-auto">
                     {/* Header */}
-                    <motion.div variants={itemVariants} className="flex flex-col items-center mb-12 md:mb-16 mx-auto w-fit">
+                    <Reveal className="flex flex-col items-center mb-12 md:mb-16 mx-auto w-fit">
                         <h2 className="text-[clamp(1.5rem,7.2vw,2.25rem)] md:text-5xl font-bold mb-4 text-center">
                             <span className="bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
                                 About Me
@@ -150,11 +123,11 @@ export function AboutSection() {
                         <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-center font-medium">
                             A developer who builds careful, dependable software, from the first idea to launch
                         </p>
-                    </motion.div>
+                    </Reveal>
 
                     {/* Intro: photo carousel beside the bio */}
                     <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
-                        <motion.div variants={itemVariants} className="lg:col-span-5 relative group max-w-md w-full mx-auto lg:max-w-none lg:h-full">
+                        <Reveal className="lg:col-span-5 relative group max-w-md w-full mx-auto lg:max-w-none lg:h-full">
                             <div ref={photoRef} className="relative rounded-2xl overflow-hidden aspect-square lg:aspect-auto lg:h-full lg:min-h-[22rem] shadow-2xl shadow-primary/5 bg-muted/20">
                                 {carouselItems.length === 0 ? (
                                     <div className="absolute inset-0 flex items-center justify-center">
@@ -220,9 +193,9 @@ export function AboutSection() {
                                 )}
                             </div>
                             <div className="absolute -z-10 top-8 -right-8 w-full h-full border border-primary/10 rounded-2xl hidden lg:block" />
-                        </motion.div>
+                        </Reveal>
 
-                        <motion.div variants={itemVariants} className="lg:col-span-7 flex flex-col gap-5 lg:justify-between text-left">
+                        <Reveal className="lg:col-span-7 flex flex-col gap-5 lg:justify-between text-left">
                             <h3 className="text-center lg:text-left font-heading text-2xl sm:text-3xl xl:text-4xl font-bold leading-tight tracking-tight text-foreground">
                                 Full Stack Developer building polished, performant products
                             </h3>
@@ -235,11 +208,11 @@ export function AboutSection() {
                             <p className="indent-6 md:indent-8 text-justify hyphens-auto text-base md:text-lg leading-relaxed text-muted-foreground/90">
                                 I care about the details people actually feel: fast load times, accessible interfaces and a consistent design language. Every project is a chance to ship something I'm proud of and to learn a better way of building it.
                             </p>
-                        </motion.div>
+                        </Reveal>
                     </div>
 
                     {/* How I work */}
-                    <motion.div variants={itemVariants} className="mt-14 md:mt-20 rounded-2xl border border-border/50 p-6 sm:p-8 lg:p-10 transition-all duration-500 [@media(hover:hover)]:hover:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]">
+                    <Reveal className="mt-14 md:mt-20 rounded-2xl border border-border/50 p-6 sm:p-8 lg:p-10 transition-all duration-500 [@media(hover:hover)]:hover:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]">
                         <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-12 items-start">
                             <div className="text-center lg:text-left">
                                 <h3 className="font-heading text-2xl font-bold tracking-tight text-foreground">How I work</h3>
@@ -264,13 +237,12 @@ export function AboutSection() {
                                 ))}
                             </ol>
                         </div>
-                    </motion.div>
+                    </Reveal>
 
                     {/* Blutech + Beyond coding */}
                     <div className="mt-6 md:mt-8 grid md:grid-cols-2 gap-6 md:gap-8">
-                        <motion.div
+                        <Reveal
                             {...blutechCard}
-                            variants={itemVariants}
                             className="group relative isolate overflow-hidden rounded-2xl border border-border/50 p-6 sm:p-8 transition-all duration-500 [@media(hover:hover)]:hover:border-cyan-400 data-[front=true]:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]"
                         >
                             {/* The logo sits behind the text as a soft watermark: centred on a phone, to the right from tablet up.
@@ -290,11 +262,10 @@ export function AboutSection() {
                                     Operating under <strong className="text-foreground">Blutech</strong>, I accept commissions and freelance projects, expanding my expertise beyond personal work to deliver tailored solutions for clients.
                                 </p>
                             </div>
-                        </motion.div>
+                        </Reveal>
 
-                        <motion.div
+                        <Reveal
                             {...beyondCard}
-                            variants={itemVariants}
                             className="group relative isolate overflow-hidden rounded-2xl border border-border/50 p-6 sm:p-8 transition-all duration-500 [@media(hover:hover)]:hover:border-cyan-400 data-[front=true]:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]"
                         >
                             {/* A photo of me at my gaming setup behind the text. It fades in from the left so the text stays readable; on hover
@@ -318,9 +289,9 @@ export function AboutSection() {
                                     When I'm not at my computer, I'm usually keeping up with new technology, experimenting with new frameworks, or gaming. Staying curious and keeping a healthy work-life balance is key to sustained creativity and productivity.
                                 </p>
                             </div>
-                        </motion.div>
+                        </Reveal>
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     );

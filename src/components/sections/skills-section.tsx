@@ -12,7 +12,8 @@ import {
   type MutableRefObject,
   type PointerEvent as ReactPointerEvent,
 } from "react";
-import { motion, useReducedMotion, type Variants } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { Reveal } from "@/components/ui/reveal";
 import {
   BookOpen,
   Cable,
@@ -1336,62 +1337,27 @@ export function SkillsSection() {
   const longestTitle = useMemo(() => Math.max(1, ...skillCategories.map((c) => c.title.length)), [skillCategories]);
   const titleSize = `clamp(0.8rem, calc((100cqw - 2.25rem) / (${longestTitle} * 0.53)), 1.25rem)`;
 
-  const containerVariants = useMemo(
-    () => ({
-      hidden: { opacity: 0 },
-      visible: {
-        opacity: 1,
-        transition: {
-          staggerChildren: reduceMotion ? 0 : 0.12,
-          delayChildren: reduceMotion ? 0 : 0.075,
-        },
-      },
-    }),
-    [reduceMotion],
-  );
-
-  const itemVariants = useMemo<Variants>(
-    () => ({
-      hidden: { y: reduceMotion ? 0 : 24, opacity: 0 },
-      visible: {
-        y: 0,
-        opacity: 1,
-        transition: {
-          duration: reduceMotion ? 0.25 : 0.7,
-          ease: [0.25, 0.46, 0.45, 0.94] as const,
-        },
-      },
-    }),
-    [reduceMotion],
-  );
-
   if (total === 0) return null;
 
   const physicsRunning = inView && pageVisible && !chatOpen && !reduceMotion;
 
   return (
     <section ref={sectionRef} id="skills" className="relative overflow-hidden py-14 sm:py-24">
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.1 }}
-        variants={containerVariants}
-        className="relative z-10"
-      >
+      <div className="relative z-10">
         {/* Header - Centered to match Certificates */}
         <div className="container px-4 md:px-6">
-          <motion.div variants={itemVariants} className="mx-auto mb-10 flex w-fit flex-col items-center sm:mb-14">
+          <Reveal className="mx-auto mb-10 flex w-fit flex-col items-center sm:mb-14">
             <h2 className="mb-4 text-center text-[clamp(1.5rem,7.2vw,2.25rem)] font-bold md:text-5xl">
               <span className="text-cyan-400">My Skills</span>
             </h2>
             <p className="mx-auto max-w-2xl text-center text-base font-medium text-muted-foreground sm:text-lg">
               Turning paperwork and spreadsheets into systems people enjoy using
             </p>
-          </motion.div>
+          </Reveal>
         </div>
 
         {/* Tap-and-Hold Draggable Stepped-Scale Carousel Stage */}
-        <motion.div variants={itemVariants} className="relative w-full">
+        <Reveal className="relative w-full">
           <div
             ref={stageRef}
             role="region"
@@ -1470,13 +1436,12 @@ export function SkillsSection() {
               );
             })}
           </div>
-        </motion.div>
+        </Reveal>
 
         {/* Bottom CTA */}
         <div className="container px-4 md:px-6">
           <div className="mx-auto max-w-6xl">
-            <motion.div
-              variants={itemVariants}
+            <Reveal
               className="mt-12 flex flex-col items-center justify-center gap-6 text-center sm:mt-16 sm:flex-row sm:justify-between sm:text-left"
             >
               <p className="text-lg text-muted-foreground">Want to see these in action?</p>
@@ -1488,10 +1453,10 @@ export function SkillsSection() {
               >
                 View My Projects
               </motion.button>
-            </motion.div>
+            </Reveal>
           </div>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

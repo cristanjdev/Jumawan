@@ -3,7 +3,7 @@
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { Download, ExternalLink, FileText, Mail, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import { Fragment, useState, useEffect, useLayoutEffect, useRef } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useHeroSettingsStore } from "@/stores/useHeroSettingsStore";
 import { HeroPortrait } from "@/components/portrait/hero-portrait";
@@ -78,15 +78,18 @@ function TypingName({ animate }: { animate: boolean }) {
 }
 
 const ROLE_MAX_PX = 13;
-const ROLE_MIN_PX = 8;
+const ROLE_MIN_PX = 8.5;
 
 /**
- * The hero badges as plain text on one line, separated by dots. The roles come from the admin, so the line
- * shrinks its text to the width it has instead of wrapping: it measures itself at full size, then scales down.
+ * Clean title-case role line with subtle `/` separators and a slow, silky blue highlight shine
+ * gliding smoothly left-to-right (pausing cleanly to focus any hovered role).
+ * Responsively scales its font size via ResizeObserver so all roles always stay cleanly on a single row
+ * on both mobile (centered beneath the name) and desktop (left-aligned eyebrow above the name).
  */
-function RoleLine({ roles }: { roles: string[] }) {
+function RoleLine({ roles, animate }: { roles: string[]; animate: boolean }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const lineRef = useRef<HTMLParagraphElement>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   useLayoutEffect(() => {
     const box = boxRef.current;
@@ -94,7 +97,10 @@ function RoleLine({ roles }: { roles: string[] }) {
     if (!box || !line) return;
     const fit = () => {
       line.style.fontSize = `${ROLE_MAX_PX}px`;
-      const ratio = box.clientWidth / line.scrollWidth;
+      const avail = box.clientWidth;
+      const natural = line.scrollWidth;
+      if (avail <= 0 || natural <= 0) return;
+      const ratio = avail / natural;
       const size = Math.max(ROLE_MIN_PX, Math.min(ROLE_MAX_PX, Math.floor(ROLE_MAX_PX * ratio * 10) / 10));
       line.style.fontSize = `${size}px`;
     };
@@ -104,48 +110,126 @@ function RoleLine({ roles }: { roles: string[] }) {
     return () => observer.disconnect();
   }, [roles]);
 
+  if (roles.length === 0) return null;
+
+  const isHovered = hoveredIndex !== null;
+
   return (
-    <div ref={boxRef} className="w-full">
+    <div ref={boxRef} className="w-full max-w-[20.5rem] sm:max-w-[25rem] lg:max-w-full max-lg:mx-auto">
       <p
         ref={lineRef}
-        // `w-max` lets the line report its natural width so it can be measured
-        className="flex w-max items-center justify-center whitespace-nowrap font-medium text-muted-foreground/90 max-lg:mx-auto"
+        onMouseLeave={() => setHoveredIndex(null)}
+        // `w-max whitespace-nowrap` keeps every role on one crisp row and reports exact natural width for scaling
+        className="relative flex w-max items-center justify-center whitespace-nowrap font-medium tracking-[0.015em] max-lg:mx-auto"
         style={{ fontSize: ROLE_MAX_PX }}
       >
-        {roles.map((role, i) => (
-          <span key={role} className="inline-flex items-center">
-            {i > 0 && <span aria-hidden className="mx-[0.7em] h-[0.3em] w-[0.3em] shrink-0 rounded-full bg-muted-foreground/50" />}
-            {role}
+        {/* Interactive base layer: smoothly crossfades in on hover without interrupting the shine wave */}
+        <span
+          className={`inline-flex items-center transition-opacity duration-500 ease-out ${
+            animate && !isHovered ? "opacity-0" : "opacity-100"
+          }`}
+        >
+          {roles.map((role, i) => (
+            <Fragment key={role}>
+              {i > 0 && (
+                <span aria-hidden="true" className="mx-[0.55em] lg:mx-[0.7em] font-normal text-muted-foreground/40 select-none">
+                  /
+                </span>
+              )}
+              <span
+                onMouseEnter={() => setHoveredIndex(i)}
+                className={
+                  hoveredIndex === null
+                    ? "cursor-default text-muted-foreground/85 transition-[color,opacity] duration-500 ease-out"
+                    : hoveredIndex === i
+                      ? "cursor-default text-primary opacity-100 transition-[color,opacity] duration-500 ease-out"
+                      : "cursor-default text-muted-foreground opacity-45 transition-[color,opacity] duration-500 ease-out"
+                }
+              >
+                {role}
+              </span>
+            </Fragment>
+          ))}
+        </span>
+
+        {/* Continuous smooth shine overlay: glides uninterrupted & softly fades out while hovering a role */}
+        {animate && (
+          <span
+            aria-hidden="true"
+            className={`role-shine-text pointer-events-none absolute inset-0 inline-flex items-center transition-opacity duration-500 ease-out ${
+              isHovered ? "opacity-0" : "opacity-100"
+            }`}
+          >
+            {roles.map((role, i) => (
+              <Fragment key={role}>
+                {i > 0 && <span className="mx-[0.55em] lg:mx-[0.7em] font-normal opacity-55 select-none">/</span>}
+                <span>{role}</span>
+              </Fragment>
+            ))}
           </span>
-        ))}
+        )}
       </p>
     </div>
   );
 }
 
-// Rotating tagline, isolated for the same reason as TypingName
-function RotatingPhrase() {
+// Rotating tagline with native CSS Blur-Dissolve Word Cascade and CSS-grid locked height:
+// every phrase is stacked invisibly in the same grid cell so the container automatically locks
+// to the tallest phrase at every viewport width — zero vertical layout shift (0px movement!).
+function RotatingPhrase({ animate }: { animate: boolean }) {
   const [index, setIndex] = useState(0);
+  const [phase, setPhase] = useState<"in" | "out">("in");
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setIndex((prev) => (prev + 1) % DYNAMIC_PHRASES.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
+    if (!animate) {
+      setPhase("in");
+      return;
+    }
+
+    let swapTimer: number | undefined;
+    const interval = window.setInterval(() => {
+      setPhase("out");
+      swapTimer = window.setTimeout(() => {
+        setIndex((prev) => (prev + 1) % DYNAMIC_PHRASES.length);
+        setPhase("in");
+      }, 300);
+    }, 4200);
+
+    return () => {
+      window.clearInterval(interval);
+      if (swapTimer !== undefined) window.clearTimeout(swapTimer);
+    };
+  }, [animate]);
+
+  const phrase = DYNAMIC_PHRASES[index];
+  const words = phrase.split(" ");
 
   return (
-    <AnimatePresence mode="wait">
-      <motion.p
-        key={index}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -10 }}
-        transition={{ duration: 0.5, ease: "easeInOut" }}
-      >
-        {DYNAMIC_PHRASES[index]}
-      </motion.p>
-    </AnimatePresence>
+    <div className="grid">
+      {/* Invisible sizer stack reserves the exact height of the tallest phrase at every breakpoint */}
+      {DYNAMIC_PHRASES.map((p) => (
+        <p key={p} aria-hidden="true" className="col-start-1 row-start-1 invisible pointer-events-none select-none">
+          {p}
+        </p>
+      ))}
+
+      {!animate ? (
+        <p className="col-start-1 row-start-1 flex items-center justify-center lg:justify-start">{phrase}</p>
+      ) : (
+        <p key={index} aria-label={phrase} className="col-start-1 row-start-1 self-center">
+          {words.map((word, i) => (
+            <span
+              key={`${index}-${phase}-${i}`}
+              aria-hidden="true"
+              className={`${phase === "in" ? "phrase-word-in" : "phrase-word-out"}${i < words.length - 1 ? " mr-[0.28em]" : ""}`}
+              style={{ animationDelay: `${i * (phase === "in" ? 26 : 10)}ms` }}
+            >
+              {word}
+            </span>
+          ))}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -415,28 +499,28 @@ export function HeroSection() {
     }
   };
 
-  // Stagger animation config
+  // Stagger animation config (unified Expo-Out smooth entrance)
   const stagger = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.18, delayChildren: 0.3 }
+      transition: { staggerChildren: 0.12, delayChildren: 0.14 }
     }
   };
 
   const fadeUp = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { opacity: 0, y: 18 },
     visible: {
       opacity: 1, y: 0,
-      transition: { duration: 1.05, ease: [0.25, 0.46, 0.45, 0.94] as const }
+      transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] as const }
     }
   };
 
   const fadeIn = {
-    hidden: { opacity: 0, scale: 0.95 },
+    hidden: { opacity: 0, scale: 0.97 },
     visible: {
       opacity: 1, scale: 1,
-      transition: { duration: 1.2, ease: [0.25, 0.46, 0.45, 0.94] as const }
+      transition: { duration: 1.0, ease: [0.16, 1, 0.3, 1] as const }
     }
   };
 
@@ -508,44 +592,44 @@ export function HeroSection() {
 
       {/* Main Content - 2 Column Layout */}
       <motion.div
-        className="flex-1 flex flex-col justify-center relative z-10 px-5 sm:px-6 lg:px-8 pt-20 sm:pt-24 pb-8"
+        className="flex-1 flex flex-col justify-center relative z-10 px-5 sm:px-6 lg:px-8 pt-16 sm:pt-24 pb-6 sm:pb-8"
         style={{ opacity: heroOpacity, willChange: 'opacity' }}
       >
         <div className="max-w-7xl mx-auto w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-20 items-center min-h-[65vh]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-10 lg:gap-20 items-center lg:min-h-[65vh]">
 
             {/* Left Column - Text & Buttons */}
             <motion.div
               variants={stagger}
               initial="hidden"
               animate="visible"
-              className="text-center lg:text-left order-2 lg:order-1"
+              className="flex flex-col text-center lg:text-left order-2 lg:order-1 w-full min-w-0"
               style={parallax ? { y: contentY, willChange: 'transform' } : undefined}
             >
+              {/* Roles: top eyebrow on desktop (`lg+`), tucked cleanly below full name on mobile (`< lg`) */}
+              <motion.div variants={fadeUp} className="order-2 lg:order-1 mt-2.5 sm:mt-3 lg:mt-0 lg:mb-4">
+                <RoleLine roles={badges} animate={ambient} />
+              </motion.div>
+
               {/* Typing Name */}
-              <motion.div variants={fadeUp} style={parallax ? { x: nameX } : undefined}>
-                <h1 className="text-[clamp(1.5rem,4.4vw,3.75rem)] font-extrabold leading-[1.08] tracking-tight whitespace-nowrap">
+              <motion.div variants={fadeUp} className="order-1 lg:order-2" style={parallax ? { x: nameX } : undefined}>
+                <h1 className="text-[clamp(1.55rem,6.4vw,3.75rem)] lg:text-[clamp(1.75rem,4.2vw,3.75rem)] font-extrabold leading-[1.08] tracking-tight whitespace-nowrap">
                   <TypingName animate={ambient} />
                 </h1>
               </motion.div>
 
-              {/* Roles: plain text on one line, dot-separated, sized to fit */}
-              <motion.div variants={fadeUp} className="mt-5 sm:mt-6 mb-6 sm:mb-7">
-                <RoleLine roles={badges} />
-              </motion.div>
-
-              {/* Description - Dynamic rotating phrases */}
+              {/* Description - Dynamic rotating phrases (grid-locked height = 0px layout shift) */}
               <motion.div
                 variants={fadeUp}
-                className="text-[15px] sm:text-base text-muted-foreground/70 mb-9 sm:mb-10 leading-[1.7] max-w-lg mx-auto lg:mx-0 min-h-[5.1em] sm:min-h-[3.4em]"
+                className="order-3 mt-3.5 sm:mt-5 lg:mt-6 text-[14px] sm:text-base text-muted-foreground/85 mb-6 sm:mb-9 lg:mb-10 leading-[1.65] sm:leading-[1.7] max-w-[21rem] sm:max-w-lg mx-auto lg:mx-0"
               >
-                <RotatingPhrase />
+                <RotatingPhrase animate={ambient} />
               </motion.div>
 
               {/* CTA Buttons - Inline on mobile, styled on desktop */}
               <motion.div
                 variants={fadeUp}
-                className="flex flex-row flex-wrap gap-4 sm:gap-6 items-center justify-center lg:justify-start"
+                className="order-4 flex flex-row flex-wrap gap-4 sm:gap-6 items-center justify-center lg:justify-start"
               >
                 <Button
                   onClick={scrollToProjects}
@@ -631,7 +715,7 @@ export function HeroSection() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 2, duration: 1 }}
-            className="flex flex-col items-center mt-12 sm:mt-16 lg:mt-20 gap-2"
+            className="flex flex-col items-center mt-8 sm:mt-14 lg:mt-20 gap-2"
           >
             <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-muted-foreground/30 font-medium">Scroll</span>
             <motion.div

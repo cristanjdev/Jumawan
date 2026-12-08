@@ -43,32 +43,21 @@ const getVariants = (
       y: 0,
       transition: {
         duration,
-        ease: [0.25, 0.46, 0.45, 0.94],
+        ease: [0.16, 1, 0.3, 1],
       },
     },
   };
 };
 
-const staggerContainerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-      delayChildren: 0.05,
-    },
-  },
-};
-
 export function ScrollReveal({
   children,
   direction = "up",
-  delay = 0,
-  duration = 0.6,
-  distance = 40,
+  delay = 0.16,
+  duration = 0.95,
+  distance = 20,
   className,
   once = true,
-  amount = 0.15,
+  amount = 0.2,
   stagger = false,
   staggerDelay,
 }: ScrollRevealProps) {
@@ -78,7 +67,7 @@ export function ScrollReveal({
       visible: {
         opacity: 1,
         transition: {
-          staggerChildren: staggerDelay ?? 0.1,
+          staggerChildren: staggerDelay ?? 0.15,
           delayChildren: delay,
         },
       },
@@ -88,7 +77,7 @@ export function ScrollReveal({
       <motion.div
         initial="hidden"
         whileInView="visible"
-        viewport={{ once, amount }}
+        viewport={{ once, amount, margin: "0px 0px -120px 0px" }}
         variants={containerVariants}
         className={className}
       >
@@ -103,7 +92,7 @@ export function ScrollReveal({
     <motion.div
       initial="hidden"
       whileInView="visible"
-      viewport={{ once, amount }}
+      viewport={{ once, amount, margin: "0px 0px -120px 0px" }}
       variants={variants}
       transition={{ delay }}
       className={className}
@@ -117,8 +106,8 @@ export function ScrollReveal({
 export function ScrollRevealItem({
   children,
   direction = "up",
-  distance = 30,
-  duration = 0.5,
+  distance = 20,
+  duration = 0.9,
   className,
 }: {
   children: ReactNode;

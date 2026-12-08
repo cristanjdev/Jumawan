@@ -3,6 +3,7 @@
 import { Link } from "react-router-dom";
 import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import { motion, useMotionTemplate, useMotionValue } from "framer-motion";
+import { Reveal } from "@/components/ui/reveal";
 import { useSmoothScroll } from "@/hooks/use-smooth-scroll";
 import { BrandLogo } from "@/components/ui/brand-logo";
 
@@ -39,7 +40,7 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden pb-10 pt-24 text-foreground">
-      <div className="mx-auto max-w-7xl px-6">
+      <Reveal className="mx-auto max-w-7xl px-6">
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand */}
           <div className="text-center md:col-span-6 md:text-left">
@@ -100,11 +101,12 @@ export function Footer() {
             </div>
           </div>
         </div>
-      </div>
+      </Reveal>
 
       {/* Wordmark: a theme-colored fade, with a sky-blue spotlight that follows the cursor */}
-      <div
+      <Reveal
         aria-hidden
+        y={22}
         className="group relative mt-20 flex w-full select-none justify-center px-4 py-4 md:px-6"
         onMouseMove={handleMouseMove}
       >
@@ -120,7 +122,7 @@ export function Footer() {
             CRISTANJ
           </h2>
         </motion.div>
-      </div>
+      </Reveal>
 
       <div className="mx-auto max-w-7xl px-6">
         <div className="mt-10 flex flex-col items-center justify-center gap-2 text-center text-xs text-muted-foreground/70 sm:flex-row sm:gap-3">

@@ -2,7 +2,7 @@ import { BrowseCard, BrowseDialog } from "@/components/ui/browse-dialog";
 import { useProjectStore, Project } from "@/stores/useProjectStore";
 import { ProjectCard } from "./ProjectCard";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 import { TechIcons } from "@/components/ui/tech-icons";
 import { CarouselProgress } from "@/components/ui/carousel-progress";
@@ -17,7 +17,6 @@ import { useLenis } from "lenis/react";
 import { useOpenDetailsRequest } from "@/lib/open-details";
 
 export function ProjectsSection() {
-  const shouldReduceMotion = useReducedMotion();
   const { projects } = useProjectStore();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
@@ -69,15 +68,7 @@ export function ProjectsSection() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isModalOpen, showPrev, showNext]);
 
-  const containerVariants = useMemo(() => ({
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { duration: 0.6, staggerChildren: shouldReduceMotion ? 0 : 0.18 } },
-  }), [shouldReduceMotion]);
 
-  const itemVariants = useMemo(() => ({
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 24, scale: shouldReduceMotion ? 1 : 0.98 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: { duration: shouldReduceMotion ? 0.45 : 0.75, ease: [0.4, 0, 0.2, 1] as const } },
-  }), [shouldReduceMotion]);
 
   // --- Shared mobile card renderer ---
   const renderMobileCard = (project: Project, index: number) => (
@@ -123,21 +114,15 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="py-12 sm:py-20 bg-transparent relative overflow-hidden border-none outline-none">
       <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={containerVariants}
-          className="max-w-6xl mx-auto"
-        >
-          <motion.div variants={itemVariants} className="flex flex-col items-center mb-16 mx-auto w-fit">
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="flex flex-col items-center mb-16 mx-auto w-fit">
             <h2 className="text-[clamp(1.5rem,7.2vw,2.25rem)] md:text-5xl font-bold mb-4 text-center">
               <span className="text-cyan-400">All Projects</span>
             </h2>
             <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto text-center font-medium">
               A showcase of my best work and creative solutions
             </p>
-          </motion.div>
+          </Reveal>
 
           {projects.length === 0 ? (
             <div className="text-center py-12">
@@ -149,7 +134,7 @@ export function ProjectsSection() {
             <>
               {/* See All button */}
               {projects.length > 0 && (
-                <motion.div variants={itemVariants} className="flex justify-center mb-6 sm:mb-8">
+                <Reveal className="flex justify-center mb-6 sm:mb-8">
                   <Button
                     variant="outline"
                     size="sm"
@@ -159,12 +144,11 @@ export function ProjectsSection() {
                     <FolderOpen className="h-3.5 w-3.5 mr-2" />
                     View {projects.length} Projects
                   </Button>
-                </motion.div>
+                </Reveal>
               )}
 
               {/* Draggable, looping carousel: 1 card on phones, 2 on tablets, 3 on desktop, 4 on very wide screens */}
-              <motion.div
-                variants={itemVariants}
+              <Reveal
                 className="relative overflow-hidden -mx-6"
                 style={layout.wrapStyle}
               >
@@ -210,10 +194,10 @@ export function ProjectsSection() {
                     onSeek={scrollToPage}
                   />
                 )}
-              </motion.div>
+              </Reveal>
             </>
           )}
-        </motion.div>
+        </div>
 
         {/* Project detail modal */}
         <ProjectsModal

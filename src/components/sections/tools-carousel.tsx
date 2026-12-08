@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useMemo } from "react";
 import { motion, useScroll, useTransform, useSpring, MotionValue, useMotionValue, useAnimationFrame, useMotionTemplate, useInView } from "framer-motion";
+import { Reveal } from "@/components/ui/reveal";
 import { snapshotRows } from "@/lib/content-snapshot";
 import { useProjectStore } from "@/stores/useProjectStore";
 import { api } from '../../../convex/_generated/api';
@@ -636,20 +637,8 @@ export function ToolsCarousel() {
       id="tools"
       className={`py-12 sm:py-24 relative overflow-hidden bg-transparent flex flex-col items-center justify-center ${use3D ? "" : "min-h-[600px] md:min-h-[1000px]"}`}
     >
-      <motion.div 
-        className="container mx-auto px-4 relative z-10 flex flex-col items-center"
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, amount: 0.1 }}
-        transition={{ duration: 0.9 }}
-      >
-        <motion.div 
-          className={`text-center ${use3D ? "mb-4" : "mb-28 sm:mb-36"}`}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.9, ease: "easeOut" }}
-        >
+      <div className="container mx-auto px-4 relative z-10 flex flex-col items-center">
+        <Reveal className={`text-center ${use3D ? "mb-4" : "mb-28 sm:mb-36"}`}>
           <div className="flex flex-col items-center mx-auto w-fit">
             <h2 className="text-[clamp(1.5rem,7.2vw,2.25rem)] md:text-5xl font-bold text-cyan-400 mb-4 text-center">
               Tools & Technologies
@@ -658,15 +647,13 @@ export function ToolsCarousel() {
               The technologies and tools I use to build exceptional digital experiences
             </p>
           </div>
-        </motion.div>
+        </Reveal>
 
-        <motion.div 
+        <Reveal
           key={use3D ? "orbit-3d" : isMobile ? "mobile" : "desktop"}
           className={isMobile || use3D ? "w-full" : undefined}
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.2, delay: 0.3 }}
+          y={22}
+          duration={1.05}
         >
           {/* Only the active layout is mounted, so the hidden one costs nothing */}
           {use3D ? (
@@ -691,8 +678,8 @@ export function ToolsCarousel() {
               containerRef={containerRef}
             />
           )}
-        </motion.div>
-      </motion.div>
+        </Reveal>
+      </div>
     </section>
   );
 }

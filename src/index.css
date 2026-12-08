@@ -310,20 +310,15 @@ All colors MUST be HSL.
     height: auto;
   }
 
-  .lenis.lenis-smooth {
-    scroll-behavior: auto !important;
-  }
-
-  .lenis.lenis-smooth [data-lenis-prevent] {
+  /* `lenis-smooth` / `lenis-scrolling` are never set (see components/lenis-root-classes.tsx): toggling a class
+     on <html> restyles the whole page, so these rules hang off the steady `.lenis` class instead.
+     (html already has scroll-behavior: auto above.) */
+  .lenis [data-lenis-prevent] {
     overscroll-behavior: contain;
   }
 
   .lenis.lenis-stopped {
     overflow: hidden;
-  }
-
-  .lenis.lenis-scrolling iframe {
-    pointer-events: none;
   }
 
   /* GPU compositing hints for animated elements */
@@ -696,4 +691,70 @@ All colors MUST be HSL.
    turn white so they read like the other logos */
 html.dark img[src*="-mono.svg"] {
   filter: invert(1);
+}
+
+/* Ultra-smooth, wide-feathered blue highlight shine for the hero eyebrow RoleLine */
+@keyframes role-shine {
+  0% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.role-shine-text {
+  background-image: linear-gradient(
+    108deg,
+    hsl(var(--muted-foreground) / 0.68) 0%,
+    hsl(var(--muted-foreground) / 0.68) 26%,
+    hsl(var(--primary) / 0.45) 36%,
+    hsl(var(--primary) / 0.85) 44%,
+    hsl(var(--accent)) 50%,
+    hsl(var(--primary) / 0.85) 56%,
+    hsl(var(--primary) / 0.45) 64%,
+    hsl(var(--muted-foreground) / 0.68) 74%,
+    hsl(var(--muted-foreground) / 0.68) 100%
+  );
+  background-size: 320% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: role-shine 7.8s linear infinite;
+  will-change: background-position;
+}
+
+/* Native CSS Blur-Dissolve Word Cascade for hero RotatingPhrase (reliable across all mobile & desktop GPUs) */
+@keyframes phrase-word-in {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes phrase-word-out {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+    filter: blur(4px);
+  }
+}
+
+.phrase-word-in {
+  display: inline-block;
+  animation: phrase-word-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.phrase-word-out {
+  display: inline-block;
+  animation: phrase-word-out 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }

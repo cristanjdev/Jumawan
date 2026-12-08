@@ -14,6 +14,7 @@ import { initPerformanceMonitoring } from "@/lib/performance";
 import { usePerformanceStore } from "@/stores/usePerformanceStore";
 
 import { GlobalGlow } from "@/components/ui/global-glow";
+import { LenisRootClasses } from "@/components/lenis-root-classes";
 
 const queryClient = new QueryClient();
 
@@ -46,6 +47,7 @@ const App = () => {
       autoResize: true,
       prevent: (node) => node.classList.contains('no-smooth-scroll'),
     }}>
+      <LenisRootClasses />
       {/* Low tier: framer animates opacity only (no transform loops / slide-ins) */}
       <MotionConfig reducedMotion={tier === 'low' ? 'always' : 'user'}>
       <QueryClientProvider client={queryClient}>

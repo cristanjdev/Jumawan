@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { Reveal } from "@/components/ui/reveal";
 import { Briefcase, CircleDot, GraduationCap, Laptop, type LucideIcon } from "lucide-react";
 import { TechIcons } from "@/components/ui/tech-icons";
 import { useTechIcon } from "@/hooks/use-tech-icon";
@@ -17,7 +17,6 @@ import {
 import { useLatest } from "@/hooks/use-latest";
 import { useReturnFocus } from "@/hooks/use-return-focus";
 import { useScrollLock } from "@/hooks/use-scroll-lock";
-import { reveal } from "@/lib/section-ui";
 import { cn } from "@/lib/utils";
 import { useExperienceStore, WorkExperience } from "@/stores/useExperienceStore";
 
@@ -149,14 +148,14 @@ export function ExperienceSection() {
     <section id="experience" className="relative overflow-hidden py-14 sm:py-24">
       <div className="container relative z-10 px-4 md:px-6">
         <div className="mx-auto max-w-6xl">
-          <motion.div {...reveal} className="mx-auto mb-14 flex w-fit flex-col items-center sm:mb-16">
+          <Reveal className="mx-auto mb-14 flex w-fit flex-col items-center sm:mb-16">
             <h2 className="mb-4 text-center text-[clamp(1.5rem,7.2vw,2.25rem)] font-bold md:text-5xl">
               <span className="text-cyan-400">Work Experience</span>
             </h2>
             <p className="mx-auto max-w-2xl text-center text-base sm:text-lg font-medium text-muted-foreground">
               My professional journey and career milestones
             </p>
-          </motion.div>
+          </Reveal>
 
           {experiences.length === 0 ? (
             <div className="py-16 text-center">
@@ -166,9 +165,10 @@ export function ExperienceSection() {
           ) : (
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {experiences.map((exp) => (
-                <motion.div
+                <Reveal
                   key={exp.id}
-                  {...reveal}
+                  y={24}
+                  scale={0.99}
                   // On tablet an odd last card spans the row instead of sitting alone
                   className="h-full min-w-0 md:[&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1"
                 >
@@ -184,7 +184,7 @@ export function ExperienceSection() {
                     icons={<TechIcons technologies={exp.technologies ?? []} singleLine />}
                     onOpen={() => open(exp)}
                   />
-                </motion.div>
+                </Reveal>
               ))}
             </div>
           )}

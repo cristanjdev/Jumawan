@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Reveal } from "@/components/ui/reveal";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useProjectStore } from "@/stores/useProjectStore";
@@ -12,7 +12,6 @@ import { ProjectsModal } from "./projects-section";
 // Projects. Hidden when nothing is featured.
 
 export function FeaturedProjectsSection() {
-  const shouldReduceMotion = useReducedMotion();
   const { projects } = useProjectStore();
   const { scrollToSection } = useSmoothScroll();
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -42,51 +41,20 @@ export function FeaturedProjectsSection() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [isModalOpen, featured.length]);
 
-  const containerVariants = useMemo(
-    () => ({
-      hidden: { opacity: 0 },
-      visible: { opacity: 1, transition: { duration: 0.6, staggerChildren: shouldReduceMotion ? 0 : 0.12 } },
-    }),
-    [shouldReduceMotion],
-  );
-  // The cards arrive after the heading has already animated in (the list loads asynchronously), and a motion
-  // child that mounts under a parent that already finished animating never leaves `hidden`. So the grid animates
-  // itself, and only mounts once the cards are there.
-  const gridVariants = useMemo(
-    () => ({
-      hidden: {},
-      visible: { transition: { staggerChildren: shouldReduceMotion ? 0 : 0.12 } },
-    }),
-    [shouldReduceMotion],
-  );
-  const itemVariants = useMemo(
-    () => ({
-      hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 24 },
-      visible: { opacity: 1, y: 0, transition: { duration: shouldReduceMotion ? 0.45 : 0.7, ease: [0.4, 0, 0.2, 1] as const } },
-    }),
-    [shouldReduceMotion],
-  );
-
   if (featured.length === 0) return null;
 
   return (
     <section id="featured-projects" className="relative bg-transparent py-12 sm:py-20">
       <div className="container relative z-10 mx-auto px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.05 }}
-          variants={containerVariants}
-          className="mx-auto max-w-6xl"
-        >
-          <motion.div variants={itemVariants} className="mx-auto mb-12 flex w-fit flex-col items-center sm:mb-16">
+        <div className="mx-auto max-w-6xl">
+          <Reveal className="mx-auto mb-12 flex w-fit flex-col items-center sm:mb-16">
             <h2 className="mb-4 text-center text-[clamp(1.5rem,7.2vw,2.25rem)] font-bold md:text-5xl">
               <span className="text-cyan-400">Featured Projects</span>
             </h2>
             <p className="mx-auto max-w-2xl text-center text-base sm:text-lg font-medium text-muted-foreground">
               A selection of the work I'm most proud of
             </p>
-          </motion.div>
+          </Reveal>
 
           {featured.length === 0 ? (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -102,27 +70,15 @@ export function FeaturedProjectsSection() {
               ))}
             </div>
           ) : (
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.05 }}
-              variants={gridVariants}
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-            >
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((project, index) => (
-                <ProjectCard key={project.id} project={project} index={index} openModalAt={openModalAt} />
+                <ProjectCard key={project.id} project={project} index={index} openModalAt={openModalAt} reveal />
               ))}
-            </motion.div>
+            </div>
           )}
 
           {featured.length > 0 && (
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.5 }}
-              variants={itemVariants}
-              className="mt-10 flex justify-center"
-            >
+            <Reveal className="mt-10 flex justify-center">
               <Button
                 variant="outline"
                 size="sm"
@@ -132,9 +88,9 @@ export function FeaturedProjectsSection() {
                 View all projects
                 <ArrowDown className="ml-2 h-3.5 w-3.5" />
               </Button>
-            </motion.div>
+            </Reveal>
           )}
-        </motion.div>
+        </div>
 
         <ProjectsModal isOpen={isModalOpen} onClose={closeModal} projects={featured} selectedIndex={selectedIndex} />
       </div>

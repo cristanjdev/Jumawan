@@ -2,7 +2,7 @@
 
 import { useOpenDetailsRequest } from "@/lib/open-details";
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { Reveal } from "@/components/ui/reveal";
 import { Award, ArrowUpRight, BadgeCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BrowseCard, BrowseDialog } from "@/components/ui/browse-dialog";
@@ -405,7 +405,6 @@ function SeeAllCertificatesModal({
 // ─── section ────────────────────────────────────────────────────────────────
 
 export function CertificatesSection() {
-  const shouldReduceMotion = useReducedMotion();
   const { certificates } = useCertificateStore();
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
@@ -466,25 +465,6 @@ export function CertificatesSection() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selectedIndex, verificationUrl, sorted.length]);
 
-  const containerVariants = useMemo(
-    () => ({
-      hidden: { opacity: 0 },
-      visible: { opacity: 1, transition: { duration: 0.6, staggerChildren: shouldReduceMotion ? 0 : 0.18 } },
-    }),
-    [shouldReduceMotion],
-  );
-  const itemVariants = useMemo(
-    () => ({
-      hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 24, scale: shouldReduceMotion ? 1 : 0.98 },
-      visible: {
-        opacity: 1,
-        y: 0,
-        scale: 1,
-        transition: { duration: shouldReduceMotion ? 0.45 : 0.75, ease: [0.4, 0, 0.2, 1] as const },
-      },
-    }),
-    [shouldReduceMotion],
-  );
 
   const heading = (
     <div className="mx-auto mb-16 flex w-full flex-col items-center">
@@ -500,14 +480,8 @@ export function CertificatesSection() {
   return (
     <section id="certificates" className="relative overflow-hidden border-none bg-transparent py-12 sm:py-20 outline-none">
       <div className="container relative z-10 mx-auto px-6">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.1 }}
-          variants={containerVariants}
-          className="mx-auto max-w-6xl"
-        >
-          <motion.div variants={itemVariants}>{heading}</motion.div>
+        <div className="mx-auto max-w-6xl">
+          <Reveal>{heading}</Reveal>
 
           {sorted.length === 0 ? (
             <div className="py-12 text-center">
@@ -518,7 +492,7 @@ export function CertificatesSection() {
           ) : (
             <>
               {/* See All button */}
-              <motion.div variants={itemVariants} className="mb-6 flex justify-center sm:mb-8">
+              <Reveal className="mb-6 flex justify-center sm:mb-8">
                 <Button
                   variant="outline"
                   size="sm"
@@ -531,10 +505,10 @@ export function CertificatesSection() {
                   <Award className="mr-2 h-3.5 w-3.5" />
                   View {sorted.length} Certificates
                 </Button>
-              </motion.div>
+              </Reveal>
 
               {/* Draggable carousel — 1 card on phones, 2 on tablets, 3 on desktop, 4 on very wide screens */}
-              <motion.div variants={itemVariants} className="relative -mx-6 overflow-hidden" style={layout.wrapStyle}>
+              <Reveal className="relative -mx-6 overflow-hidden" style={layout.wrapStyle}>
                 <div
                   ref={scrollRef}
                   {...handlers}
@@ -577,10 +551,10 @@ export function CertificatesSection() {
                     onSeek={scrollToPage}
                   />
                 )}
-              </motion.div>
+              </Reveal>
             </>
           )}
-        </motion.div>
+        </div>
       </div>
 
       <SeeAllCertificatesModal
