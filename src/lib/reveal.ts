@@ -15,8 +15,9 @@
 
 /** Where an element's top must reach, as a share of the screen height from the top */
 export const REVEAL_LINE = 0.75;
-/** For `centered` elements: where their middle must reach */
-const CENTER_AT = 0.55;
+/** For `centered` elements: where their middle must reach (a little below the centre: with the section's
+ * heading at the top of the screen, that's where its main block sits) */
+const CENTER_AT = 0.66;
 /** Pause between arriving and starting to animate */
 const BEAT_S = 0.15;
 /** Extra delay per element when several cross together */
@@ -76,8 +77,12 @@ function stopBottomWatch() {
   window.removeEventListener("resize", onScroll);
 }
 
-/** Fine steps up to well past half the element, so the `centered` check below runs often enough */
-const THRESHOLDS = Array.from({ length: 41 }, (_, i) => i * 0.02);
+/**
+ * Fine steps all the way to fully inside, so the `centered` check below gets re-run as the element moves in.
+ * The browser only reports when one of these is crossed: stopping short of 1 would leave any element that needs
+ * more than the last step (the Skills deck needs ~90%) waiting forever once smooth scrolling carries it past.
+ */
+const THRESHOLDS = Array.from({ length: 51 }, (_, i) => i * 0.02);
 
 function getObserver() {
   if (observer) return observer;
