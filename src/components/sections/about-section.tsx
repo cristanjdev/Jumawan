@@ -212,7 +212,7 @@ export function AboutSection() {
                     </div>
 
                     {/* How I work */}
-                    <Reveal className="mt-14 md:mt-20 rounded-2xl border border-border/50 p-6 sm:p-8 lg:p-10 transition-all duration-500 [@media(hover:hover)]:hover:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]">
+                    <Reveal className="mt-14 md:mt-20 rounded-2xl border border-border/50 p-6 sm:p-8 lg:p-10 transition-[border-color,box-shadow] duration-500 [@media(hover:hover)]:hover:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]">
                         <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-12 items-start">
                             <div className="text-center lg:text-left">
                                 <h3 className="font-heading text-2xl font-bold tracking-tight text-foreground">How I work</h3>
@@ -243,7 +243,7 @@ export function AboutSection() {
                     <div className="mt-6 md:mt-8 grid md:grid-cols-2 gap-6 md:gap-8">
                         <Reveal
                             {...blutechCard}
-                            className="group relative isolate overflow-hidden rounded-2xl border border-border/50 p-6 sm:p-8 transition-all duration-500 [@media(hover:hover)]:hover:border-cyan-400 data-[front=true]:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]"
+                            className="group relative isolate overflow-hidden rounded-2xl border border-border/50 p-6 sm:p-8 transition-[border-color,box-shadow] duration-500 [@media(hover:hover)]:hover:border-cyan-400 data-[front=true]:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]"
                         >
                             {/* The logo sits behind the text as a soft watermark: centred on a phone, to the right from tablet up.
                                 On hover (tap on a touch screen) it zooms in to the front, full strength, and the text steps back. */}
@@ -266,7 +266,7 @@ export function AboutSection() {
 
                         <Reveal
                             {...beyondCard}
-                            className="group relative isolate overflow-hidden rounded-2xl border border-border/50 p-6 sm:p-8 transition-all duration-500 [@media(hover:hover)]:hover:border-cyan-400 data-[front=true]:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]"
+                            className="group relative isolate overflow-hidden rounded-2xl border border-border/50 p-6 sm:p-8 transition-[border-color,box-shadow] duration-500 [@media(hover:hover)]:hover:border-cyan-400 data-[front=true]:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]"
                         >
                             {/* A photo of me at my gaming setup behind the text. It fades in from the left so the text stays readable; on hover
                                 (a tap on a touch screen) it zooms in and comes to full strength while the text steps back. */}
