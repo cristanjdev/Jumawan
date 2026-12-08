@@ -86,8 +86,12 @@ export function useReveal({ preset = "up", y, scale, duration = 0.95, delay = 0 
           ...rest,
           ...fixed,
           transition: reduce ? { duration: 0.3 } : { duration, delay: delay + stagger, ease: REVEAL_EASE },
-          // A finished wipe must not keep clipping (shadows, outlines, hover zoom)
-          ...("clipPath" in rest ? { transitionEnd: { clipPath: "none" } } : {}),
+          transitionEnd: {
+            // Once settled, leave nothing behind: a kept perspective() would hold the element on its own GPU
+            // layer for good, and a kept clip-path would cut off shadows, outlines and hover zooms
+            ...(transformPerspective ? { transformPerspective: 0 } : {}),
+            ...("clipPath" in rest ? { clipPath: "none" } : {}),
+          },
         };
 
   return {

@@ -1,18 +1,26 @@
 /**
  * One shared trigger for every scroll reveal on the page.
  *
- * Each element reveals itself (not its whole section) once its top passes a line {@link REVEAL_LINE} of the
- * way down the screen, so it is well inside the viewport when it animates, never off-screen above or below.
- * Elements that cross the line together (cards on one row) are staggered in reading order.
+ * Each element reveals itself (not its whole section) once it's centred on the screen: its middle reaches
+ * {@link REVEAL_CENTER} of the way down. An element taller than half the screen can't get its middle there while
+ * its top still shows, so it goes once {@link TALL_SHOWN} of a screen of it is past that line. A short
+ * {@link BEAT_S} pause follows, so it settles into view rather than snapping the moment it arrives. Elements
+ * that cross together (cards on one row) are staggered in reading order.
+ *
+ * Runs on an IntersectionObserver, so scrolling does no work on the main thread until something crosses.
  */
 
-/** Where the trigger line sits, as a share of the screen height from the top */
-export const REVEAL_LINE = 0.7;
-/** Extra delay per element when several cross the line at once */
+/** Where an element's middle must reach, as a share of the screen height from the top */
+export const REVEAL_CENTER = 0.55;
+/** For tall elements: how much of them (as a share of the screen height) must be above that line */
+const TALL_SHOWN = 0.25;
+/** Pause between arriving and starting to animate */
+const BEAT_S = 0.15;
+/** Extra delay per element when several cross together */
 const STAGGER_S = 0.12;
 const MAX_STAGGER_STEPS = 4;
 
-type Show = (staggerDelay: number) => void;
+type Show = (delay: number) => void;
 
 const pending = new Map<Element, Show>();
 let observer: IntersectionObserver | null = null;
@@ -26,13 +34,13 @@ function reveal(targets: Element[]) {
     if (!show) return;
     pending.delete(el);
     observer?.unobserve(el);
-    show(Math.min(i, MAX_STAGGER_STEPS) * STAGGER_S);
+    show(BEAT_S + Math.min(i, MAX_STAGGER_STEPS) * STAGGER_S);
   });
   if (pending.size === 0) stopBottomWatch();
 }
 
 /**
- * At the very end of the page the last elements can't scroll up to the line, so once the page is scrolled
+ * At the very end of the page the last elements can't scroll up to the centre, so once the page is scrolled
  * to the bottom, everything still waiting that's on screen reveals.
  */
 let bottomFrame = 0;
@@ -62,65 +70,31 @@ function stopBottomWatch() {
   window.removeEventListener("resize", onScroll);
 }
 
+/** Fine steps up to half the element, so the "how much is past the line" check below runs often enough */
+const THRESHOLDS = Array.from({ length: 26 }, (_, i) => i * 0.02);
+
 function getObserver() {
   if (observer) return observer;
   observer = new IntersectionObserver(
     (entries) => {
-      const hits = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+      const hits: Element[] = [];
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const rootH = e.rootBounds?.height ?? window.innerHeight * REVEAL_CENTER;
+        const vh = rootH / REVEAL_CENTER;
+        // The root is the screen above the line, so this is how much of the element is past it.
+        // Half of it (its middle is on the line), or a quarter screen for tall ones; 2px of rounding slack.
+        const need = Math.min(e.boundingClientRect.height / 2, vh * TALL_SHOWN);
+        if (e.intersectionRect.height >= need - 2) hits.push(e.target);
+      }
       if (hits.length) reveal(hits);
     },
-    { rootMargin: `0px 0px -${Math.round((1 - REVEAL_LINE) * 100)}% 0px`, threshold: 0 },
+    { rootMargin: `0px 0px -${Math.round((1 - REVEAL_CENTER) * 100)}% 0px`, threshold: THRESHOLDS },
   );
   return observer;
 }
 
-/* ── Centre trigger: for an element's own entrance that should wait until it's in the middle of the screen ── */
-
-type CenterWatch = { el: Element; at: number; fire: () => void };
-const centerWatches = new Set<CenterWatch>();
-let centerFrame = 0;
-
-function checkCenters() {
-  centerFrame = 0;
-  const vh = window.innerHeight;
-  const atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
-  for (const w of [...centerWatches]) {
-    const r = w.el.getBoundingClientRect();
-    if (r.height === 0) continue;
-    // Its middle has reached the line, or the page can't scroll any further to bring it there
-    // (a few px of slack: stopping right on the line, with sub-pixel rounding, must still count)
-    if (r.top + r.height / 2 <= vh * w.at + 4 || (atBottom && r.top < vh)) {
-      centerWatches.delete(w);
-      w.fire();
-    }
-  }
-  if (centerWatches.size === 0) {
-    window.removeEventListener("scroll", scheduleCenters);
-    window.removeEventListener("resize", scheduleCenters);
-  }
-}
-function scheduleCenters() {
-  if (!centerFrame) centerFrame = requestAnimationFrame(checkCenters);
-}
-
-/**
- * Runs `fire` once, when the middle of `el` reaches `at` of the way down the screen (0.5 = the centre).
- * Returns a cleanup.
- */
-export function observeCenter(el: Element, fire: () => void, at = 0.5): () => void {
-  const watch: CenterWatch = { el, at, fire };
-  if (centerWatches.size === 0) {
-    window.addEventListener("scroll", scheduleCenters, { passive: true });
-    window.addEventListener("resize", scheduleCenters, { passive: true });
-  }
-  centerWatches.add(watch);
-  scheduleCenters();
-  return () => {
-    centerWatches.delete(watch);
-  };
-}
-
-/** Watch an element; `show` runs once, with its stagger delay. Returns a cleanup. */
+/** Watch an element; `show` runs once, with its delay (the beat plus any stagger). Returns a cleanup. */
 export function observeReveal(el: Element, show: Show): () => void {
   if (typeof IntersectionObserver === "undefined") {
     show(0);

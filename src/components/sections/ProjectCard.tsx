@@ -20,13 +20,13 @@ export function ProjectCard({ project, index, openModalAt, reveal = false }: Pro
         <div
             // The whole card opens the details; the image button below is the keyboard-focusable control
             onClick={() => openModalAt(index)}
-            className="h-full relative flex flex-col border border-border/50 rounded-xl transition-all duration-500 ease-in-out hover:border-cyan-400 hover:shadow-[0_0_10px_rgba(34,211,238,0.1)] overflow-hidden group cursor-pointer"
+            className="h-full relative flex flex-col border border-border/50 rounded-xl transition-all duration-500 ease-in-out hover:border-cyan-400 hover:shadow-[0_0_10px_rgba(34,211,238,0.1)] overflow-hidden isolate group cursor-pointer"
         >
             <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary/60 via-accent/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-20" />
 
             <button
                 type="button"
-                className="relative aspect-[16/10] w-full overflow-hidden will-change-transform transform-gpu text-left select-none bg-muted/5 flex items-center justify-center"
+                className="relative aspect-[16/10] w-full overflow-hidden text-left select-none bg-muted/5 flex items-center justify-center"
                 tabIndex={-1}
                 aria-hidden
                 aria-label={`View details for ${project.title}`}
