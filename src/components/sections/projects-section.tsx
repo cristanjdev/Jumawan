@@ -149,6 +149,8 @@ export function ProjectsSection() {
 
               {/* Draggable, looping carousel: 1 card on phones, 2 on tablets, 3 on desktop, 4 on very wide screens */}
               <Reveal
+                preset="right"
+                duration={1.05}
                 className="relative overflow-hidden -mx-6"
                 style={layout.wrapStyle}
               >

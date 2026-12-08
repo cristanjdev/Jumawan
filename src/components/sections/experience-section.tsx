@@ -167,8 +167,8 @@ export function ExperienceSection() {
               {experiences.map((exp) => (
                 <Reveal
                   key={exp.id}
-                  y={24}
-                  scale={0.99}
+                  preset="swing"
+                  duration={1.05}
                   // On tablet an odd last card spans the row instead of sitting alone
                   className="h-full min-w-0 md:[&:last-child:nth-child(odd)]:col-span-2 lg:[&:last-child:nth-child(odd)]:col-span-1"
                 >

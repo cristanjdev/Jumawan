@@ -159,7 +159,7 @@ export function EducationSection() {
 
           <div className="grid gap-5 md:grid-cols-2">
             {education.map((edu) => (
-              <Reveal key={edu.id} y={24} scale={0.99} className="h-full min-w-0">
+              <Reveal key={edu.id} preset="lift" className="h-full min-w-0">
                 <DetailCard
                   period={edu.period}
                   lead={edu.level && <StatusMark icon={BookOpen}>{titleCase(edu.level)}</StatusMark>}

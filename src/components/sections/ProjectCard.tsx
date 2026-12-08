@@ -99,7 +99,7 @@ export function ProjectCard({ project, index, openModalAt, reveal = false }: Pro
     );
 
     return reveal ? (
-        <Reveal y={22} scale={0.99} className="h-full">
+        <Reveal preset="tilt" duration={1.05} className="h-full">
             {card}
         </Reveal>
     ) : (

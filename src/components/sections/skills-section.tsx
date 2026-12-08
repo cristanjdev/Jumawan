@@ -14,6 +14,8 @@ import {
 } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
+import { useReveal } from "@/hooks/use-reveal";
+import { observeCenter } from "@/lib/reveal";
 import {
   BookOpen,
   Cable,
@@ -872,6 +874,9 @@ export function SkillsSection() {
   const [isDragging, setIsDragging] = useState(false);
 
   const posRef = useRef(0);
+  // Entrance: 0 = side cards stacked behind the centre card, 1 = fanned out to their places (see paintSlots)
+  const introRef = useRef(reduceMotion ? 1 : 0);
+  const stageReveal = useReveal();
   const dragTargetPosRef = useRef(0);
   const anchorRef = useRef(0);
   const snapFrameRef = useRef(0);
@@ -940,9 +945,17 @@ export function SkillsSection() {
   /** Paint every mounted card slot directly for 120fps drag & snap motion with zero per-frame React renders */
   const paintSlots = useCallback((pos: number) => {
     const compact = typeof window !== "undefined" && window.innerWidth < 640;
+    const intro = introRef.current;
     cardSlotRefs.current.forEach((el, virtualSlot) => {
       const offset = virtualSlot - pos;
       const pose = sampleSlotPose(offset, compact);
+      if (intro < 1) {
+        // Fan out from behind the centre card: side cards slide out, grow and fade in; the centre one grows a little
+        const side = Math.min(1, Math.abs(offset));
+        pose.xPct *= intro;
+        pose.scale *= 1 - (1 - intro) * (0.06 + 0.14 * side);
+        pose.opacity *= 1 - side + side * intro;
+      }
       el.style.transform = `translate3d(${pose.xPct.toFixed(3)}%, 0, 0) scale(${pose.scale.toFixed(4)})`;
       el.style.opacity = pose.opacity.toFixed(3);
       el.style.zIndex = String(pose.zIndex);
@@ -1075,6 +1088,34 @@ export function SkillsSection() {
     paintSlots(posRef.current);
   }, [visibleSlots, paintSlots]);
 
+  // Entrance: the stage fades in with the cards stacked; they fan out once its middle reaches the screen centre
+  const stageShown = stageReveal.shown;
+  const [fanOut, setFanOut] = useState(false);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!stageShown || !el || introRef.current >= 1) return;
+    return observeCenter(el, () => setFanOut(true));
+  }, [stageShown]);
+  useEffect(() => {
+    if (!fanOut || introRef.current >= 1) return;
+    if (reduceMotion) {
+      introRef.current = 1;
+      paintSlots(posRef.current);
+      return;
+    }
+    const INTRO_MS = 1200;
+    const start = performance.now() + 220; // a short beat once it's centred
+    let frame = 0;
+    const step = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / INTRO_MS));
+      introRef.current = 1 - Math.pow(1 - t, 4); // ease-out quart
+      paintSlots(posRef.current);
+      if (t < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [fanOut, reduceMotion, paintSlots]);
+
   // Re-evaluate compact/desktop depth stops on viewport resize
   useEffect(() => {
     const onResize = () => paintSlots(posRef.current);
@@ -1183,6 +1224,7 @@ export function SkillsSection() {
         hoveringStageRef.current ||
         focusedStageRef.current ||
         cardOrganizedRef.current ||
+        introRef.current < 1 || // still fanning out (or waiting to)
         dragRef.current.active ||
         snapFrameRef.current ||
         dragFollowFrameRef.current
@@ -1357,7 +1399,7 @@ export function SkillsSection() {
         </div>
 
         {/* Tap-and-Hold Draggable Stepped-Scale Carousel Stage */}
-        <Reveal className="relative w-full">
+        <motion.div ref={stageReveal.ref} initial={stageReveal.initial} animate={stageReveal.animate} className="relative w-full">
           <div
             ref={stageRef}
             role="region"
@@ -1436,7 +1478,7 @@ export function SkillsSection() {
               );
             })}
           </div>
-        </Reveal>
+        </motion.div>
 
         {/* Bottom CTA */}
         <div className="container px-4 md:px-6">

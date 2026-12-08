@@ -508,7 +508,7 @@ export function CertificatesSection() {
               </Reveal>
 
               {/* Draggable carousel — 1 card on phones, 2 on tablets, 3 on desktop, 4 on very wide screens */}
-              <Reveal className="relative -mx-6 overflow-hidden" style={layout.wrapStyle}>
+              <Reveal preset="left" duration={1.05} className="relative -mx-6 overflow-hidden" style={layout.wrapStyle}>
                 <div
                   ref={scrollRef}
                   {...handlers}

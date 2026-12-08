@@ -11,14 +11,15 @@ function mergeRefs<T>(a: (el: T | null) => void, b: ForwardedRef<T>) {
 }
 
 /**
- * A `motion.div` that fades up on its own once it's well inside the screen (see `hooks/use-reveal` and
- * `lib/reveal`). Takes every motion.div prop, plus `y`, `scale`, `duration` and `delay`.
+ * A `motion.div` that plays its entrance on its own once it's well inside the screen (see `hooks/use-reveal`
+ * and `lib/reveal`). Takes every motion.div prop, plus `preset` (up, left, right, tilt, swing, zoom, spin, lift,
+ * wipe), `duration` and `delay`.
  */
 export const Reveal = forwardRef<HTMLDivElement, HTMLMotionProps<"div"> & RevealOptions>(function Reveal(
-  { y, scale, duration, delay, ...props },
+  { preset, y, scale, duration, delay, ...props },
   forwarded,
 ) {
-  const { ref, initial, animate } = useReveal({ y, scale, duration, delay });
+  const { ref, initial, animate } = useReveal({ preset, y, scale, duration, delay });
   const setRef = useMemo(() => mergeRefs<HTMLDivElement>(ref, forwarded), [ref, forwarded]);
   return <motion.div ref={setRef} initial={initial} animate={animate} {...props} />;
 });

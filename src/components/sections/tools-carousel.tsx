@@ -652,8 +652,8 @@ export function ToolsCarousel() {
         <Reveal
           key={use3D ? "orbit-3d" : isMobile ? "mobile" : "desktop"}
           className={isMobile || use3D ? "w-full" : undefined}
-          y={22}
-          duration={1.05}
+          preset="spin"
+          duration={1.2}
         >
           {/* Only the active layout is mounted, so the hidden one costs nothing */}
           {use3D ? (

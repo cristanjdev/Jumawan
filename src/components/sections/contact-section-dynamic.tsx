@@ -131,7 +131,7 @@ export function ContactSection() {
         <div className="mx-auto max-w-6xl">
           <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Editorial Intro + Open Direct Contact */}
-            <Reveal className="text-center lg:col-span-5 lg:pt-2 lg:text-left">
+            <Reveal preset="left" className="text-center lg:col-span-5 lg:pt-2 lg:text-left">
               <h2 className="whitespace-nowrap text-[clamp(1.3rem,5.9vw,2.25rem)] font-bold tracking-tight text-cyan-400 lg:whitespace-normal lg:text-[2.75rem] lg:leading-[1.12]">
                 Let's Start a Conversation
               </h2>
@@ -197,7 +197,7 @@ export function ContactSection() {
             </Reveal>
 
             {/* Right Column: Elevated Form Surface (matches redesigned chatbot surface) */}
-            <Reveal y={24} scale={0.99} className="lg:col-span-7">
+            <Reveal preset="right" className="lg:col-span-7">
               <div
                 className="relative overflow-hidden rounded-[20px] border border-[var(--modal-btn-border)] bg-white p-5 shadow-[0_20px_44px_-18px_rgba(15,23,42,0.14),inset_0_1px_0_rgba(255,255,255,0.9)] dark:bg-[#020617] dark:shadow-[0_24px_56px_-18px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.06)] sm:p-7 lg:p-8"
                 style={{

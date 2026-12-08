@@ -74,6 +74,52 @@ function getObserver() {
   return observer;
 }
 
+/* ── Centre trigger: for an element's own entrance that should wait until it's in the middle of the screen ── */
+
+type CenterWatch = { el: Element; at: number; fire: () => void };
+const centerWatches = new Set<CenterWatch>();
+let centerFrame = 0;
+
+function checkCenters() {
+  centerFrame = 0;
+  const vh = window.innerHeight;
+  const atBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 4;
+  for (const w of [...centerWatches]) {
+    const r = w.el.getBoundingClientRect();
+    if (r.height === 0) continue;
+    // Its middle has reached the line, or the page can't scroll any further to bring it there
+    // (a few px of slack: stopping right on the line, with sub-pixel rounding, must still count)
+    if (r.top + r.height / 2 <= vh * w.at + 4 || (atBottom && r.top < vh)) {
+      centerWatches.delete(w);
+      w.fire();
+    }
+  }
+  if (centerWatches.size === 0) {
+    window.removeEventListener("scroll", scheduleCenters);
+    window.removeEventListener("resize", scheduleCenters);
+  }
+}
+function scheduleCenters() {
+  if (!centerFrame) centerFrame = requestAnimationFrame(checkCenters);
+}
+
+/**
+ * Runs `fire` once, when the middle of `el` reaches `at` of the way down the screen (0.5 = the centre).
+ * Returns a cleanup.
+ */
+export function observeCenter(el: Element, fire: () => void, at = 0.5): () => void {
+  const watch: CenterWatch = { el, at, fire };
+  if (centerWatches.size === 0) {
+    window.addEventListener("scroll", scheduleCenters, { passive: true });
+    window.addEventListener("resize", scheduleCenters, { passive: true });
+  }
+  centerWatches.add(watch);
+  scheduleCenters();
+  return () => {
+    centerWatches.delete(watch);
+  };
+}
+
 /** Watch an element; `show` runs once, with its stagger delay. Returns a cleanup. */
 export function observeReveal(el: Element, show: Show): () => void {
   if (typeof IntersectionObserver === "undefined") {

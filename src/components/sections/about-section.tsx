@@ -127,7 +127,7 @@ export function AboutSection() {
 
                     {/* Intro: photo carousel beside the bio */}
                     <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-stretch">
-                        <Reveal className="lg:col-span-5 relative group max-w-md w-full mx-auto lg:max-w-none lg:h-full">
+                        <Reveal preset="wipe" duration={1.15} className="lg:col-span-5 relative group max-w-md w-full mx-auto lg:max-w-none lg:h-full">
                             <div ref={photoRef} className="relative rounded-2xl overflow-hidden aspect-square lg:aspect-auto lg:h-full lg:min-h-[22rem] shadow-2xl shadow-primary/5 bg-muted/20">
                                 {carouselItems.length === 0 ? (
                                     <div className="absolute inset-0 flex items-center justify-center">
@@ -195,7 +195,7 @@ export function AboutSection() {
                             <div className="absolute -z-10 top-8 -right-8 w-full h-full border border-primary/10 rounded-2xl hidden lg:block" />
                         </Reveal>
 
-                        <Reveal className="lg:col-span-7 flex flex-col gap-5 lg:justify-between text-left">
+                        <Reveal preset="right" className="lg:col-span-7 flex flex-col gap-5 lg:justify-between text-left">
                             <h3 className="text-center lg:text-left font-heading text-2xl sm:text-3xl xl:text-4xl font-bold leading-tight tracking-tight text-foreground">
                                 Full Stack Developer building polished, performant products
                             </h3>
@@ -212,7 +212,7 @@ export function AboutSection() {
                     </div>
 
                     {/* How I work */}
-                    <Reveal className="mt-14 md:mt-20 rounded-2xl border border-border/50 p-6 sm:p-8 lg:p-10 transition-[border-color,box-shadow] duration-500 [@media(hover:hover)]:hover:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]">
+                    <Reveal preset="zoom" className="mt-14 md:mt-20 rounded-2xl border border-border/50 p-6 sm:p-8 lg:p-10 transition-[border-color,box-shadow] duration-500 [@media(hover:hover)]:hover:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]">
                         <div className="grid lg:grid-cols-[1fr_1.4fr] gap-8 lg:gap-12 items-start">
                             <div className="text-center lg:text-left">
                                 <h3 className="font-heading text-2xl font-bold tracking-tight text-foreground">How I work</h3>
@@ -242,6 +242,7 @@ export function AboutSection() {
                     {/* Blutech + Beyond coding */}
                     <div className="mt-6 md:mt-8 grid md:grid-cols-2 gap-6 md:gap-8">
                         <Reveal
+                            preset="zoom"
                             {...blutechCard}
                             className="group relative isolate overflow-hidden rounded-2xl border border-border/50 p-6 sm:p-8 transition-[border-color,box-shadow] duration-500 [@media(hover:hover)]:hover:border-cyan-400 data-[front=true]:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]"
                         >
@@ -265,6 +266,7 @@ export function AboutSection() {
                         </Reveal>
 
                         <Reveal
+                            preset="zoom"
                             {...beyondCard}
                             className="group relative isolate overflow-hidden rounded-2xl border border-border/50 p-6 sm:p-8 transition-[border-color,box-shadow] duration-500 [@media(hover:hover)]:hover:border-cyan-400 data-[front=true]:border-cyan-400 [@media(hover:hover)]:hover:shadow-[0_0_10px_rgba(34,211,238,0.1)]"
                         >
