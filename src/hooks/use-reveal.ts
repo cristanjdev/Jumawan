@@ -29,7 +29,7 @@ export const REVEAL_PRESETS = {
   left: { x: -56 },
   right: { x: 56 },
   /** Rise while tipping back from a slight 3D lean, like a card being dealt onto the table */
-  tilt: { y: 40, rotateX: 16, transformPerspective: 1200 },
+  tilt: { y: 28, rotateX: 16, transformPerspective: 1200 },
   /** Swing open from the left edge, like a page turning */
   swing: { x: -16, rotateY: 14, transformPerspective: 1400, originX: 0 },
   /** Grow in from slightly smaller */
@@ -37,7 +37,7 @@ export const REVEAL_PRESETS = {
   /** Grow in while turning slightly, settling into place (for something round, like the tools orbit) */
   spin: { scale: 0.86, rotate: -10 },
   /** Rise with a slight grow */
-  lift: { y: 32, scale: 0.96 },
+  lift: { y: 26, scale: 0.96 },
   /** Uncover left to right (clip-path: use on one element, e.g. a photo) */
   wipe: { clipPath: "inset(0% 100% 0% 0%)", scale: 1.04 },
 } satisfies Record<string, RevealFrom>;
@@ -67,9 +67,15 @@ export function useReveal({ preset = "up", y, scale, duration = 0.95, delay = 0 
   const [node, setNode] = useState<Element | null>(null);
   const [stagger, setStagger] = useState<number | null>(null);
 
-  useEffect(() => (node ? observeReveal(node, setStagger) : undefined), [node]);
-
   const from: RevealFrom = y !== undefined || scale !== undefined ? { y: y ?? 0, scale: scale ?? 1 } : REVEAL_PRESETS[preset];
+  // Chrome counts an element's own clip-path when deciding whether it's on screen, so one clipped shut (wipe)
+  // would never count as visible and never reveal: watch its parent, which sits in the same place, instead
+  const clips = !reduce && "clipPath" in from;
+
+  useEffect(() => {
+    if (!node) return;
+    return observeReveal(clips ? (node.parentElement ?? node) : node, setStagger);
+  }, [node, clips]);
   const { transformPerspective, originX, ...moving } = from;
   const fixed = { ...(transformPerspective ? { transformPerspective } : {}), ...(originX !== undefined ? { originX } : {}) };
 

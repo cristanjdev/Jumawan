@@ -15,6 +15,7 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
 import { useReveal } from "@/hooks/use-reveal";
+import { observeReveal } from "@/lib/reveal";
 import {
   BookOpen,
   Cable,
@@ -1087,18 +1088,24 @@ export function SkillsSection() {
     paintSlots(posRef.current);
   }, [visibleSlots, paintSlots]);
 
-  // Entrance: once the stage is centred (see lib/reveal) it fades in with the cards stacked, then they fan out
-  const { shown: stageShown, startDelay: stageDelay } = stageReveal;
+  // Entrance: the stage fades in with the cards stacked (as any reveal), and they fan out only once it's in the
+  // middle of the screen (a centred watch on the inner stage), after a short beat
+  const stageShown = stageReveal.shown;
+  const [fanDelay, setFanDelay] = useState<number | null>(null);
   useEffect(() => {
-    if (!stageShown || introRef.current >= 1) return;
+    const el = stageRef.current;
+    if (!stageShown || !el || introRef.current >= 1) return;
+    return observeReveal(el, setFanDelay, { centered: true });
+  }, [stageShown]);
+  useEffect(() => {
+    if (fanDelay === null || introRef.current >= 1) return;
     if (reduceMotion) {
       introRef.current = 1;
       paintSlots(posRef.current);
       return;
     }
     const INTRO_MS = 1200;
-    // Let the stacked deck fade in for a moment first
-    const start = performance.now() + stageDelay * 1000 + 300;
+    const start = performance.now() + fanDelay * 1000 + 100;
     let frame = 0;
     const step = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - start) / INTRO_MS));
@@ -1108,7 +1115,7 @@ export function SkillsSection() {
     };
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
-  }, [stageShown, stageDelay, reduceMotion, paintSlots]);
+  }, [fanDelay, reduceMotion, paintSlots]);
 
   // Re-evaluate compact/desktop depth stops on viewport resize
   useEffect(() => {
